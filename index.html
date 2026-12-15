@@ -662,11 +662,11 @@ $('#signup').addEventListener('click',()=>{signUp=true;lf.requestSubmit()});
 $('#signin').addEventListener('click',()=>{signUp=false});
 lf.addEventListener('submit',async e=>{
   e.preventDefault();const email=lf.email.value.trim(),password=lf.pw.value;const msg=$('#loginMsg');
-  if(!email||password.length<6){msg.textContent='이메일과 6자 이상 비밀번호를 넣어 주세요.';signUp=false;return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||password.length<6){msg.textContent='이메일 주소 전체(예: name@gmail.com)와 6자 이상 비밀번호를 넣어 주세요.';signUp=false;return}
   msg.textContent='잠시만요…';
   const r=signUp?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});
   signUp=false;
-  if(r.error){msg.textContent=/Invalid login/i.test(r.error.message)?'이메일 또는 비밀번호가 맞지 않아요.':/already/i.test(r.error.message)?'이미 가입된 이메일이에요. 로그인을 눌러 주세요.':'문제가 생겼어요: '+r.error.message;return}
+  if(r.error){msg.textContent=/Invalid login/i.test(r.error.message)?'이메일 또는 비밀번호가 맞지 않아요.':/already/i.test(r.error.message)?'이미 가입된 이메일이에요. 로그인을 눌러 주세요.':/Signups not allowed/i.test(r.error.message)?'지금은 새 가입이 꺼져 있어요. Supabase에서 가입 허용을 켜 주세요.':/Email not confirmed/i.test(r.error.message)?'이메일 인증이 아직 안 됐어요. 받은 메일의 링크를 눌러 주세요.':'문제가 생겼어요: '+r.error.message;return}
   if(!r.data.session){msg.textContent='가입 확인 메일을 보냈어요. 메일의 링크를 누른 뒤 로그인해 주세요.';return}
   msg.textContent='';
 });
