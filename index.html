@@ -432,7 +432,7 @@ function partView(c){
 }
 
 const SPEC_TPL=[
-  ['오일·액류',['엔진오일','자동변속기오일','브레이크액','냉각수(부동액)','파워스티어링오일','디퍼렌셜오일','트랜스퍼오일']],
+  ['오일·액류',['엔진오일','자동변속기오일','브레이크액','냉각수(부동액)','파워스티어링오일','디퍼렌셜오일(앞)','디퍼렌셜오일(뒤)','트랜스퍼오일']],
   ['타이어',['타이어(앞)','타이어(뒤)','타이어 공기압']],
   ['필터',['오일필터','에어클리너 필터','에어컨 필터','연료필터']],
   ['기타 소모품',['와이퍼(운전석)','와이퍼(조수석)','와이퍼(뒤)','배터리','점화플러그']]
@@ -441,26 +441,27 @@ const SPEC_TPL=[
 const R=(g,k,spec,cap,pn,memo)=>({g,k,spec:spec||'',cap:cap||'',pn:pn||'',memo:memo||''});
 const O='오일·액류',T='타이어',F='필터',E='기타 소모품';
 const SPEC_LIB=[
- {id:'glc63s-c253-2023',label:'메르세데스-AMG GLC 63 S 4MATIC+ 쿠페 (C253, 2023, M177 4.0 V8)',match:/glc|붕붕|amg|벤츠/i,
-  src:'C253 GLC 63 S 4MATIC+ (M177.980) 공개 부품·정비 자료 기준, 2026년 12월 조사',
+ {id:'glc63s-c253-2023',v:2,label:'메르세데스-AMG GLC 63 S 4MATIC+ 쿠페 (C253, 2023, M177 4.0 V8)',match:/glc|붕붕|amg|벤츠/i,
+  src:'벤츠 공식 취급설명서(엔진오일·냉각수 용량), 벤츠 운용유체 규정, 순정 부품 카탈로그·정비 자료 교차 확인, 2026년 12월 재조사',
   rows:[
-  R(O,'엔진오일','MB 229.5 승인, 0W-40 또는 5W-40','약 9.0L (필터 포함)','','교환 시기는 계기판 서비스 안내에 따르기'),
-  R(O,'자동변속기오일','MB 236.17 (AMG SPEEDSHIFT MCT 9단)','레벨 체크로 주입','A 002 989 06 03','오일팬·필터 세트 A 725 270 31 14 (주문 전 차대번호로 확인)'),
+  R(O,'엔진오일','MB 229.5 승인, SAE 0W-40 또는 5W-40만 사용','9.0L (필터 포함)','','벤츠 공식 취급설명서 수치'),
+  R(O,'자동변속기오일','MB 236.17 ATF (AMG SPEEDSHIFT MCT 9단)','전체 약 9.9L / 교환 시 약 8.2L','A 001 989 92 03','같은 규격 다른 순정 품번 A 002 989 06 03. 오일팬·필터는 차대번호로 확인'),
   R(O,'브레이크액','DOT 4 Plus (MB 331.0)','','','2년마다 교환 권장'),
-  R(O,'냉각수(부동액)','MB 325.6 (원액, 물과 50:50) 또는 MB 326.6 (희석액)','엔진 11.1L + 저온 회로 4.6L','',''),
+  R(O,'냉각수(부동액)','벤츠 순정 부동액 MB 325.6 (원액, 물과 50:50)','약 11.2L','','공식 취급설명서 용량. 규격은 보조탱크 캡 표시로 한 번 더 확인'),
   R(O,'파워스티어링오일','전동식 스티어링 (오일 없음)','','',''),
-  R(O,'디퍼렌셜오일','뒤: MB 235.61 (AMG 디퍼렌셜 록 사양)','','','4MATIC+ 앞 디퍼렌셜 오일은 정비소에서 차대번호로 확인'),
+  R(O,'디퍼렌셜오일(앞)','MB 235.7, SAE 75W-85 하이포이드 기어오일','약 0.55L','A 001 989 83 03','용량은 일반 GLC 4MATIC 기준이라 주입구 높이까지 채우기'),
+  R(O,'디퍼렌셜오일(뒤)','MB 235.61, SAE 75W-140 LSD 전용 (AMG 디퍼렌셜 록)','약 1.5L','','일반 디퍼렌셜 오일(75W-85)을 넣으면 안 돼요'),
   R(O,'트랜스퍼오일','MB 236.15','약 0.7L','',''),
   R(T,'타이어(앞)','265/40 R21 105Y XL','','',''),
   R(T,'타이어(뒤)','295/35 R21 107Y XL','','','휠 10.0J x 21 ET28'),
   R(T,'타이어 공기압','앞 2.9bar(42psi) / 뒤 2.8bar(41psi)','','','미국 사양 기준. 운전석 문 기둥 스티커 값을 우선'),
-  R(F,'오일필터','MANN HU 6008 z 동급','','A 278 180 00 09','드레인 플러그 와셔 함께 교환'),
-  R(F,'에어클리너 필터','좌우 동일 품번','2개','A 177 094 00 04',''),
-  R(F,'에어컨 필터','실내 활성탄 필터 (MANN CUK 26 023 동급)','','A 205 835 01 47','외기 흡입부 필터 A 166 830 02 18 별도'),
+  R(F,'오일필터','MANN HU 6008 z 동급','','A 278 180 00 09','같은 필터의 다른 순정 품번 A 177 180 01 10. 드레인 플러그 와셔 함께 교환'),
+  R(F,'에어클리너 필터','좌우 같은 품번','2개','A 177 094 00 04',''),
+  R(F,'에어컨 필터','실내 활성탄 필터 (MANN CUK 26 023 동급)','','A 205 835 01 47','외기 흡입구 미세먼지 필터 A 166 830 02 18 별도'),
   R(F,'연료필터','연료탱크 내장형','','','정기 교환 부품 아님'),
-  R(E,'점화플러그','NGK ILZFR7H 계열, 간극 0.7mm, 조임 23Nm','8개','A 000 159 05 00','주문 전 차대번호로 확인'),
+  R(E,'점화플러그','Bosch 0 242 140 522 (7434), 간극 약 0.7mm, 조임 23Nm','8개','A 000 159 05 00',''),
   R(E,'배터리','AGM 80Ah 800A (옵션에 따라 70Ah 760A)','','','기존 배터리 라벨 확인')]},
- {id:'sorento-um-20d-2wd-2015',label:'기아 올 뉴 쏘렌토 (UM, 2015) R2.0 디젤 2WD 자동',match:/쏘렌|쏘렝|sorento|um/i,
+ {id:'sorento-um-20d-2wd-2015',v:1,label:'기아 올 뉴 쏘렌토 (UM, 2015) R2.0 디젤 2WD 자동',match:/쏘렌|쏘렝|sorento|um/i,
   src:'올 뉴 쏘렌토(UM) R2.0 e-VGT 디젤 취급설명서 수치와 현대모비스 순정 품번 기준, 2026년 12월 조사',
   rows:[
   R(O,'엔진오일','ACEA C2 또는 C3 (DPF 대응 저회분 디젤유, 5W-30 등)','6.3L','',''),
@@ -477,7 +478,7 @@ const SPEC_LIB=[
   R(F,'연료필터','디젤 연료필터 카트리지','','31922-A9000','2014년 5월 이후 생산 디젤'),
   R(E,'와이퍼(운전석)','650mm','','',''),
   R(E,'와이퍼(조수석)','400mm','','','')]},
- {id:'520d-g30-2018',label:'BMW 520d (G30, 2018) B47 2.0 디젤 후륜 자동',match:/520|g30|bmw|벰베/i,
+ {id:'520d-g30-2018',v:2,label:'BMW 520d (G30, 2018) B47 2.0 디젤 후륜 자동',match:/520|g30|bmw|벰베/i,
   src:'G30 520d (B47D20) 공개 부품·정비 자료 기준, 2026년 12월 조사',
   rows:[
   R(O,'엔진오일','BMW Longlife-04 승인, 0W-30 또는 5W-30','약 5.2L (필터 포함)','',''),
@@ -485,7 +486,7 @@ const SPEC_LIB=[
   R(O,'브레이크액','DOT 4 LV (저점도)','','','2년마다 교환 권장'),
   R(O,'냉각수(부동액)','BMW 순정 부동액 (물과 50:50)','','83 51 2 355 290',''),
   R(O,'파워스티어링오일','전동식 스티어링 (오일 없음)','','',''),
-  R(O,'디퍼렌셜오일','뒤: BMW Hypoid Axle Oil G3','약 1.0L','83 22 2 413 512','평생 오일로 안내되지만 10만km 전후 교환하는 경우가 많아요'),
+  R(O,'디퍼렌셜오일(뒤)','BMW Hypoid Axle Oil G3','약 1.0L','83 22 2 413 512','평생 오일로 안내되지만 10만km 전후 교환하는 경우가 많아요'),
   R(T,'타이어(앞)','245/40 R19 (휠 8J x 19 ET30)','','','530i 19인치 휠 기준'),
   R(T,'타이어(뒤)','275/35 R19 (휠 9J x 19 ET44) 또는 앞과 같은 245/40 R19','','','앞뒤 다른 사이즈인지 타이어 옆면으로 확인'),
   R(T,'타이어 공기압','앞 2.3bar(33psi) / 뒤 2.5bar(36psi)','','','운전석 문 기둥 스티커 값을 우선'),
@@ -501,6 +502,8 @@ function specView(c){
   const lib=SPEC_LIB.length?`<button type="button" class="sm" id="specLib">제원 불러오기</button>`:'';
   let out=`<div class="bar"><button type="button" class="sm pri" id="specEdit">${rows.length?'제원 수정':'제원 직접 입력'}</button>${lib}</div>`;
   if(!rows.length)return out+`<div class="empty">엔진오일, 미션오일, 브레이크액, 냉각수 규격과 용량, 순정 타이어 사이즈, 필터류 순정 품번을 한곳에 모아 두는 곳이에요.${SPEC_LIB.length?' <b>제원 불러오기</b>로 조사해 둔 자료를 넣거나':''} 직접 입력할 수 있어요.</div>`;
+  const lp=c.specs&&c.specs.lib&&SPEC_LIB.find(p=>p.id===c.specs.lib);
+  if(lp&&(c.specs.libv||1)<(lp.v||1))out+=`<div class="note" style="margin:0 0 14px">이 차의 제원 자료가 새로 고쳐졌어요. <button type="button" class="sm" id="specLib">새 자료로 바꾸기</button></div>`;
   const groups=[...new Set([...SPEC_TPL.map(g=>g[0]),...rows.map(r=>r.g||'기타 소모품')])];
   out+=groups.map(g=>{const rs=rows.filter(r=>(r.g||'기타 소모품')===g);if(!rs.length)return '';
     return `<div class="sg"><h3>${h(g)}</h3><table class="st2 stack"><thead><tr><th>항목</th><th>규격</th><th>용량</th><th>순정 품번</th><th></th></tr></thead><tbody>${rs.map(r=>{const i=specRows(c).indexOf(r);
@@ -538,7 +541,7 @@ function specLibForm(c){
     <div style="display:grid;gap:8px">${SPEC_LIB.map((p,i)=>`<label class="switch" style="border:1.5px solid var(--line);border-radius:12px;padding:10px 12px"><input type="radio" name="lib" value="${i}" ${i===best?'checked':''}> <span><b>${h(p.label)}</b><br><span style="color:var(--mute);font-size:13px">${h(p.src||'')}</span></span></label>`).join('')}</div>
     ${acts()}`,f=>{
     const p=SPEC_LIB[+f.lib];if(!p)return false;
-    put({...c,specs:{rows:p.rows.map(r=>({...r})),src:p.src||p.label,lib:p.id,updated:Date.now()}});
+    put({...c,specs:{rows:p.rows.map(r=>({...r})),src:p.src||p.label,lib:p.id,libv:p.v||1,updated:Date.now()}});
     toast('제원을 불러왔어요');
   });
 }
