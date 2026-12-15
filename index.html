@@ -140,6 +140,16 @@ label>span{color:var(--mute)}
 .lit th:first-child,.lit td:first-child{text-align:left;white-space:normal}
 .lit th{color:var(--mute);font-weight:500}.lit tfoot td{font-weight:700;border-bottom:0}
 @media(max-width:600px){.li-h{display:none}.li-row{grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,1fr) 36px;padding-bottom:8px;border-bottom:1px dashed var(--line)}.li-row input[data-k=name]{grid-column:1/-1}.lit{margin-left:0}}
+.cost{display:grid;gap:8px}
+.crow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 8.5em;gap:12px;align-items:center;font-size:16px}
+.crow b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .t{height:12px;background:rgb(0 0 0/.08);border-radius:6px;overflow:hidden}
+:root[data-theme=dark] .crow .t{background:rgb(255 255 255/.12)}
+.crow .t i{display:block;height:100%;background:var(--bandInk);border-radius:6px}
+.crow .v{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;text-align:right;white-space:nowrap}
+.ctot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:2px solid var(--bandInk);margin-top:12px;padding-top:10px}
+.ctot span:first-child{font-weight:700;font-size:17px}
+.ctot .big{font-size:clamp(34px,5.5vw,56px)}
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.modal .g{grid-template-columns:minmax(0,1fr)}.rec{grid-template-columns:4.2em minmax(0,1fr) auto;gap:8px}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
@@ -157,8 +167,9 @@ label>span{color:var(--mute)}
   </div>
   <div class="wrap top">
     <div>
-      <div class="sub" id="yrLbl">올해 전체 유지비</div>
-      <div class="big num" id="yrTotal">0원</div>
+      <div class="sub" id="yrLbl" style="margin-bottom:8px">올해 차량별 유지비</div>
+      <div class="cost" id="yrCars"></div>
+      <div class="ctot"><span id="yrTotLbl">전체 유지비</span><span class="big num" id="yrTotal">0원</span></div>
       <div class="sub" id="yrSub">기록을 불러오는 중이에요</div>
     </div>
     <div>
@@ -295,8 +306,12 @@ function renderTop(cs){
   const y=String(new Date().getFullYear());
   const recs=all('rec').filter(r=>(r.date||'').startsWith(y));
   const tot=recs.reduce((s,r)=>s+(+r.amount||0),0);
-  $('#yrLbl').textContent=`${y}년 전체 유지비`;
+  $('#yrLbl').textContent=`${y}년 차량별 유지비`;
+  $('#yrTotLbl').textContent=`${y}년 전체 유지비`;
   $('#yrTotal').textContent=won(tot);
+  const per=cs.map(c=>({c,v:recs.filter(r=>r.car===c.id).reduce((s,r)=>s+(+r.amount||0),0)}));
+  const mx=Math.max(1,...per.map(x=>x.v));
+  $('#yrCars').innerHTML=per.map(({c,v})=>`<div class="crow"><b title="${h(c.name)}">${h(c.name)}</b><span class="t"><i style="width:${(v/mx*100).toFixed(1)}%"></i></span><span class="v">${won(v)}</span></div>`).join('');
   $('#yrSub').textContent=cs.length?`차량 ${cs.length}대 · 기록 ${recs.length}건`:'차량을 등록하면 여기에 합계가 보여요';
   const ds=all('due').filter(d=>items.get(d.car)).map(d=>({d,s:dueStatus(d)})).sort((a,b)=>a.s.score-b.s.score);
   const urgent=ds.filter(x=>x.s.lvl!=='ok');
