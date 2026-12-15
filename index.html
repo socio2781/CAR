@@ -55,7 +55,7 @@ label>span{color:var(--mute)}
 .dhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
 .dhead .info{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:15px;margin-top:6px}
 .dhead .info b{color:var(--ink);font-weight:500}
-.tabs{display:flex;gap:4px;border-bottom:1.5px solid var(--line);margin:20px 0 16px}
+.tabs{overflow-y:hidden;display:flex;gap:4px;border-bottom:1.5px solid var(--line);margin:20px 0 16px}
 .tabs button{border:0;border-radius:0;border-bottom:3px solid transparent;margin-bottom:-1.5px;color:var(--mute)}
 .tabs button.on{border-bottom-color:var(--ink);color:var(--ink);font-weight:700}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
@@ -150,9 +150,28 @@ label>span{color:var(--mute)}
 .ctot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:2px solid var(--bandInk);margin-top:12px;padding-top:10px}
 .ctot span:first-child{font-weight:700;font-size:17px}
 .ctot .big{font-size:clamp(34px,5.5vw,56px)}
+.sg{margin-bottom:18px}
+.sg h3{margin:0 0 6px}
+.st2{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+.st2 th:nth-child(1){width:17%}.st2 th:nth-child(2){width:33%}.st2 th:nth-child(3){width:12%}.st2 th:nth-child(4){width:19%}.st2 th:nth-child(5){width:19%}
+.st2 td{overflow-wrap:anywhere}.st2 td:first-child{white-space:normal}
+.st2 th,.st2 td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.st2 th{font-size:13px;color:var(--mute);font-weight:500}
+.st2 td:first-child{font-weight:700;white-space:nowrap}
+.st2 .pn{font-family:"Space Grotesk",monospace;font-weight:700;letter-spacing:.02em}
+.st2 .ops{white-space:nowrap;text-align:right}
+.st2 .ops button{min-height:34px;padding:0 10px;font-size:13px}
+.st2 .mm{color:var(--mute);font-size:13px}
+.se{display:grid;grid-template-columns:8.5em minmax(0,1.3fr) minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center;margin-bottom:6px}
+.se input{min-height:40px;padding:6px 8px;font-size:15px}
+.se b{font-size:14px}
+.seh{font-size:12px;color:var(--mute)}
+@media(max-width:600px){.se{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-bottom:8px;border-bottom:1px dashed var(--line)}.se b{grid-column:1/-1}.seh{display:none}.st2 .ops{text-align:start}}
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.modal .g{grid-template-columns:minmax(0,1fr)}.rec{grid-template-columns:4.2em minmax(0,1fr) auto;gap:8px}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:13px;font-weight:400}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0;font-size:16px}.stack td:first-child::before{display:none}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="band">
@@ -338,9 +357,9 @@ function renderDetail(){
   const sec=$('#detail');const c=items.get(ui.sel);
   if(!c){sec.hidden=true;return}
   sec.hidden=false;
-  const tabs=[['rec','기록'],['due','일정'],['part','부품'],['stat','통계']];
+  const tabs=[['rec','기록'],['due','일정'],['part','부품'],['spec','제원'],['stat','통계']];
   let body='';
-  if(ui.tab==='rec')body=recView(c);else if(ui.tab==='due')body=dueView(c);else if(ui.tab==='part')body=partView(c);else body=statView(c);
+  if(ui.tab==='rec')body=recView(c);else if(ui.tab==='due')body=dueView(c);else if(ui.tab==='part')body=partView(c);else if(ui.tab==='spec')body=specView(c);else body=statView(c);
   const keepId=['q','pq'].includes(document.activeElement?.id)?document.activeElement.id:null;
   sec.innerHTML=`<div class="dhead"><div><h2>${h(c.name)}</h2>
     <div class="info">${c.plate?`<span>번호판 <b>${h(c.plate)}</b></span>`:''}${c.model?`<span>차종 <b>${h(c.model)}</b></span>`:''}${c.year?`<span>연식 <b>${h(c.year)}</b></span>`:''}<span>주행 <b>${km(carOdo(c.id))}</b></span>${c.insurer?`<span>보험사 <b>${h(c.insurer)}</b></span>`:''}</div>
@@ -410,6 +429,62 @@ function partView(c){
       ${p.memo?`<div class="ex">${h(p.memo)}</div>`:''}
       ${hist.length?`<details><summary>교환 이력 ${hist.length}건</summary><ul>${hist.map(r=>`<li>${h(r.date)} · ${r.odo?km(r.odo)+' · ':''}${won(r.amount)}${r.place?' · '+h(r.place):''}${r.memo&&r.memo!==p.name?' · '+h(r.memo):''}</li>`).join('')}</ul></details>`:''}
       <div class="acts">${p.pn?`<button type="button" class="sm" data-cpn="${h(p.id)}">품번 복사</button>`:''}<button type="button" class="sm" data-epart="${h(p.id)}">수정</button><button type="button" class="sm pri" data-swap="${h(p.id)}">교환했어요</button></div></div>`}).join('');
+}
+
+const SPEC_TPL=[
+  ['오일·액류',['엔진오일','자동변속기오일','브레이크액','냉각수(부동액)','파워스티어링오일','디퍼렌셜오일','트랜스퍼오일']],
+  ['타이어',['타이어(앞)','타이어(뒤)','타이어 공기압']],
+  ['필터',['오일필터','에어클리너 필터','에어컨 필터','연료필터']],
+  ['기타 소모품',['와이퍼(운전석)','와이퍼(조수석)','와이퍼(뒤)','배터리','점화플러그']]
+];
+/* 차종별 제원 프리셋: 조사 후 추가 */
+const SPEC_LIB=[];
+const SPEC_PCAT={'엔진오일':'엔진오일','오일필터':'오일필터','에어클리너 필터':'에어필터','에어컨 필터':'에어컨필터','연료필터':'연료필터','브레이크액':'브레이크오일','자동변속기오일':'미션오일','냉각수(부동액)':'냉각수','타이어(앞)':'타이어','타이어(뒤)':'타이어','와이퍼(운전석)':'와이퍼','와이퍼(조수석)':'와이퍼','와이퍼(뒤)':'와이퍼','배터리':'배터리','점화플러그':'점화플러그'};
+function specRows(c){return (c.specs&&c.specs.rows)||[]}
+function specView(c){
+  const rows=specRows(c).filter(r=>r.spec||r.cap||r.pn||r.memo);
+  const lib=SPEC_LIB.length?`<button type="button" class="sm" id="specLib">제원 불러오기</button>`:'';
+  let out=`<div class="bar"><button type="button" class="sm pri" id="specEdit">${rows.length?'제원 수정':'제원 직접 입력'}</button>${lib}</div>`;
+  if(!rows.length)return out+`<div class="empty">엔진오일, 미션오일, 브레이크액, 냉각수 규격과 용량, 순정 타이어 사이즈, 필터류 순정 품번을 한곳에 모아 두는 곳이에요.${SPEC_LIB.length?' <b>제원 불러오기</b>로 조사해 둔 자료를 넣거나':''} 직접 입력할 수 있어요.</div>`;
+  const groups=[...new Set([...SPEC_TPL.map(g=>g[0]),...rows.map(r=>r.g||'기타 소모품')])];
+  out+=groups.map(g=>{const rs=rows.filter(r=>(r.g||'기타 소모품')===g);if(!rs.length)return '';
+    return `<div class="sg"><h3>${h(g)}</h3><table class="st2 stack"><thead><tr><th>항목</th><th>규격</th><th>용량</th><th>순정 품번</th><th></th></tr></thead><tbody>${rs.map(r=>{const i=specRows(c).indexOf(r);
+      return `<tr><td>${h(r.k)}</td><td>${h(r.spec)}${r.memo?`<div class="mm">${h(r.memo)}</div>`:''}</td><td>${h(r.cap)}</td><td class="pn">${h(r.pn)}</td><td class="ops">${r.pn?`<button type="button" data-spn="${i}">품번 복사</button> `:''}<button type="button" data-s2p="${i}">부품에 추가</button></td></tr>`}).join('')}</tbody></table></div>`}).join('');
+  const sp=c.specs||{};
+  out+=`<p style="color:var(--mute);font-size:13px">${sp.src?h('기준: '+sp.src)+'<br>':''}같은 차종이라도 연식, 엔진, 옵션에 따라 다를 수 있어요. 주문 전에 부품몰에서 차대번호로 한 번 더 확인해 주세요.</p>`;
+  return out;
+}
+function specForm(c){
+  pendingDel=null;
+  const cur=specRows(c);
+  const tpl=SPEC_TPL.flatMap(([g,ks])=>ks.map(k=>({g,k})));
+  const rows=[...tpl.map(t=>({...t,...(cur.find(r=>r.k===t.k)||{})})),...cur.filter(r=>!tpl.some(t=>t.k===r.k))];
+  const row=(r,i)=>`<div class="se" data-i="${i}"><b>${r.custom||!tpl.some(t=>t.k===r.k)?`<input data-f="k" value="${h(r.k)}" placeholder="항목 이름">`:h(r.k)}</b><input data-f="spec" value="${h(r.spec||'')}" placeholder="규격" aria-label="${h(r.k)} 규격"><input data-f="cap" value="${h(r.cap||'')}" placeholder="용량" aria-label="${h(r.k)} 용량"><input data-f="pn" value="${h(r.pn||'')}" placeholder="순정 품번" aria-label="${h(r.k)} 품번"><input data-f="memo" value="${h(r.memo||'')}" placeholder="메모" aria-label="${h(r.k)} 메모"></div>`;
+  open(`<h2>제원 수정 · ${h(c.name)}</h2>
+    <div class="se seh"><span>항목</span><span>규격</span><span>용량</span><span>순정 품번</span><span>메모</span></div>
+    <div id="seRows">${rows.map((r,i)=>(i===0||rows[i-1].g!==r.g?`<div style="font-weight:700;margin:10px 0 4px">${h(r.g||'기타 소모품')}</div>`:'')+row(r,i)).join('')}</div>
+    <button type="button" class="sm" id="seAdd" style="justify-self:start">+ 항목 추가</button>
+    ${fld('src','자료 기준 (예: 2019년식 가솔린 2.5, 정비지침서)',(c.specs||{}).src,'text')}
+    ${acts()}`,f=>{
+    const out=[];
+    modal.querySelectorAll('.se[data-i]').forEach(el=>{const i=+el.dataset.i;const base=rows[i]||{g:'기타 소모품'};const g=k=>el.querySelector(`[data-f=${k}]`)?.value.trim()||'';
+      const r={g:base.g||'기타 소모품',k:el.querySelector('[data-f=k]')?g('k'):base.k,spec:g('spec'),cap:g('cap'),pn:g('pn'),memo:g('memo')};
+      if(r.k&&(r.spec||r.cap||r.pn||r.memo))out.push(r)});
+    put({...c,specs:{rows:out,src:(f.src||'').trim(),updated:Date.now()}});
+    toast('제원을 저장했어요');
+  });
+  modal.querySelector('#seAdd').addEventListener('click',()=>{const i=rows.length;rows.push({g:'기타 소모품',k:'',custom:1});modal.querySelector('#seRows').insertAdjacentHTML('beforeend',row(rows[i],i));modal.querySelector(`.se[data-i="${i}"] input`).focus()});
+}
+function specLibForm(c){
+  pendingDel=null;
+  open(`<h2>제원 불러오기 · ${h(c.name)}</h2>
+    <p style="margin:0;color:var(--mute)">이 차에 맞는 차종을 고르세요. ${specRows(c).length?'지금 적혀 있는 제원은 고른 자료로 바뀌어요.':''}</p>
+    <div style="display:grid;gap:8px">${SPEC_LIB.map((p,i)=>`<label class="switch" style="border:1.5px solid var(--line);border-radius:12px;padding:10px 12px"><input type="radio" name="lib" value="${i}" ${i===0?'checked':''}> <span><b>${h(p.label)}</b><br><span style="color:var(--mute);font-size:13px">${h(p.src||'')}</span></span></label>`).join('')}</div>
+    ${acts()}`,f=>{
+    const p=SPEC_LIB[+f.lib];if(!p)return false;
+    put({...c,specs:{rows:p.rows.map(r=>({...r})),src:p.src||p.label,lib:p.id,updated:Date.now()}});
+    toast('제원을 불러왔어요');
+  });
 }
 
 function statView(c){
@@ -759,6 +834,11 @@ document.addEventListener('click',e=>{
   else if(d.swap)swapForm(items.get(d.swap));
   else if(d.cpn){const pn=items.get(d.cpn)?.pn||'';navigator.clipboard.writeText(pn).then(()=>toast('품번을 복사했어요: '+pn),()=>toast('품번: '+pn))}
   else if(t.id==='addPart')partForm();
+  else if(t.id==='specEdit')specForm(items.get(ui.sel));
+  else if(t.id==='specLib')specLibForm(items.get(ui.sel));
+  else if(d.spn){const r=specRows(items.get(ui.sel))[+d.spn];navigator.clipboard.writeText(r.pn).then(()=>toast('품번을 복사했어요: '+r.pn),()=>toast('품번: '+r.pn))}
+  else if(d.s2p){const c=items.get(ui.sel);const r=specRows(c)[+d.s2p];const ex=partsOf(c.id).find(p=>p.name===r.k);
+    if(ex&&ex.pn===r.pn){toast('이미 부품 탭에 있어요')}else{put({...(ex||{kind:'part',car:c.id,created:Date.now(),price:0,every:0,everyKm:0,last:'',lastKm:0,shop:'',brand:''}),name:r.k,pcat:SPEC_PCAT[r.k]||'기타',ptype:'순정',pn:r.pn,spec:[r.spec,r.cap].filter(Boolean).join(' '),memo:r.memo||ex?.memo||''});toast('부품 탭에 추가했어요')}}
   else if(t.id==='addLink')linkForm();
   else if(d.elink)linkForm(items.get(d.elink));
   else if(t.id==='pall'){ui.pall=!ui.pall;render()}
