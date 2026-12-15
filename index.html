@@ -437,8 +437,63 @@ const SPEC_TPL=[
   ['필터',['오일필터','에어클리너 필터','에어컨 필터','연료필터']],
   ['기타 소모품',['와이퍼(운전석)','와이퍼(조수석)','와이퍼(뒤)','배터리','점화플러그']]
 ];
-/* 차종별 제원 프리셋: 조사 후 추가 */
-const SPEC_LIB=[];
+/* 차종별 제원 프리셋 */
+const R=(g,k,spec,cap,pn,memo)=>({g,k,spec:spec||'',cap:cap||'',pn:pn||'',memo:memo||''});
+const O='오일·액류',T='타이어',F='필터',E='기타 소모품';
+const SPEC_LIB=[
+ {id:'glc63s-c253-2023',label:'메르세데스-AMG GLC 63 S 4MATIC+ 쿠페 (C253, 2023, M177 4.0 V8)',match:/glc|붕붕|amg|벤츠/i,
+  src:'C253 GLC 63 S 4MATIC+ (M177.980) 공개 부품·정비 자료 기준, 2026년 12월 조사',
+  rows:[
+  R(O,'엔진오일','MB 229.5 승인, 0W-40 또는 5W-40','약 9.0L (필터 포함)','','교환 시기는 계기판 서비스 안내에 따르기'),
+  R(O,'자동변속기오일','MB 236.17 (AMG SPEEDSHIFT MCT 9단)','레벨 체크로 주입','A 002 989 06 03','오일팬·필터 세트 A 725 270 31 14 (주문 전 차대번호로 확인)'),
+  R(O,'브레이크액','DOT 4 Plus (MB 331.0)','','','2년마다 교환 권장'),
+  R(O,'냉각수(부동액)','MB 325.6 (원액, 물과 50:50) 또는 MB 326.6 (희석액)','엔진 11.1L + 저온 회로 4.6L','',''),
+  R(O,'파워스티어링오일','전동식 스티어링 (오일 없음)','','',''),
+  R(O,'디퍼렌셜오일','뒤: MB 235.61 (AMG 디퍼렌셜 록 사양)','','','4MATIC+ 앞 디퍼렌셜 오일은 정비소에서 차대번호로 확인'),
+  R(O,'트랜스퍼오일','MB 236.15','약 0.7L','',''),
+  R(T,'타이어(앞)','265/40 R21 105Y XL','','',''),
+  R(T,'타이어(뒤)','295/35 R21 107Y XL','','','휠 10.0J x 21 ET28'),
+  R(T,'타이어 공기압','앞 2.9bar(42psi) / 뒤 2.8bar(41psi)','','','미국 사양 기준. 운전석 문 기둥 스티커 값을 우선'),
+  R(F,'오일필터','MANN HU 6008 z 동급','','A 278 180 00 09','드레인 플러그 와셔 함께 교환'),
+  R(F,'에어클리너 필터','좌우 동일 품번','2개','A 177 094 00 04',''),
+  R(F,'에어컨 필터','실내 활성탄 필터 (MANN CUK 26 023 동급)','','A 205 835 01 47','외기 흡입부 필터 A 166 830 02 18 별도'),
+  R(F,'연료필터','연료탱크 내장형','','','정기 교환 부품 아님'),
+  R(E,'점화플러그','NGK ILZFR7H 계열, 간극 0.7mm, 조임 23Nm','8개','A 000 159 05 00','주문 전 차대번호로 확인'),
+  R(E,'배터리','AGM 80Ah 800A (옵션에 따라 70Ah 760A)','','','기존 배터리 라벨 확인')]},
+ {id:'sorento-um-20d-2wd-2015',label:'기아 올 뉴 쏘렌토 (UM, 2015) R2.0 디젤 2WD 자동',match:/쏘렌|쏘렝|sorento|um/i,
+  src:'올 뉴 쏘렌토(UM) R2.0 e-VGT 디젤 취급설명서 수치와 현대모비스 순정 품번 기준, 2026년 12월 조사',
+  rows:[
+  R(O,'엔진오일','ACEA C2 또는 C3 (DPF 대응 저회분 디젤유, 5W-30 등)','6.3L','',''),
+  R(O,'자동변속기오일','기아 순정 ATF SP-IV','전체 7.7L','','교환 시 실제 주입량은 전체 용량보다 적어요'),
+  R(O,'브레이크액','DOT-3 또는 DOT-4','','',''),
+  R(O,'냉각수(부동액)','현대·기아 순정 장수명 부동액 (물과 50:50)','','',''),
+  R(O,'파워스티어링오일','전동식 스티어링 MDPS (오일 없음)','','',''),
+  R(T,'타이어(앞)','235/55 R19','','','휠 7.5J x 19'),
+  R(T,'타이어(뒤)','235/55 R19','','',''),
+  R(T,'타이어 공기압','앞뒤 235kPa (34psi)','','','운전석 문 기둥 스티커 값을 우선'),
+  R(F,'오일필터','R2.0/R2.2 디젤용','','26320-2F100',''),
+  R(F,'에어클리너 필터','디젤용','','28113-A9200','가솔린은 28113-A9100이라 헷갈리지 않게 주의'),
+  R(F,'에어컨 필터','','','97133-C5000',''),
+  R(F,'연료필터','디젤 연료필터 카트리지','','31922-A9000','2014년 5월 이후 생산 디젤'),
+  R(E,'와이퍼(운전석)','650mm','','',''),
+  R(E,'와이퍼(조수석)','400mm','','','')]},
+ {id:'520d-g30-2018',label:'BMW 520d (G30, 2018) B47 2.0 디젤 후륜 자동',match:/520|g30|bmw|벰베/i,
+  src:'G30 520d (B47D20) 공개 부품·정비 자료 기준, 2026년 12월 조사',
+  rows:[
+  R(O,'엔진오일','BMW Longlife-04 승인, 0W-30 또는 5W-30','약 5.2L (필터 포함)','',''),
+  R(O,'자동변속기오일','BMW ATF 3+ (ZF 8단, ZF LifeGuard 8 동급)','오일팬 교환 시 약 5.0L (전체 8.5L)','83 22 2 289 720','오일팬·필터 일체형, 품번은 차대번호로 확인'),
+  R(O,'브레이크액','DOT 4 LV (저점도)','','','2년마다 교환 권장'),
+  R(O,'냉각수(부동액)','BMW 순정 부동액 (물과 50:50)','','83 51 2 355 290',''),
+  R(O,'파워스티어링오일','전동식 스티어링 (오일 없음)','','',''),
+  R(O,'디퍼렌셜오일','뒤: BMW Hypoid Axle Oil G3','약 1.0L','83 22 2 413 512','평생 오일로 안내되지만 10만km 전후 교환하는 경우가 많아요'),
+  R(T,'타이어(앞)','245/40 R19 (휠 8J x 19 ET30)','','','530i 19인치 휠 기준'),
+  R(T,'타이어(뒤)','275/35 R19 (휠 9J x 19 ET44) 또는 앞과 같은 245/40 R19','','','앞뒤 다른 사이즈인지 타이어 옆면으로 확인'),
+  R(T,'타이어 공기압','앞 2.3bar(33psi) / 뒤 2.5bar(36psi)','','','운전석 문 기둥 스티커 값을 우선'),
+  R(F,'오일필터','MANN HU 6014/1 z 동급','','11 42 8 575 211',''),
+  R(F,'에어클리너 필터','MANN C 28 038 동급','','13 71 8 577 171','한랭지 사양은 13 71 8 577 170'),
+  R(F,'에어컨 필터','활성탄 필터 세트 (2개)','','64 11 5 A1B DB6','구 품번 64 11 9 366 401 / 402'),
+  R(F,'연료필터','디젤 연료필터 카트리지','','13 32 8 591 019','구 품번 13 32 8 582 008')]}
+];
 const SPEC_PCAT={'엔진오일':'엔진오일','오일필터':'오일필터','에어클리너 필터':'에어필터','에어컨 필터':'에어컨필터','연료필터':'연료필터','브레이크액':'브레이크오일','자동변속기오일':'미션오일','냉각수(부동액)':'냉각수','타이어(앞)':'타이어','타이어(뒤)':'타이어','와이퍼(운전석)':'와이퍼','와이퍼(조수석)':'와이퍼','와이퍼(뒤)':'와이퍼','배터리':'배터리','점화플러그':'점화플러그'};
 function specRows(c){return (c.specs&&c.specs.rows)||[]}
 function specView(c){
@@ -449,7 +504,7 @@ function specView(c){
   const groups=[...new Set([...SPEC_TPL.map(g=>g[0]),...rows.map(r=>r.g||'기타 소모품')])];
   out+=groups.map(g=>{const rs=rows.filter(r=>(r.g||'기타 소모품')===g);if(!rs.length)return '';
     return `<div class="sg"><h3>${h(g)}</h3><table class="st2 stack"><thead><tr><th>항목</th><th>규격</th><th>용량</th><th>순정 품번</th><th></th></tr></thead><tbody>${rs.map(r=>{const i=specRows(c).indexOf(r);
-      return `<tr><td>${h(r.k)}</td><td>${h(r.spec)}${r.memo?`<div class="mm">${h(r.memo)}</div>`:''}</td><td>${h(r.cap)}</td><td class="pn">${h(r.pn)}</td><td class="ops">${r.pn?`<button type="button" data-spn="${i}">품번 복사</button> `:''}<button type="button" data-s2p="${i}">부품에 추가</button></td></tr>`}).join('')}</tbody></table></div>`}).join('');
+      return `<tr><td>${h(r.k)}</td><td>${h(r.spec)}${r.memo?`<div class="mm">${h(r.memo)}</div>`:''}</td><td>${h(r.cap)}</td><td class="pn">${h(r.pn)}</td><td class="ops">${r.pn?`<button type="button" data-spn="${i}">품번 복사</button> `:''}${SPEC_PCAT[r.k]||r.pn?`<button type="button" data-s2p="${i}">부품에 추가</button>`:''}</td></tr>`}).join('')}</tbody></table></div>`}).join('');
   const sp=c.specs||{};
   out+=`<p style="color:var(--mute);font-size:13px">${sp.src?h('기준: '+sp.src)+'<br>':''}같은 차종이라도 연식, 엔진, 옵션에 따라 다를 수 있어요. 주문 전에 부품몰에서 차대번호로 한 번 더 확인해 주세요.</p>`;
   return out;
@@ -477,9 +532,10 @@ function specForm(c){
 }
 function specLibForm(c){
   pendingDel=null;
+  const txt=[c.name,c.model,c.memo].join(' ');let best=SPEC_LIB.findIndex(p=>p.match&&p.match.test(txt));if(best<0)best=0;
   open(`<h2>제원 불러오기 · ${h(c.name)}</h2>
     <p style="margin:0;color:var(--mute)">이 차에 맞는 차종을 고르세요. ${specRows(c).length?'지금 적혀 있는 제원은 고른 자료로 바뀌어요.':''}</p>
-    <div style="display:grid;gap:8px">${SPEC_LIB.map((p,i)=>`<label class="switch" style="border:1.5px solid var(--line);border-radius:12px;padding:10px 12px"><input type="radio" name="lib" value="${i}" ${i===0?'checked':''}> <span><b>${h(p.label)}</b><br><span style="color:var(--mute);font-size:13px">${h(p.src||'')}</span></span></label>`).join('')}</div>
+    <div style="display:grid;gap:8px">${SPEC_LIB.map((p,i)=>`<label class="switch" style="border:1.5px solid var(--line);border-radius:12px;padding:10px 12px"><input type="radio" name="lib" value="${i}" ${i===best?'checked':''}> <span><b>${h(p.label)}</b><br><span style="color:var(--mute);font-size:13px">${h(p.src||'')}</span></span></label>`).join('')}</div>
     ${acts()}`,f=>{
     const p=SPEC_LIB[+f.lib];if(!p)return false;
     put({...c,specs:{rows:p.rows.map(r=>({...r})),src:p.src||p.label,lib:p.id,updated:Date.now()}});
