@@ -478,14 +478,14 @@ const ODO={n:'odo',l:'주행거리 (km)',t:'number'};
 const RF={
   '주유':[{n:'liters',l:'주유량 (L)',t:'number'},{n:'unit',l:'리터당 가격 (원)',t:'number'},{n:'fuelType',l:'유종',o:['휘발유','고급휘발유','경유','LPG']},{n:'full',l:'가득 주유',o:['예','아니오']},ODO,{n:'place',l:'주유소'}],
   '충전':[{n:'liters',l:'충전량 (kWh)',t:'number'},{n:'unit',l:'kWh당 가격 (원)',t:'number'},{n:'chargeType',l:'충전 방식',o:['급속','완속','집밥(가정)']},ODO,{n:'place',l:'충전소'}],
-  '정비':[{n:'memo',l:'정비 내용',full:1,ph:'엔진오일·필터 교환, 하체 점검…'},{n:'place',l:'정비소'},ODO,{n:'labor',l:'공임 (원)',t:'number'},{n:'items',t:'items'}],
+  '정비':[{n:'memo',l:'정비 내용',full:1,ph:'엔진오일·필터 교환, 하체 점검…'},{n:'place',l:'정비소'},ODO,{n:'items',t:'items'}],
   '소모품':[{n:'memo',l:'품목',full:1,ph:'와이퍼, 에어컨 필터…'},{n:'place',l:'구매·교환처'},ODO,{n:'items',t:'items'}],
   '보험':[{n:'insurer',l:'보험사'},{n:'policyNo',l:'증권번호'},{n:'start',l:'보험 시작일',t:'date'},{n:'end',l:'보험 만기일',t:'date',due:'자동차보험 갱신'},{n:'memo',l:'보장 내용·특약',full:1}],
   '세금':[{n:'taxType',l:'세금 종류',o:['자동차세 (6월분)','자동차세 (12월분)','자동차세 연납','취득세','과태료·범칙금','기타']},{n:'place',l:'납부처',ph:'위택스, 은행…'}],
   '검사':[{n:'inspType',l:'검사 종류',o:['정기검사','종합검사','튜닝·구조변경','기타']},{n:'result',l:'결과',o:['합격','불합격','재검사']},{n:'place',l:'검사소'},ODO,{n:'nextDate',l:'다음 검사일',t:'date',due:'정기검사'}],
   '주차·통행':[{n:'memo',l:'내용',ph:'하이패스 충전, 공영주차장…'},{n:'place',l:'장소'}],
   '세차':[{n:'washType',l:'세차 방식',o:['자동세차','셀프세차','손세차','출장세차']},{n:'place',l:'장소'}],
-  '사고·수리':[{n:'memo',l:'사고·수리 내용',full:1},{n:'place',l:'수리처'},ODO,{n:'insClaim',l:'보험 처리',o:['안 함','자차 처리','상대방 보험']},{n:'deductible',l:'자기부담금 (원)',t:'number'},{n:'labor',l:'공임 (원)',t:'number'},{n:'items',t:'items'}],
+  '사고·수리':[{n:'memo',l:'사고·수리 내용',full:1},{n:'place',l:'수리처'},ODO,{n:'insClaim',l:'보험 처리',o:['안 함','자차 처리','상대방 보험']},{n:'deductible',l:'자기부담금 (원)',t:'number'},{n:'items',t:'items'}],
   '기타':[{n:'memo',l:'내용',full:1},{n:'place',l:'장소'}]
 };
 const RKEYS=[...new Set(Object.values(RF).flat().map(x=>x.n))];
@@ -506,7 +506,7 @@ function recForm(r,pre){
     for(const k of RKEYS)delete o[k];delete o.memo;delete o.items;
     const spec=RF[f.cat]||RF['기타'];
     for(const x of spec){if(x.t==='items'){o.items=readItems();continue}const val=f[x.n]??'';o[x.n]=x.t==='number'?(+val||0):String(val).trim()}
-    delete o.partsCost;
+    delete o.partsCost;delete o.labor;
     if(!spec.some(x=>x.n==='memo'))o.memo=(f.memo||'').trim();
     o.odo=+o.odo||0;o.liters=+o.liters||0;o.place=o.place||'';
     let amt=+f.amount||0;
@@ -544,8 +544,9 @@ function itemRow(it){
 function itemsEditor(v){
   let its=v.items||[];
   if(!its.length&&v.partsCost)its=[{name:'부품',unit:v.partsCost,qty:1}];
+  if(v.labor)its=[...its,{name:'공임',unit:v.labor,qty:1}];
   const ps=partsOf(ui.sel);
-  const names=[...new Set([...all('rec').flatMap(r=>(r.items||[]).map(i=>i.name)),...ps.map(p=>p.name),...PCATS])].filter(Boolean);
+  const names=[...new Set([...all('rec').flatMap(r=>(r.items||[]).map(i=>i.name)),...ps.map(p=>p.name),'공임',...PCATS])].filter(Boolean);
   return `<div class="full li"><b style="font-size:15px">상세 품목</b>
     <div class="li-h"><span>품목</span><span>단가 (원)</span><span>수량</span><span style="text-align:right">금액</span><span></span></div>
     <div id="liRows">${(its.length?its:[{}]).map(itemRow).join('')}</div>
@@ -568,7 +569,7 @@ function updCalc(){
   }else if(modal.elements.amount)modal.elements.amount.readOnly=false;
 
   const el=modal.querySelector('#calc');if(!el)return;const E=modal.elements;
-  if(tot&&(itemsSum(readItems())||+E.labor?.value)){el.textContent='금액은 상세 품목과 공임을 더해 자동으로 계산돼요.';el.hidden=false;return}
+  if(tot&&(itemsSum(readItems())||+E.labor?.value)){el.textContent='금액은 상세 품목을 모두 더해 자동으로 계산돼요.';el.hidden=false;return}
   const l=+E.liters?.value,u=+E.unit?.value,a=+E.amount?.value,pc=+E.partsCost?.value||0,lb=+E.labor?.value||0;
   let t='';
   if(l&&u&&!a)t=`금액을 비워 두면 ${won(l*u)}으로 저장돼요.`;
