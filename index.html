@@ -357,7 +357,7 @@ function renderDetail(){
   const sec=$('#detail');const c=items.get(ui.sel);
   if(!c){sec.hidden=true;return}
   sec.hidden=false;
-  const tabs=[['rec','기록'],['due','일정'],['part','부품'],['spec','제원'],['stat','통계']];
+  const tabs=[['rec','검색'],['due','일정'],['part','부품'],['spec','제원'],['stat','통계']];
   let body='';
   if(ui.tab==='rec')body=recView(c);else if(ui.tab==='due')body=dueView(c);else if(ui.tab==='part')body=partView(c);else if(ui.tab==='spec')body=specView(c);else body=statView(c);
   const keepId=['q','pq'].includes(document.activeElement?.id)?document.activeElement.id:null;
