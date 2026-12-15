@@ -125,6 +125,21 @@ label>span{color:var(--mute)}
 .lk a:hover b{text-decoration:underline}
 .lk a span{color:var(--mute);font-size:13px;overflow-wrap:anywhere}
 .lk button{border:0;border-left:1.5px solid var(--line);border-radius:0 12px 12px 0;min-width:44px;padding:0 8px;color:var(--mute);font-size:13px}
+.li{display:grid;gap:6px;border:1.5px solid var(--line);border-radius:12px;padding:10px}
+.li-h,.li-row{display:grid;grid-template-columns:minmax(0,1fr) 7em 4.5em 7em 36px;gap:6px;align-items:center}
+.li-h{font-size:13px;color:var(--mute)}
+.li-row input{min-height:40px;padding:6px 8px}
+.li-a{text-align:right;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:15px;white-space:nowrap}
+.li-x{min-height:36px;padding:0;border:0;color:var(--mute);font-size:20px}
+.li-f{display:flex;gap:8px;flex-wrap:wrap}.li-f select{width:auto;flex:1;min-width:12em}
+.li-t{display:grid;gap:2px;justify-items:end;font-size:15px;border-top:1px solid var(--line);padding-top:8px}
+.li-t b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+.lit{margin:-4px 0 10px 6.2em;overflow-x:auto}
+.lit table{border-collapse:collapse;font-size:14px;min-width:min(100%,460px)}
+.lit th,.lit td{padding:4px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.lit th:first-child,.lit td:first-child{text-align:left;white-space:normal}
+.lit th{color:var(--mute);font-weight:500}.lit tfoot td{font-weight:700;border-bottom:0}
+@media(max-width:600px){.li-h{display:none}.li-row{grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,1fr) 36px;padding-bottom:8px;border-bottom:1px dashed var(--line)}.li-row input[data-k=name]{grid-column:1/-1}.lit{margin-left:0}}
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.modal .g{grid-template-columns:minmax(0,1fr)}.rec{grid-template-columns:4.2em minmax(0,1fr) auto;gap:8px}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
@@ -325,7 +340,7 @@ function recView(c){
   let rs=recsOf(c.id);
   const used=[...new Set(rs.map(r=>r.cat))];
   if(ui.cat!=='전체')rs=rs.filter(r=>r.cat===ui.cat);
-  if(ui.q){const q=ui.q.toLowerCase();rs=rs.filter(r=>[r.memo,r.place,r.cat].join(' ').toLowerCase().includes(q))}
+  if(ui.q){const q=ui.q.toLowerCase();rs=rs.filter(r=>[r.memo,r.place,r.cat,...(r.items||[]).map(i=>i.name)].join(' ').toLowerCase().includes(q))}
   const chips=['전체',...CATS.filter(k=>used.includes(k))].map(k=>`<button type="button" class="chip ${ui.cat===k?'on':''}" data-cat="${h(k)}">${h(k)}</button>`).join('');
   let out=`<div class="bar"><input id="q" type="search" placeholder="내용·장소 검색" value="${h(ui.q)}" aria-label="기록 검색">${chips}</div>`;
   if(!rs.length)return out+`<div class="empty">${recsOf(c.id).length?'조건에 맞는 기록이 없어요.':'아직 기록이 없어요. 주유하거나 정비를 받으면 <b>+ 기록 추가</b>로 남겨 보세요.'}</div>`;
@@ -337,7 +352,7 @@ function recView(c){
       const ex=[r.fuelType&&r.cat==='주유'?r.fuelType:'',r.chargeType,r.taxType,r.inspType,r.result,r.washType,r.insurer&&r.cat==='보험'?r.insurer:'',r.end?'만기 '+r.end.replace(/-/g,'.'):'',r.place,r.odo&&km(r.odo),r.liters&&(+r.liters)+(r.cat==='충전'?'kWh':'L'),r.unit&&(won(r.unit)+(r.cat==='충전'?'/kWh':'/L')),r.insClaim&&r.insClaim!=='안 함'?r.insClaim:''].filter(Boolean).join(' · ');
       return `<button type="button" class="rec" data-rec="${h(r.id)}"><span class="dt">${h((r.date||'').slice(5).replace('-','.'))}</span>
       <span><span class="ttl"><span class="tag ${r.cat==='주유'||r.cat==='충전'?'m':''}">${h(r.cat)}</span><span>${h(r.memo||r.taxType||r.inspType||r.washType||r.cat)}</span></span>${ex?`<span class="ex">${h(ex)}</span>`:''}</span>
-      <span class="amt">${won(r.amount)}</span></button>`}).join('');
+      <span class="amt">${won(r.amount)}</span></button>${r.items&&r.items.length?`<div class="lit"><table><thead><tr><th>품목</th><th>단가</th><th>수량</th><th>금액</th></tr></thead><tbody>${r.items.map(i=>`<tr><td>${h(i.name)}</td><td>${won(i.unit)}</td><td>${h(+i.qty||0)}</td><td>${won((+i.unit||0)*(+i.qty||0))}</td></tr>`).join('')}</tbody><tfoot>${r.labor?`<tr><td colspan="3">품목 합계</td><td>${won(itemsSum(r.items))}</td></tr><tr><td colspan="3">공임</td><td>${won(r.labor)}</td></tr>`:''}<tr><td colspan="3">총액</td><td>${won(r.amount)}</td></tr></tfoot></table></div>`:''}`}).join('');
   }
   return out;
 }
@@ -367,7 +382,7 @@ function partView(c){
   if(!ps.length)return out+`<div class="empty">${(allMode?all('part'):partsOf(c.id)).length?'검색 결과가 없어요.':'엔진오일, 필터, 와이퍼, 타이어처럼 자주 바꾸는 부품의 품번과 규격을 적어 두면, 교환할 때 바로 찾아볼 수 있어요.'}</div>`;
   return out+ps.map(p=>{
     const st=partStatus(p);
-    const hist=all('rec').filter(r=>r.part===p.id).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+    const hist=all('rec').filter(r=>r.part===p.id||(r.items||[]).some(i=>i.part===p.id)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
     const ex=[p.spec,p.brand,p.price&&('약 '+won(p.price)),(p.every||p.everyKm)&&('교환 주기 '+[p.every&&p.every+'개월',p.everyKm&&km(p.everyKm)].filter(Boolean).join(' 또는 '))].filter(Boolean).join(' · ');
     const last=p.last?`마지막 교환 ${p.last.replace(/-/g,'.')}${p.lastKm?' · '+km(p.lastKm):''}`:'교환 기록 없음';
     const shop=p.shop?(/^https:\/\//.test(p.shop)?`<a href="${h(p.shop)}" target="_blank" rel="noopener">구매처 열기</a>`:`구매처 ${h(p.shop)}`):'';
@@ -423,6 +438,8 @@ const fld=(name,label,val,type='text',extra='')=>`<label class="${extra.includes
 const sel=(name,label,opts,val,cls='')=>`<label class="${cls}"><span>${label}</span><select name="${name}">${opts.map(o=>`<option ${o===val?'selected':''}>${h(o)}</option>`).join('')}</select></label>`;
 let pendingDel=null;
 modal.addEventListener('click',e=>{
+  if(e.target.id==='liAdd'){modal.querySelector('#liRows').insertAdjacentHTML('beforeend',itemRow());const rs=modal.querySelectorAll('.li-row');rs[rs.length-1].querySelector('input').focus();updCalc();return}
+  if(e.target.classList.contains('li-x')){const rows=modal.querySelectorAll('.li-row');if(rows.length>1)e.target.closest('.li-row').remove();else e.target.closest('.li-row').querySelectorAll('input').forEach(i=>i.value=i.dataset.k==='qty'?1:'');updCalc();return}
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.close)close();
   if(t.dataset.del){
@@ -434,7 +451,8 @@ modal.addEventListener('click',e=>{
   if(t.dataset.lpreset){const p=LPRESETS[+t.dataset.lpreset];modal.elements.title.value=p.t;modal.elements.url.value=p.u;modal.elements.lcat.value=p.c}
   if(t.dataset.preset){const p=PRESETS[+t.dataset.preset];modal.elements.title.value=p.t;modal.elements.every.value=p.m||'';modal.elements.everyKm.value=p.k||'';if(p.k&&!modal.elements.km.value){modal.elements.km.value=carOdo(modal.dataset.car)+p.k}}
 });
-modal.addEventListener('change',e=>{if(e.target.name==='cat'){const xf=modal.querySelector('#xf');if(xf){const v=Object.fromEntries(new FormData(modal));xf.innerHTML=recFieldsHtml(e.target.value,v);updCalc()}}});
+modal.addEventListener('change',e=>{if(e.target.id==='liPart'&&e.target.value){const p=items.get(e.target.value);const rows=modal.querySelector('#liRows');const last=rows.lastElementChild;const html=itemRow({name:[p.name,p.spec].filter(Boolean).join(' '),unit:p.price||'',qty:1,part:p.id});if(last&&![...last.querySelectorAll('input')].some(i=>i.dataset.k!=='qty'&&i.value))last.outerHTML=html;else rows.insertAdjacentHTML('beforeend',html);e.target.value='';updCalc();return}
+  if(e.target.name==='cat'){const xf=modal.querySelector('#xf');if(xf){const v=Object.fromEntries(new FormData(modal));v.items=readItems();xf.innerHTML=recFieldsHtml(e.target.value,v);updCalc()}}});
 modal.addEventListener('input',()=>updCalc());
 
 function carForm(c){
@@ -460,14 +478,14 @@ const ODO={n:'odo',l:'주행거리 (km)',t:'number'};
 const RF={
   '주유':[{n:'liters',l:'주유량 (L)',t:'number'},{n:'unit',l:'리터당 가격 (원)',t:'number'},{n:'fuelType',l:'유종',o:['휘발유','고급휘발유','경유','LPG']},{n:'full',l:'가득 주유',o:['예','아니오']},ODO,{n:'place',l:'주유소'}],
   '충전':[{n:'liters',l:'충전량 (kWh)',t:'number'},{n:'unit',l:'kWh당 가격 (원)',t:'number'},{n:'chargeType',l:'충전 방식',o:['급속','완속','집밥(가정)']},ODO,{n:'place',l:'충전소'}],
-  '정비':[{n:'memo',l:'정비 내용',full:1,ph:'엔진오일·필터 교환, 하체 점검…'},{n:'place',l:'정비소'},ODO,{n:'partsCost',l:'부품비 (원)',t:'number'},{n:'labor',l:'공임 (원)',t:'number'}],
-  '소모품':[{n:'memo',l:'품목',full:1,ph:'와이퍼, 에어컨 필터…'},{n:'place',l:'구매·교환처'},ODO],
+  '정비':[{n:'memo',l:'정비 내용',full:1,ph:'엔진오일·필터 교환, 하체 점검…'},{n:'place',l:'정비소'},ODO,{n:'labor',l:'공임 (원)',t:'number'},{n:'items',t:'items'}],
+  '소모품':[{n:'memo',l:'품목',full:1,ph:'와이퍼, 에어컨 필터…'},{n:'place',l:'구매·교환처'},ODO,{n:'items',t:'items'}],
   '보험':[{n:'insurer',l:'보험사'},{n:'policyNo',l:'증권번호'},{n:'start',l:'보험 시작일',t:'date'},{n:'end',l:'보험 만기일',t:'date',due:'자동차보험 갱신'},{n:'memo',l:'보장 내용·특약',full:1}],
   '세금':[{n:'taxType',l:'세금 종류',o:['자동차세 (6월분)','자동차세 (12월분)','자동차세 연납','취득세','과태료·범칙금','기타']},{n:'place',l:'납부처',ph:'위택스, 은행…'}],
   '검사':[{n:'inspType',l:'검사 종류',o:['정기검사','종합검사','튜닝·구조변경','기타']},{n:'result',l:'결과',o:['합격','불합격','재검사']},{n:'place',l:'검사소'},ODO,{n:'nextDate',l:'다음 검사일',t:'date',due:'정기검사'}],
   '주차·통행':[{n:'memo',l:'내용',ph:'하이패스 충전, 공영주차장…'},{n:'place',l:'장소'}],
   '세차':[{n:'washType',l:'세차 방식',o:['자동세차','셀프세차','손세차','출장세차']},{n:'place',l:'장소'}],
-  '사고·수리':[{n:'memo',l:'사고·수리 내용',full:1},{n:'place',l:'수리처'},ODO,{n:'insClaim',l:'보험 처리',o:['안 함','자차 처리','상대방 보험']},{n:'deductible',l:'자기부담금 (원)',t:'number'}],
+  '사고·수리':[{n:'memo',l:'사고·수리 내용',full:1},{n:'place',l:'수리처'},ODO,{n:'insClaim',l:'보험 처리',o:['안 함','자차 처리','상대방 보험']},{n:'deductible',l:'자기부담금 (원)',t:'number'},{n:'labor',l:'공임 (원)',t:'number'},{n:'items',t:'items'}],
   '기타':[{n:'memo',l:'내용',full:1},{n:'place',l:'장소'}]
 };
 const RKEYS=[...new Set(Object.values(RF).flat().map(x=>x.n))];
@@ -485,17 +503,19 @@ function recForm(r,pre){
   </div>${acts(r.id)}`,f=>{
     if(!f.date){toast('날짜를 입력해 주세요');return false}
     const o={...r,kind:'rec',car:c.id,date:f.date,cat:f.cat,created:r.created||Date.now()};
-    for(const k of RKEYS)delete o[k];delete o.memo;
+    for(const k of RKEYS)delete o[k];delete o.memo;delete o.items;
     const spec=RF[f.cat]||RF['기타'];
-    for(const x of spec){const val=f[x.n]??'';o[x.n]=x.t==='number'?(+val||0):String(val).trim()}
+    for(const x of spec){if(x.t==='items'){o.items=readItems();continue}const val=f[x.n]??'';o[x.n]=x.t==='number'?(+val||0):String(val).trim()}
+    delete o.partsCost;
     if(!spec.some(x=>x.n==='memo'))o.memo=(f.memo||'').trim();
     o.odo=+o.odo||0;o.liters=+o.liters||0;o.place=o.place||'';
     let amt=+f.amount||0;
     if(!amt&&o.liters&&o.unit)amt=Math.round(o.liters*o.unit);
-    if(!amt&&(o.partsCost||o.labor))amt=(o.partsCost||0)+(o.labor||0);
+    if(o.items&&(o.items.length||o.labor)&&(itemsSum(o.items)||o.labor))amt=itemsSum(o.items)+(o.labor||0);
     o.amount=amt;
     if(f.cat==='보험'&&o.insurer&&o.insurer!==c.insurer)put({...c,insurer:o.insurer});
     put(o);
+    for(const it of o.items||[]){const p=it.part&&items.get(it.part);if(p&&(!p.last||p.last<=o.date))put({...p,last:o.date,lastKm:o.odo||p.lastKm||0,lastPlace:o.place||p.lastPlace||''})}
     for(const x of spec)if(x.due&&f['mkdue_'+x.n]&&o[x.n]){
       const ex=all('due').find(d=>d.car===c.id&&d.title===x.due);
       put({...(ex||{kind:'due',car:c.id,title:x.due,km:0,every:x.due==='정기검사'?24:12,everyKm:0,memo:'',created:Date.now()}),date:o[x.n]});
@@ -510,14 +530,45 @@ function recFieldsHtml(cat,v){
 }
 function recFieldsOnly(spec,v){
   return spec.map(x=>{
+    if(x.t==='items')return itemsEditor(v);
     if(x.o)return sel(x.n,x.l,x.o,v[x.n]||x.o[0],x.full?'full':'');
     const ph=x.n==='odo'?'placeholder="'+carOdo(ui.sel)+'"':(x.ph?'placeholder="'+h(x.ph)+'"':'');
     let f=fld(x.n,x.l,v[x.n]||'',x.t||'text',(x.full?'full ':'')+ph);
     if(x.due)f+=`<label class="switch" style="font-size:15px"><input type="checkbox" name="mkdue_${x.n}" ${v.id?'':'checked'}> 일정에도 추가 (${h(x.due)})</label>`;
     return f}).join('');
 }
+function itemRow(it){
+  it=it||{};
+  return `<div class="li-row" data-part="${h(it.part||'')}"><input data-k="name" list="liNames" placeholder="품목 (예: 엔진오일 5W-30)" value="${h(it.name||'')}" aria-label="품목"><input data-k="unit" type="number" inputmode="numeric" min="0" step="any" placeholder="단가" value="${h(it.unit||'')}" aria-label="단가"><input data-k="qty" type="number" inputmode="decimal" min="0" step="any" value="${h(it.qty??1)}" aria-label="수량"><span class="li-a"></span><button type="button" class="li-x" aria-label="품목 삭제">×</button></div>`;
+}
+function itemsEditor(v){
+  let its=v.items||[];
+  if(!its.length&&v.partsCost)its=[{name:'부품',unit:v.partsCost,qty:1}];
+  const ps=partsOf(ui.sel);
+  const names=[...new Set([...all('rec').flatMap(r=>(r.items||[]).map(i=>i.name)),...ps.map(p=>p.name),...PCATS])].filter(Boolean);
+  return `<div class="full li"><b style="font-size:15px">상세 품목</b>
+    <div class="li-h"><span>품목</span><span>단가 (원)</span><span>수량</span><span style="text-align:right">금액</span><span></span></div>
+    <div id="liRows">${(its.length?its:[{}]).map(itemRow).join('')}</div>
+    <div class="li-f"><button type="button" class="sm" id="liAdd">+ 품목 추가</button>${ps.length?`<select id="liPart" aria-label="부품 목록에서 불러오기"><option value="">부품 목록에서 불러오기</option>${ps.map(p=>`<option value="${h(p.id)}">${h([p.name,p.brand,p.pn].filter(Boolean).join(' · '))}${p.price?' — '+won(p.price):''}</option>`).join('')}</select>`:''}</div>
+    <datalist id="liNames">${names.map(n=>`<option value="${h(n)}">`).join('')}</datalist>
+    <div class="li-t" id="liTot"></div></div>`;
+}
+function readItems(){
+  return [...modal.querySelectorAll('.li-row')].map(r=>{const g=k=>r.querySelector(`[data-k=${k}]`).value;return {name:g('name').trim(),unit:+g('unit')||0,qty:g('qty')===''?1:+g('qty'),part:r.dataset.part||''}}).filter(i=>i.name||i.unit);
+}
+const itemsSum=its=>(its||[]).reduce((s,i)=>s+(+i.unit||0)*(+i.qty||0),0);
+
 function updCalc(){
+  const tot=modal.querySelector('#liTot');
+  if(tot){
+    for(const r of modal.querySelectorAll('.li-row')){const u=+r.querySelector('[data-k=unit]').value||0,q=+r.querySelector('[data-k=qty]').value||0;r.querySelector('.li-a').textContent=u&&q?won(u*q):''}
+    const sum=itemsSum(readItems()),lb=+modal.elements.labor?.value||0;
+    tot.innerHTML=`<span>품목 합계 <b>${won(sum)}</b></span>${lb?`<span>공임 ${won(lb)}</span><span>총액 <b>${won(sum+lb)}</b></span>`:''}`;
+    if(sum||lb){modal.elements.amount.value=sum+lb;modal.elements.amount.readOnly=true}else modal.elements.amount.readOnly=false;
+  }else if(modal.elements.amount)modal.elements.amount.readOnly=false;
+
   const el=modal.querySelector('#calc');if(!el)return;const E=modal.elements;
+  if(tot&&(itemsSum(readItems())||+E.labor?.value)){el.textContent='금액은 상세 품목과 공임을 더해 자동으로 계산돼요.';el.hidden=false;return}
   const l=+E.liters?.value,u=+E.unit?.value,a=+E.amount?.value,pc=+E.partsCost?.value||0,lb=+E.labor?.value||0;
   let t='';
   if(l&&u&&!a)t=`금액을 비워 두면 ${won(l*u)}으로 저장돼요.`;
