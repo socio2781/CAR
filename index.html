@@ -334,9 +334,9 @@ function recView(c){
     const [y,m]=k.split('-');const sum=list.reduce((s,r)=>s+(+r.amount||0),0);
     out+=`<div class="mon"><span>${h(y)}년 ${+m}월</span><span class="num">${won(sum)}</span></div>`;
     out+=list.map(r=>{
-      const ex=[r.place,r.odo&&km(r.odo),r.liters&&(+r.liters)+(r.cat==='충전'?'kWh':'L')].filter(Boolean).join(' · ');
+      const ex=[r.fuelType&&r.cat==='주유'?r.fuelType:'',r.chargeType,r.taxType,r.inspType,r.result,r.washType,r.insurer&&r.cat==='보험'?r.insurer:'',r.end?'만기 '+r.end.replace(/-/g,'.'):'',r.place,r.odo&&km(r.odo),r.liters&&(+r.liters)+(r.cat==='충전'?'kWh':'L'),r.unit&&(won(r.unit)+(r.cat==='충전'?'/kWh':'/L')),r.insClaim&&r.insClaim!=='안 함'?r.insClaim:''].filter(Boolean).join(' · ');
       return `<button type="button" class="rec" data-rec="${h(r.id)}"><span class="dt">${h((r.date||'').slice(5).replace('-','.'))}</span>
-      <span><span class="ttl"><span class="tag ${r.cat==='주유'||r.cat==='충전'?'m':''}">${h(r.cat)}</span><span>${h(r.memo||r.cat)}</span></span>${ex?`<span class="ex">${h(ex)}</span>`:''}</span>
+      <span><span class="ttl"><span class="tag ${r.cat==='주유'||r.cat==='충전'?'m':''}">${h(r.cat)}</span><span>${h(r.memo||r.taxType||r.inspType||r.washType||r.cat)}</span></span>${ex?`<span class="ex">${h(ex)}</span>`:''}</span>
       <span class="amt">${won(r.amount)}</span></button>`}).join('');
   }
   return out;
@@ -434,7 +434,8 @@ modal.addEventListener('click',e=>{
   if(t.dataset.lpreset){const p=LPRESETS[+t.dataset.lpreset];modal.elements.title.value=p.t;modal.elements.url.value=p.u;modal.elements.lcat.value=p.c}
   if(t.dataset.preset){const p=PRESETS[+t.dataset.preset];modal.elements.title.value=p.t;modal.elements.every.value=p.m||'';modal.elements.everyKm.value=p.k||'';if(p.k&&!modal.elements.km.value){modal.elements.km.value=carOdo(modal.dataset.car)+p.k}}
 });
-modal.addEventListener('change',e=>{if(e.target.name==='cat'){const l=modal.querySelector('.litlbl');if(l)l.textContent=e.target.value==='충전'?'충전량 (kWh)':'주유량 (L)'}});
+modal.addEventListener('change',e=>{if(e.target.name==='cat'){const xf=modal.querySelector('#xf');if(xf){const v=Object.fromEntries(new FormData(modal));xf.innerHTML=recFieldsHtml(e.target.value,v);updCalc()}}});
+modal.addEventListener('input',()=>updCalc());
 
 function carForm(c){
   c=c||{};pendingDel=null;
@@ -455,23 +456,74 @@ function carForm(c){
   });
 }
 
+const ODO={n:'odo',l:'주행거리 (km)',t:'number'};
+const RF={
+  '주유':[{n:'liters',l:'주유량 (L)',t:'number'},{n:'unit',l:'리터당 가격 (원)',t:'number'},{n:'fuelType',l:'유종',o:['휘발유','고급휘발유','경유','LPG']},{n:'full',l:'가득 주유',o:['예','아니오']},ODO,{n:'place',l:'주유소'}],
+  '충전':[{n:'liters',l:'충전량 (kWh)',t:'number'},{n:'unit',l:'kWh당 가격 (원)',t:'number'},{n:'chargeType',l:'충전 방식',o:['급속','완속','집밥(가정)']},ODO,{n:'place',l:'충전소'}],
+  '정비':[{n:'memo',l:'정비 내용',full:1,ph:'엔진오일·필터 교환, 하체 점검…'},{n:'place',l:'정비소'},ODO,{n:'partsCost',l:'부품비 (원)',t:'number'},{n:'labor',l:'공임 (원)',t:'number'}],
+  '소모품':[{n:'memo',l:'품목',full:1,ph:'와이퍼, 에어컨 필터…'},{n:'place',l:'구매·교환처'},ODO],
+  '보험':[{n:'insurer',l:'보험사'},{n:'policyNo',l:'증권번호'},{n:'start',l:'보험 시작일',t:'date'},{n:'end',l:'보험 만기일',t:'date',due:'자동차보험 갱신'},{n:'memo',l:'보장 내용·특약',full:1}],
+  '세금':[{n:'taxType',l:'세금 종류',o:['자동차세 (6월분)','자동차세 (12월분)','자동차세 연납','취득세','과태료·범칙금','기타']},{n:'place',l:'납부처',ph:'위택스, 은행…'}],
+  '검사':[{n:'inspType',l:'검사 종류',o:['정기검사','종합검사','튜닝·구조변경','기타']},{n:'result',l:'결과',o:['합격','불합격','재검사']},{n:'place',l:'검사소'},ODO,{n:'nextDate',l:'다음 검사일',t:'date',due:'정기검사'}],
+  '주차·통행':[{n:'memo',l:'내용',ph:'하이패스 충전, 공영주차장…'},{n:'place',l:'장소'}],
+  '세차':[{n:'washType',l:'세차 방식',o:['자동세차','셀프세차','손세차','출장세차']},{n:'place',l:'장소'}],
+  '사고·수리':[{n:'memo',l:'사고·수리 내용',full:1},{n:'place',l:'수리처'},ODO,{n:'insClaim',l:'보험 처리',o:['안 함','자차 처리','상대방 보험']},{n:'deductible',l:'자기부담금 (원)',t:'number'}],
+  '기타':[{n:'memo',l:'내용',full:1},{n:'place',l:'장소'}]
+};
+const RKEYS=[...new Set(Object.values(RF).flat().map(x=>x.n))];
 function recForm(r,pre){
   const c=items.get(ui.sel);if(!c)return;
   r=r||{};pendingDel=null;
   const def=pre||{};const cat=r.cat||def.cat||(c.fuel==='전기'?'충전':'주유');
+  const v={...def,...r};
   open(`<h2>${r.id?'기록 수정':'기록 추가'} · ${h(c.name)}</h2><div class="g">
-    ${fld('date','날짜',r.date||def.date||today(),'date','required')}
     ${sel('cat','항목',CATS,cat)}
-    ${fld('amount','금액 (원)',r.amount??def.amount,'number','required')}
-    ${fld('odo','주행거리 (km)',r.odo??def.odo,'number','placeholder="'+carOdo(c.id)+'"')}
-    <label><span class="litlbl">${cat==='충전'?'충전량 (kWh)':'주유량 (L)'}</span><input name="liters" type="number" inputmode="decimal" step="any" min="0" value="${h(r.liters??'')}" placeholder="주유·충전일 때"></label>
-    ${fld('place','장소',r.place)}
-    ${fld('memo','내용',r.memo??def.memo,'text','full placeholder="엔진오일 교체, 앞타이어 2개…"')}
+    ${fld('date','날짜',v.date||today(),'date','required')}
+    ${fld('amount','금액 (원)',v.amount??'','number','required')}
+    <p class="ex full" id="calc" style="margin:0;color:var(--mute);font-size:14px"></p>
+    <div class="g full" id="xf" style="grid-template-columns:inherit">${recFieldsHtml(cat,v)}</div>
   </div>${acts(r.id)}`,f=>{
     if(!f.date){toast('날짜를 입력해 주세요');return false}
-    put({...r,kind:'rec',car:c.id,date:f.date,cat:f.cat,amount:+f.amount||0,odo:+f.odo||0,liters:+f.liters||0,place:f.place.trim(),memo:f.memo.trim(),created:r.created||Date.now()});
+    const o={...r,kind:'rec',car:c.id,date:f.date,cat:f.cat,created:r.created||Date.now()};
+    for(const k of RKEYS)delete o[k];delete o.memo;
+    const spec=RF[f.cat]||RF['기타'];
+    for(const x of spec){const val=f[x.n]??'';o[x.n]=x.t==='number'?(+val||0):String(val).trim()}
+    if(!spec.some(x=>x.n==='memo'))o.memo=(f.memo||'').trim();
+    o.odo=+o.odo||0;o.liters=+o.liters||0;o.place=o.place||'';
+    let amt=+f.amount||0;
+    if(!amt&&o.liters&&o.unit)amt=Math.round(o.liters*o.unit);
+    if(!amt&&(o.partsCost||o.labor))amt=(o.partsCost||0)+(o.labor||0);
+    o.amount=amt;
+    if(f.cat==='보험'&&o.insurer&&o.insurer!==c.insurer)put({...c,insurer:o.insurer});
+    put(o);
+    for(const x of spec)if(x.due&&f['mkdue_'+x.n]&&o[x.n]){
+      const ex=all('due').find(d=>d.car===c.id&&d.title===x.due);
+      put({...(ex||{kind:'due',car:c.id,title:x.due,km:0,every:x.due==='정기검사'?24:12,everyKm:0,memo:'',created:Date.now()}),date:o[x.n]});
+    }
     toast('기록했어요');
   });
+  updCalc();
+}
+function recFieldsHtml(cat,v){
+  const spec=RF[cat]||RF['기타'];
+  return recFieldsOnly(spec,v)+(spec.some(x=>x.n==='memo')?'':fld('memo','메모',v.memo||'','text','full'));
+}
+function recFieldsOnly(spec,v){
+  return spec.map(x=>{
+    if(x.o)return sel(x.n,x.l,x.o,v[x.n]||x.o[0],x.full?'full':'');
+    const ph=x.n==='odo'?'placeholder="'+carOdo(ui.sel)+'"':(x.ph?'placeholder="'+h(x.ph)+'"':'');
+    let f=fld(x.n,x.l,v[x.n]||'',x.t||'text',(x.full?'full ':'')+ph);
+    if(x.due)f+=`<label class="switch" style="font-size:15px"><input type="checkbox" name="mkdue_${x.n}" ${v.id?'':'checked'}> 일정에도 추가 (${h(x.due)})</label>`;
+    return f}).join('');
+}
+function updCalc(){
+  const el=modal.querySelector('#calc');if(!el)return;const E=modal.elements;
+  const l=+E.liters?.value,u=+E.unit?.value,a=+E.amount?.value,pc=+E.partsCost?.value||0,lb=+E.labor?.value||0;
+  let t='';
+  if(l&&u&&!a)t=`금액을 비워 두면 ${won(l*u)}으로 저장돼요.`;
+  else if(l&&a&&!u)t=`${E.cat.value==='충전'?'kWh':'리터'}당 ${won(a/l)}이에요.`;
+  else if((pc||lb)&&!a)t=`금액을 비워 두면 부품비+공임 ${won(pc+lb)}으로 저장돼요.`;
+  el.textContent=t;el.hidden=!t;
 }
 
 function dueForm(d){
