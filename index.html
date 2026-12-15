@@ -650,6 +650,7 @@ document.addEventListener('click',e=>{
   else if(t.id==='odoBtn')odoForm();
   else if(t.id==='bkBtn'){if(mode!=='loading')backupForm()}
   else if(t.id==='outBtn'){sb.auth.signOut()}
+  else if(t.id==='retry'){$('#cars').innerHTML='<div class="load">불러오는 중…</div>';load()}
 });
 document.addEventListener('input',e=>{if(e.target.id==='q'){ui.q=e.target.value;renderDetail()}else if(e.target.id==='pq'){ui.pq=e.target.value;renderDetail()}});
 
@@ -672,7 +673,12 @@ lf.addEventListener('submit',async e=>{
 });
 async function load(){
   const {data,error}=await sb.from('items').select('id,data');
-  if(error){toast('기록을 불러오지 못했어요');return}
+  if(error){
+    if(mode==='loading'){const m=String(error.message||error.code||'');
+      $('#cars').innerHTML=`<div class="empty">기록을 불러오지 못했어요.<br><small>${h(m)}</small><br><br><button type="button" class="sm" id="retry">다시 시도</button></div>`;
+      $('#yrSub').textContent='저장소 연결에 문제가 있어요';}
+    else toast('기록을 불러오지 못했어요');
+    return}
   items=new Map(data.map(r=>[r.id,{...r.data,id:r.id}]));mode='ready';writeCache();render();
 }
 function setUser(session){
