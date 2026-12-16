@@ -51,6 +51,8 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;min-height:0;paddi
 textarea{min-height:96px;resize:vertical}
 label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mute2)}
 .hide,[hidden]{display:none!important}
+.side,.ab-add,.aside{display:none}
+
 
 /* splash · login */
 #splash{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;background:var(--bg);color:var(--mute);font-size:15px;z-index:40}
@@ -207,6 +209,7 @@ label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mute2)}
 .sg{padding:4px 0}
 .sg-h{font-size:15px;font-weight:700;color:var(--ink2);padding:14px 20px 4px}
 .srow{padding:12px 20px;display:grid;gap:6px}
+.sb{display:grid;gap:6px}
 .srow+.srow{border-top:1px solid var(--line)}
 .sk{font-size:13px;color:var(--mute);font-weight:600}
 .sv{font-size:16px;font-weight:600;line-height:1.45}
@@ -283,6 +286,66 @@ body.lock .toast{bottom:auto;top:calc(var(--safeT) + 16px)}
 @media(max-width:480px){.lit{margin-left:16px}}
 @media(max-width:359px){.modal .g{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:760px){.ov{align-items:center;padding:24px}.modal{border-radius:26px;max-height:calc(100dvh - 48px)}.grab{display:none}.modal>h2:nth-child(2){margin-top:22px}.modal .acts{padding-bottom:16px}}
+@media(min-width:1024px){
+  #shell{max-width:none;display:grid;grid-template-columns:256px minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start}
+  .side{display:flex;flex-direction:column;gap:2px;grid-row:1/3;grid-column:1;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;background:var(--card);border-right:1px solid var(--line);padding:22px 14px 16px}
+  .sd-brand{display:flex;align-items:center;gap:10px;padding:2px 10px 20px;font-size:18px;font-weight:800;letter-spacing:-.02em}
+  .sd-brand img{width:36px;height:36px;border-radius:10px}
+  .side button{display:flex;align-items:center;gap:12px;width:100%;background:none;min-height:46px;padding:0 12px;border-radius:12px;font-size:15px;font-weight:600;color:var(--mute2);text-align:left}
+  .side button:hover{background:var(--card2)}
+  .side button:active{transform:none}
+  .side button.on{background:var(--brandSoft);color:var(--brandD)}
+  .side svg{width:22px;height:22px;flex:0 0 auto}
+  .side .dot{width:22px;display:grid;place-items:center}.side .dot i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+  .sd-h{font-size:12px;font-weight:700;color:var(--mute);padding:20px 12px 6px}
+  .sd-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+  .sd-foot small{display:block;padding:6px 12px 0;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .appbar{grid-column:2;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:calc(22px + var(--safeT)) 40px 14px;max-width:1320px;width:100%}
+  .ab-row{display:contents}
+  .ab-t,.ab-t.big{flex:0 0 auto;order:1;font-size:26px;font-weight:800}
+  .seg{order:2;flex:1;padding:0;flex-wrap:wrap;overflow:visible}
+  .ab-r{order:3;margin-left:auto;align-items:center;gap:6px}
+  #backBtn,#moreBtn{display:none}
+  .ab-add{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 18px 0 14px;font-size:15px}
+  .ab-add svg{width:20px;height:20px}
+  #screen{grid-column:2;width:100%;max-width:1320px;padding:4px 40px 56px}
+  .appbar,#screen{justify-self:center}
+  .tabbar,.fab{display:none!important}
+  .toast,body.lock .toast{top:auto;bottom:32px;left:calc(50% + 128px)}
+  .card{margin-bottom:16px}
+  .hgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;align-items:start}
+  .hgrid>*{margin:0}
+  .hgrid>.full{grid-column:1/-1}
+  .h-cost{order:1}.h-due{order:2}.h-cars{order:3}.h-links{order:4}
+  .h-cars .sec-h{margin:8px 4px 12px}
+  .carousel{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;overflow:visible;margin:0;padding:0}
+  .ccard,.ccard.add{min-height:176px}
+  .ccard:hover{filter:brightness(1.05)}
+  .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+  .lrow:hover,.rec:hover,.crow:hover{background:var(--card2)}
+  .crow{padding-inline:8px;margin-inline:-8px;width:calc(100% + 16px);border-radius:12px}
+  .toolbar{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+  .toolbar .searchbox{flex:0 0 340px;margin:0}
+  .toolbar .chips{flex:1;flex-wrap:wrap;margin:0;padding:0;overflow:visible}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+  .aside{display:block;position:sticky;top:96px}
+  .mon:first-child{margin-top:4px}
+  .lit{margin-left:74px}
+  .due{grid-template-columns:minmax(0,1fr) auto auto;gap:4px 16px;padding:16px 24px}
+  .due .du-a{grid-column:auto;margin:0}
+  #partList{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px;align-items:start}
+  #partList>.card{margin:0}
+  #partList>.card:only-child:has(.empty){grid-column:1/-1}
+  .row2{justify-content:flex-start}.row2 button{flex:0 0 auto;padding:0 24px}
+  .sgrid{columns:2 440px;column-gap:16px}
+  .sgrid .sg{display:inline-block;width:100%;break-inside:avoid;margin:0 0 16px}
+  .srow{grid-template-columns:8.5em minmax(0,1fr);column-gap:16px}
+  .srow .sk{padding-top:3px}
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+  .stats2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+  .stats2>.card{margin:0}
+  .vb{height:200px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -301,6 +364,7 @@ body.lock .toast{bottom:auto;top:calc(var(--safeT) + 16px)}
   </form>
 </section>
 <div id="shell" hidden>
+  <aside class="side" id="side" aria-label="메뉴"></aside>
   <header class="appbar" id="appbar"></header>
   <main id="screen"></main>
   <button type="button" class="fab hide" id="fab"></button>
@@ -431,7 +495,7 @@ function render(){
   if(ui.view!=='home'&&!items.get(ui.sel))ui.view='home';
   const v=ui.view,c=items.get(ui.sel);
   const keepId=['q','pq'].includes(document.activeElement?.id)?document.activeElement.id:null;
-  renderBar(v);renderTabs(v);
+  renderBar(v);renderTabs(v);renderSide(v);
   let body='';
   if(v==='home')body=homeView(cs);
   else if(v==='rec')body=carStrip(c)+recView(c);
@@ -440,7 +504,7 @@ function render(){
   else if(v==='spec')body=carStrip(c)+specView(c);
   else body=statView(c);
   $('#screen').innerHTML=offlineNote()+body;
-  const fl={home:'기록 추가',rec:'기록 추가',due:'일정 추가',part:'부품 추가'}[v];
+  const fl=FL[v];
   const fab=$('#fab');fab.classList.toggle('hide',!fl||!cs.length);if(fl)fab.innerHTML=ic('plus',2.6)+fl;
   if(keepId){const q=$('#'+keepId);if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
 }
@@ -448,13 +512,25 @@ function renderNote(){if(mode!=='loading')render()}
 const offlineNote=()=>navigator.onLine===false?'<div class="note">인터넷이 끊겨 있어요. 연결되면 다시 불러와요.</div>':'';
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 
+const FL={home:'기록 추가',rec:'기록 추가',due:'일정 추가',part:'부품 추가'};
 function renderBar(v){
   const cs=cars();let row;
-  if(v==='home')row=`<div class="ab-row"><h1 class="ab-t big">내 차량</h1><div class="ab-r"><button type="button" class="ib" id="ntBtn" aria-label="알림 설정">${ic('bell')}</button><button type="button" class="ib" id="moreBtn" aria-label="메뉴">${ic('more')}</button></div></div>`;
+  const add=FL[v]&&cs.length?`<button type="button" class="sm pri ab-add" id="fab2">${ic('plus',2.6)}${FL[v]}</button>`:'';
+  if(v==='home')row=`<div class="ab-row"><h1 class="ab-t big">내 차량</h1><div class="ab-r">${add}<button type="button" class="ib" id="ntBtn" aria-label="알림 설정">${ic('bell')}</button><button type="button" class="ib" id="moreBtn" aria-label="메뉴">${ic('more')}</button></div></div>`;
   else if(v==='stat')row=`<div class="ab-row back"><button type="button" class="ib" id="backBtn" aria-label="뒤로">${ic('back',2.4)}</button><h1 class="ab-t">통계</h1></div>`;
-  else row=`<div class="ab-row"><h1 class="ab-t">${VIEWS[v]}</h1><div class="ab-r">${v==='rec'?`<button type="button" class="ib" id="statBtn" aria-label="통계">${ic('chart')}</button>`:v==='due'?`<button type="button" class="ib" id="ntBtn" aria-label="알림 설정">${ic('bell')}</button>`:''}</div></div>`;
+  else row=`<div class="ab-row"><h1 class="ab-t">${VIEWS[v]}</h1><div class="ab-r">${add}${v==='rec'?`<button type="button" class="ib" id="statBtn" aria-label="통계">${ic('chart')}</button>`:v==='due'?`<button type="button" class="ib" id="ntBtn" aria-label="알림 설정">${ic('bell')}</button>`:''}</div></div>`;
   const seg=v!=='home'&&cs.length?`<div class="seg" role="tablist" aria-label="차량 선택">${cs.map(c=>`<button type="button" role="tab" aria-selected="${c.id===ui.sel}" data-car="${h(c.id)}" class="${c.id===ui.sel?'on':''}" style="--c:${carColor(c)}"><i></i>${h(c.name||'이름 없음')}</button>`).join('')}</div>`:'';
   $('#appbar').innerHTML=row+seg;
+}
+function renderSide(v){
+  const cs=cars();
+  const L=[['home','home','홈'],['rec','search','검색'],['due','cal','일정'],['part','wrench','부품'],['spec','spec','제원'],['stat','chart','통계']];
+  $('#side').innerHTML=`<div class="sd-brand"><img src="icon-192.png" alt="">내 차량 관리</div>
+    ${L.map(([k,i,l])=>`<button type="button" data-go="${k}" class="${v===k?'on':''}" ${v===k?'aria-current="page"':''}>${ic(i,2)}<span>${l}</span></button>`).join('')}
+    <div class="sd-h">내 차</div>
+    ${cs.map(c=>`<button type="button" data-${v==='home'?'open':'car'}="${h(c.id)}" class="${v!=='home'&&c.id===ui.sel?'on':''}" style="--c:${carColor(c)}"><span class="dot"><i></i></span><span>${h(c.name||'이름 없음')}</span></button>`).join('')}
+    <button type="button" data-add="1">${ic('plus',2)}<span>차량 추가</span></button>
+    <div class="sd-foot"><button type="button" id="sdNt">${ic('bell')}<span>알림 설정</span></button><button type="button" id="sdBk">${ic('box')}<span>백업 · 복원</span></button><button type="button" id="sdOut">${ic('out')}<span>로그아웃</span></button>${userEmail?`<small>${h(userEmail)}</small>`:''}</div>`;
 }
 function renderTabs(v){
   const L=[['home','home','홈'],['rec','search','검색'],['due','cal','일정'],['part','wrench','부품'],['spec','spec','제원']];
@@ -475,10 +551,11 @@ function homeView(cs){
   const tot=recs.reduce((s,r)=>s+(+r.amount||0),0);
   const per=cs.map(c=>({c,v:recs.filter(r=>r.car===c.id).reduce((s,r)=>s+(+r.amount||0),0)}));
   const mx=Math.max(1,...per.map(x=>x.v));
-  out+=`<section class="card cost"><div class="c-h"><span>${y}년 차량별 유지비</span><button type="button" class="link" id="statBtn">통계${ic('chev',2.4)}</button></div>
+  out=`<div class="hgrid">${out?`<div class="full">${out}</div>`:''}`;
+  out+=`<section class="card cost h-cost"><div class="c-h"><span>${y}년 차량별 유지비</span><button type="button" class="link" id="statBtn">통계${ic('chev',2.4)}</button></div>
     ${per.map(({c,v})=>`<button type="button" class="crow" data-stat="${h(c.id)}" style="--c:${carColor(c)}"><span class="av">${h(ini(c))}</span><span class="cn">${h(c.name)}</span><span class="t"><i style="width:${(v/mx*100).toFixed(1)}%"></i></span><span class="v">${won(v)}</span></button>`).join('')}
     <div class="ctot"><span>${y}년 전체 유지비</span><b class="num">${won(tot)}</b><small>차량 ${cs.length}대 · 기록 ${recs.length}건</small></div></section>`;
-  out+=`<div class="sec-h"><h2>내 차</h2></div><div class="carousel">${cs.map(c=>{
+  out+=`<div class="full h-cars"><div class="sec-h"><h2>내 차</h2></div><div class="carousel">${cs.map(c=>{
     const yr=recsOf(c.id).filter(r=>(r.date||'').startsWith(y)).reduce((s,r)=>s+(+r.amount||0),0);
     const st=duesOf(c.id).map(dueStatus);const over=st.filter(s=>s.lvl==='over').length,soon=st.filter(s=>s.lvl==='soon').length;
     return `<button type="button" class="ccard" data-open="${h(c.id)}" style="--c:${carColor(c)}">
@@ -487,21 +564,21 @@ function homeView(cs){
       <span class="cc-m">${h([c.model,c.year&&c.year+'년식'].filter(Boolean).join(' · ')||'차량 정보를 넣어 주세요')}</span>
       <span class="cc-b"><span><small>주행거리</small>${km(carOdo(c.id))}</span><span><small>${y}년 유지비</small>${won(yr)}</span></span>
       ${over?`<span class="cc-f">기한 지남 ${over}</span>`:soon?`<span class="cc-f soon">곧 ${soon}건</span>`:''}
-    </button>`}).join('')}<button type="button" class="ccard add" data-add="1">${ic('plus',2.2)}차량 추가</button></div>`;
+    </button>`}).join('')}<button type="button" class="ccard add" data-add="1">${ic('plus',2.2)}차량 추가</button></div></div>`;
   const ds=all('due').filter(d=>items.get(d.car)).map(d=>({d,s:dueStatus(d)})).sort((a,b)=>a.s.score-b.s.score);
   const urgent=ds.filter(x=>x.s.lvl!=='ok');const show=(urgent.length?urgent:ds).slice(0,5);
-  out+=`<section class="card list"><div class="c-h"><span>다가오는 일정</span>${ds.length>show.length?`<span class="ex" style="font-weight:500;font-size:13px">전체 ${ds.length}건</span>`:''}</div>${show.length?show.map(({d,s})=>`<button type="button" class="lrow" data-gdue="${h(d.car)}"><span class="av" style="--c:${carColor(s.car)}">${h(ini(s.car))}</span><span class="lr-m"><b>${h(d.title)}</b><small>${h([s.car.name,d.date&&d.date.replace(/-/g,'.')].filter(Boolean).join(' · '))}</small></span><span class="pill ${s.lvl}">${h(s.label)}</span></button>`).join('')
+  out+=`<section class="card list h-due"><div class="c-h"><span>다가오는 일정</span>${ds.length>show.length?`<span class="ex" style="font-weight:500;font-size:13px">전체 ${ds.length}건</span>`:''}</div>${show.length?show.map(({d,s})=>`<button type="button" class="lrow" data-gdue="${h(d.car)}"><span class="av" style="--c:${carColor(s.car)}">${h(ini(s.car))}</span><span class="lr-m"><b>${h(d.title)}</b><small>${h([s.car.name,d.date&&d.date.replace(/-/g,'.')].filter(Boolean).join(' · '))}</small></span><span class="pill ${s.lvl}">${h(s.label)}</span></button>`).join('')
     :`<div class="empty" style="padding:14px 20px 22px">등록된 일정이 없어요. 아래 '일정' 탭에서 보험·검사·엔진오일 교체 시기를 추가해 보세요.</div>`}</section>`;
-  return out+linksCard();
+  return out+linksCard('full h-links')+'</div>';
 }
 
-function linksCard(){
+function linksCard(cls){
   const ls=all('link').sort((a,b)=>LCATS.indexOf(a.lcat)-LCATS.indexOf(b.lcat)||(a.created||0)-(b.created||0));
   const groups=LCATS.map(k=>[k,ls.filter(l=>(l.lcat||'기타')===k)]).filter(g=>g[1].length);
-  return `<section class="card list"><div class="c-h"><span>자주 가는 사이트</span><button type="button" class="link" id="addLink">${ic('plus',2.4)}추가</button></div>`+
-   (groups.length?groups.map(([k,list])=>`<div class="grp">${h(k)}</div>${list.map(l=>{
+  return `<section class="card list ${cls||''}"><div class="c-h"><span>자주 가는 사이트</span><button type="button" class="link" id="addLink">${ic('plus',2.4)}추가</button></div>`+
+   (groups.length?groups.map(([k,list])=>`<div class="grp">${h(k)}</div><div class="lgrid">${list.map(l=>{
      const ok=/^https?:\/\//.test(l.url);const host=ok?l.url.replace(/^https?:\/\//,'').replace(/\/.*$/,''):l.url;const car=l.car&&items.get(l.car);
-     return `<div class="lk">${ok?`<a class="lrow" href="${h(l.url)}" target="_blank" rel="noopener">`:'<a class="lrow">'}<span class="av gl">${ic('globe',1.8)}</span><span class="lr-m"><b>${h(l.title||host)}</b><small>${h([car&&car.name,l.memo||host].filter(Boolean).join(' · '))}</small></span></a><button type="button" class="ib sm" data-elink="${h(l.id)}" aria-label="링크 수정">${ic('edit')}</button></div>`}).join('')}`).join('')+'<div style="height:6px"></div>'
+     return `<div class="lk">${ok?`<a class="lrow" href="${h(l.url)}" target="_blank" rel="noopener">`:'<a class="lrow">'}<span class="av gl">${ic('globe',1.8)}</span><span class="lr-m"><b>${h(l.title||host)}</b><small>${h([car&&car.name,l.memo||host].filter(Boolean).join(' · '))}</small></span></a><button type="button" class="ib sm" data-elink="${h(l.id)}" aria-label="링크 수정">${ic('edit')}</button></div>`}).join('')}</div>`).join('')+'<div style="height:6px"></div>'
    :'<div class="empty" style="padding:14px 20px 22px">단골 정비소, 부품 쇼핑몰, 검사 예약, 자동차세 납부처럼 자주 들어가는 사이트를 저장해 두면 한 번에 열 수 있어요.</div>')+'</section>';
 }
 
@@ -516,8 +593,19 @@ function recView(c){
   const used=[...new Set(recsOf(c.id).map(r=>r.cat))];
   if(ui.cat!=='전체'&&!used.includes(ui.cat))ui.cat='전체';
   const chips=['전체',...CATS.filter(k=>used.includes(k))].map(k=>`<button type="button" class="chip ${ui.cat===k?'on':''}" data-cat="${h(k)}">${h(k)}</button>`).join('');
-  return `<div class="searchbox">${ic('search')}<input id="q" type="search" placeholder="품목·내용·장소로 검색" value="${h(ui.q)}" aria-label="기록 검색" enterkeyhint="search" autocomplete="off"></div>
-   ${used.length>1?`<div class="chips">${chips}</div>`:''}<div id="recList">${recList(c)}</div>`;
+  return `<div class="split"><div><div class="toolbar"><div class="searchbox">${ic('search')}<input id="q" type="search" placeholder="품목·내용·장소로 검색" value="${h(ui.q)}" aria-label="기록 검색" enterkeyhint="search" autocomplete="off"></div>
+   ${used.length>1?`<div class="chips">${chips}</div>`:''}</div><div id="recList">${recList(c)}</div></div><aside class="aside">${recSide(c)}</aside></div>`;
+}
+function recSide(c){
+  const y=String(new Date().getFullYear());
+  const yr=recsOf(c.id).filter(r=>(r.date||'').startsWith(y));const tot=yr.reduce((s,r)=>s+(+r.amount||0),0);
+  const byCat={};for(const r of yr)byCat[r.cat]=(byCat[r.cat]||0)+(+r.amount||0);
+  const cats=Object.entries(byCat).sort((a,b)=>b[1]-a[1]);const cmax=Math.max(1,...cats.map(x=>x[1]));
+  const ds=duesOf(c.id).map(d=>({d,s:dueStatus(d)})).sort((a,b)=>a.s.score-b.s.score).slice(0,3);
+  return `<section class="card"><div class="c-h"><span>${y}년 ${h(c.name)} 유지비</span><button type="button" class="link" id="statBtn">통계${ic('chev',2.4)}</button></div>
+    <div style="font-size:28px;font-weight:800;letter-spacing:-.03em" class="num">${won(tot)}</div><div class="ex" style="margin-bottom:10px">기록 ${yr.length}건</div>
+    ${cats.map(([k,v])=>`<div class="hb"><span>${h(k)}</span><span class="t"><i class="${k==='주유'||k==='충전'?'m':''}" style="width:${(v/cmax*100).toFixed(1)}%"></i></span><span class="num">${won(v)}</span></div>`).join('')}</section>
+    <section class="card list"><div class="c-h"><span>다가오는 일정</span></div>${ds.length?ds.map(({d,s})=>`<button type="button" class="lrow" data-gdue="${h(c.id)}"><span class="lr-m"><b>${h(d.title)}</b><small>${h(d.date?d.date.replace(/-/g,'.'):d.km?km(d.km):'')}</small></span><span class="pill ${s.lvl}">${h(s.label)}</span></button>`).join(''):'<div class="empty" style="padding:10px 20px 20px">등록된 일정이 없어요.</div>'}</section>`;
 }
 function recList(c){
   let rs=recsOf(c.id);const total=rs.length;
@@ -558,8 +646,8 @@ function partStatus(p){
   return {lvl,label:parts.join(' · ')};
 }
 function partView(c){
-  return `<div class="searchbox">${ic('search')}<input id="pq" type="search" placeholder="부품명·품번·브랜드로 검색" value="${h(ui.pq||'')}" aria-label="부품 검색" enterkeyhint="search" autocomplete="off"></div>
-  <div class="chips"><button type="button" class="chip ${ui.pall?'on':''}" id="pall">모든 차량에서 찾기</button></div><div id="partList">${partList(c)}</div>`;
+  return `<div class="toolbar"><div class="searchbox">${ic('search')}<input id="pq" type="search" placeholder="부품명·품번·브랜드로 검색" value="${h(ui.pq||'')}" aria-label="부품 검색" enterkeyhint="search" autocomplete="off"></div>
+  <div class="chips"><button type="button" class="chip ${ui.pall?'on':''}" id="pall">모든 차량에서 찾기</button></div></div><div id="partList">${partList(c)}</div>`;
 }
 function partList(c){
   const allMode=ui.pall;
@@ -655,9 +743,9 @@ function specView(c){
   const lp=c.specs&&c.specs.lib&&SPEC_LIB.find(p=>p.id===c.specs.lib);
   if(lp&&(c.specs.libv||1)<(lp.v||1))out+=`<div class="note"><span>이 차의 제원 자료가 새로 고쳐졌어요.</span><button type="button" class="sm pri" id="specLib2">새 자료로 바꾸기</button></div>`;
   const groups=[...new Set([...SPEC_TPL.map(g=>g[0]),...rows.map(r=>r.g||'기타 소모품')])];
-  out+=groups.map(g=>{const rs=rows.filter(r=>(r.g||'기타 소모품')===g);if(!rs.length)return '';
+  out+='<div class="sgrid">'+groups.map(g=>{const rs=rows.filter(r=>(r.g||'기타 소모품')===g);if(!rs.length)return '';
     return `<section class="card sg"><h3 class="sg-h">${h(g)}</h3>${rs.map(r=>{const i=specRows(c).indexOf(r);const add=SPEC_PCAT[r.k]||r.pn;
-      return `<div class="srow"><div class="sk">${h(r.k)}</div>${r.spec?`<div class="sv">${h(r.spec)}</div>`:''}${r.cap||r.pn||add?`<div class="smeta">${r.cap?`<span class="cap">용량 ${h(r.cap)}</span>`:''}${r.pn?`<button type="button" class="pnc" data-spn="${i}" aria-label="품번 ${h(r.pn)} 복사"><span class="pn">${h(r.pn)}</span>${ic('copy')}</button>`:''}${add?`<button type="button" class="link" style="margin-left:auto;font-size:13px" data-s2p="${i}">${ic('plus',2.4)}부품에 추가</button>`:''}</div>`:''}${r.memo?`<div class="mm">${h(r.memo)}</div>`:''}</div>`}).join('')}</section>`}).join('');
+      return `<div class="srow"><div class="sk">${h(r.k)}</div><div class="sb">${r.spec?`<div class="sv">${h(r.spec)}</div>`:''}${r.cap||r.pn||add?`<div class="smeta">${r.cap?`<span class="cap">용량 ${h(r.cap)}</span>`:''}${r.pn?`<button type="button" class="pnc" data-spn="${i}" aria-label="품번 ${h(r.pn)} 복사"><span class="pn">${h(r.pn)}</span>${ic('copy')}</button>`:''}${add?`<button type="button" class="link" style="margin-left:auto;font-size:13px" data-s2p="${i}">${ic('plus',2.4)}부품에 추가</button>`:''}</div>`:''}${r.memo?`<div class="mm">${h(r.memo)}</div>`:''}</div></div>`}).join('')}</section>`}).join('')+'</div>';
   const sp=c.specs||{};
   out+=`<p class="src">${sp.src?h('기준: '+sp.src)+'<br>':''}같은 차종이라도 연식, 엔진, 옵션에 따라 다를 수 있어요. 주문 전에 부품몰에서 차대번호로 한 번 더 확인해 주세요.</p>`;
   return out;
@@ -718,8 +806,8 @@ function statView(c){
     <div class="kpi"><div class="l">평균 연비</div><div class="v">${eff?eff.toFixed(1)+' '+unit:'-'}</div><div class="s">${eff?'주유 기록 기준':'주유량·주행거리 2건 이상 필요'}</div></div>
     <div class="kpi"><div class="l">${y}년 주행</div><div class="v">${drove?km(drove):'-'}</div><div class="s">${drove?'km당 '+won(tot/drove):'주행거리 기록 2건 이상 필요'}</div></div>
   </div>
-  <section class="card"><div class="c-h"><span>항목별 지출</span></div>${cats.length?cats.map(([k,v])=>`<div class="hb"><span>${h(k)}</span><span class="t"><i class="${k==='주유'||k==='충전'?'m':''}" style="width:${(v/cmax*100).toFixed(1)}%"></i></span><span class="num">${won(v)}</span></div>`).join(''):'<p class="ex" style="margin:0">이 해의 기록이 없어요.</p>'}</section>
-  <section class="card"><div class="c-h"><span>월별 지출</span></div><div class="vb">${mon.map((v,i)=>`<div title="${i+1}월 ${won(v)}"><i class="${i===nowM?'now':''}" style="height:${(v/mmax*100).toFixed(1)}%"></i><span>${i+1}</span></div>`).join('')}</div></section>`;
+  <div class="stats2"><section class="card"><div class="c-h"><span>항목별 지출</span></div>${cats.length?cats.map(([k,v])=>`<div class="hb"><span>${h(k)}</span><span class="t"><i class="${k==='주유'||k==='충전'?'m':''}" style="width:${(v/cmax*100).toFixed(1)}%"></i></span><span class="num">${won(v)}</span></div>`).join(''):'<p class="ex" style="margin:0">이 해의 기록이 없어요.</p>'}</section>
+  <section class="card"><div class="c-h"><span>월별 지출</span></div><div class="vb">${mon.map((v,i)=>`<div title="${i+1}월 ${won(v)}"><i class="${i===nowM?'now':''}" style="height:${(v/mmax*100).toFixed(1)}%"></i><span>${i+1}</span></div>`).join('')}</div></section></div>`;
 }
 
 /* ---------- modal ---------- */
@@ -1108,7 +1196,10 @@ document.addEventListener('click',e=>{
   else if(d.epart)partForm(items.get(d.epart));
   else if(d.swap)swapForm(items.get(d.swap));
   else if(d.cpn){const pn=items.get(d.cpn)?.pn||'';navigator.clipboard.writeText(pn).then(()=>toast('품번을 복사했어요: '+pn),()=>toast('품번: '+pn))}
-  else if(t.id==='fab'){const v=ui.view;if(v==='home')pickCar();else if(v==='rec')recForm();else if(v==='due')dueForm();else if(v==='part')partForm()}
+  else if(t.id==='sdNt'){if(mode!=='loading')notifyForm()}
+  else if(t.id==='sdBk'){if(mode!=='loading')backupForm()}
+  else if(t.id==='sdOut'){sb.auth.signOut()}
+  else if(t.id==='fab'||t.id==='fab2'){const v=ui.view;if(v==='home')pickCar();else if(v==='rec')recForm();else if(v==='due')dueForm();else if(v==='part')partForm()}
   else if(t.id==='statBtn')go('stat');
   else if(t.id==='backBtn'){if(history.state&&history.state.pushed)history.back();else go('rec')}
   else if(t.id==='moreBtn')menuSheet();
@@ -1168,7 +1259,7 @@ function setUser(session){
   try{history.replaceState({v:ui.view},'',location.href)}catch(e){}
   const c=readCache();
   if(c.length){items=new Map(c.map(o=>[o.id,o]));mode='ready';render()}
-  else{renderBar('home');renderTabs('home');$('#fab').classList.add('hide');$('#screen').innerHTML='<div class="load">불러오는 중…</div>'}
+  else{renderBar('home');renderTabs('home');renderSide('home');$('#fab').classList.add('hide');$('#screen').innerHTML='<div class="load">불러오는 중…</div>'}
   load();
 }
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(mode==='ready'&&ui.view==='home')render()});
