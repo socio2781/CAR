@@ -291,7 +291,7 @@ body.lock .toast{bottom:auto;top:calc(var(--safeT) + 16px)}
   .side{display:flex;flex-direction:column;gap:2px;grid-row:1/3;grid-column:1;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;background:var(--card);border-right:1px solid var(--line);padding:22px 14px 16px}
   .sd-brand{display:flex;align-items:center;gap:10px;padding:2px 10px 20px;font-size:18px;font-weight:800;letter-spacing:-.02em}
   .sd-brand img{width:36px;height:36px;border-radius:10px}
-  .side button{display:flex;align-items:center;gap:12px;width:100%;background:none;min-height:46px;padding:0 12px;border-radius:12px;font-size:15px;font-weight:600;color:var(--mute2);text-align:left}
+  .side button{display:flex;align-items:center;gap:12px;width:100%;background:none;min-height:42px;padding:0 12px;border-radius:12px;font-size:15px;font-weight:600;color:var(--mute2);text-align:left}
   .side button:hover{background:var(--card2)}
   .side button:active{transform:none}
   .side button.on{background:var(--brandSoft);color:var(--brandD)}
@@ -437,7 +437,8 @@ const IC={
   box:'<path d="M21 8v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8M2 3h20v5H2zM10 12h4"/>',
   car:'<path d="M5 17H3v-5l2.2-5.2A2 2 0 0 1 7 5.5h10a2 2 0 0 1 1.8 1.3L21 12v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/>',
   gauge:'<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
-  x:'<path d="M18 6 6 18M6 6l12 12"/>'
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  xls:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v7m0 0-3-3m3 3 3-3"/>'
 };
 const ic=(n,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
 const carColor=c=>{const i=cars().findIndex(x=>x.id===c.id);return CC[(i<0?0:i)%CC.length]};
@@ -518,7 +519,7 @@ function renderBar(v){
   const add=FL[v]&&cs.length?`<button type="button" class="sm pri ab-add" id="fab2">${ic('plus',2.6)}${FL[v]}</button>`:'';
   if(v==='home')row=`<div class="ab-row"><h1 class="ab-t big">내 차량</h1><div class="ab-r">${add}<button type="button" class="ib" id="ntBtn" aria-label="알림 설정">${ic('bell')}</button><button type="button" class="ib" id="moreBtn" aria-label="메뉴">${ic('more')}</button></div></div>`;
   else if(v==='stat')row=`<div class="ab-row back"><button type="button" class="ib" id="backBtn" aria-label="뒤로">${ic('back',2.4)}</button><h1 class="ab-t">통계</h1></div>`;
-  else row=`<div class="ab-row"><h1 class="ab-t">${VIEWS[v]}</h1><div class="ab-r">${add}${v==='rec'?`<button type="button" class="ib" id="statBtn" aria-label="통계">${ic('chart')}</button>`:v==='due'?`<button type="button" class="ib" id="ntBtn" aria-label="알림 설정">${ic('bell')}</button>`:''}</div></div>`;
+  else row=`<div class="ab-row"><h1 class="ab-t">${VIEWS[v]}</h1><div class="ab-r">${add}${v==='rec'?`<button type="button" class="ib" id="xlBtn" aria-label="엑셀로 내려받기" title="엑셀로 내려받기">${ic('xls')}</button><button type="button" class="ib" id="statBtn" aria-label="통계">${ic('chart')}</button>`:v==='due'?`<button type="button" class="ib" id="ntBtn" aria-label="알림 설정">${ic('bell')}</button>`:''}</div></div>`;
   const seg=v!=='home'&&cs.length?`<div class="seg" role="tablist" aria-label="차량 선택">${cs.map(c=>`<button type="button" role="tab" aria-selected="${c.id===ui.sel}" data-car="${h(c.id)}" class="${c.id===ui.sel?'on':''}" style="--c:${carColor(c)}"><i></i>${h(c.name||'이름 없음')}</button>`).join('')}</div>`:'';
   $('#appbar').innerHTML=row+seg;
 }
@@ -530,7 +531,7 @@ function renderSide(v){
     <div class="sd-h">내 차</div>
     ${cs.map(c=>`<button type="button" data-${v==='home'?'open':'car'}="${h(c.id)}" class="${v!=='home'&&c.id===ui.sel?'on':''}" style="--c:${carColor(c)}"><span class="dot"><i></i></span><span>${h(c.name||'이름 없음')}</span></button>`).join('')}
     <button type="button" data-add="1">${ic('plus',2)}<span>차량 추가</span></button>
-    <div class="sd-foot"><button type="button" id="sdNt">${ic('bell')}<span>알림 설정</span></button><button type="button" id="sdBk">${ic('box')}<span>백업 · 복원</span></button><button type="button" id="sdOut">${ic('out')}<span>로그아웃</span></button>${userEmail?`<small>${h(userEmail)}</small>`:''}</div>`;
+    <div class="sd-foot"><button type="button" id="sdNt">${ic('bell')}<span>알림 설정</span></button><button type="button" id="sdXl">${ic('xls')}<span>엑셀로 내려받기</span></button><button type="button" id="sdBk">${ic('box')}<span>백업 · 복원</span></button><button type="button" id="sdOut">${ic('out')}<span>로그아웃</span></button>${userEmail?`<small>${h(userEmail)}</small>`:''}</div>`;
 }
 function renderTabs(v){
   const L=[['home','home','홈'],['rec','search','검색'],['due','cal','일정'],['part','wrench','부품'],['spec','spec','제원']];
@@ -1129,6 +1130,7 @@ function menuSheet(){
   open(`<h2>메뉴</h2><div class="menu">
     ${mi('nt','bell','알림 설정','이메일 · 휴대폰 캘린더 알림')}
     ${mi('add','car','차량 추가')}
+    ${mi('xl','xls','엑셀로 내려받기','기록·일정·부품·제원을 엑셀 파일로')}
     ${mi('bk','box','백업 · 복원','기록을 복사해 보관하거나 되살리기')}
     ${isStandalone()?'':installEvt?mi('install','down','홈 화면에 앱 설치','아이콘으로 바로 열기'):mi('howto','down','홈 화면에 추가하는 방법','주소창 없이 앱처럼 열기')}
     ${mi('out','out','로그아웃',userEmail)}
@@ -1149,9 +1151,117 @@ modal.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.pick){ui.sel=t.dataset.pick;saveUI();render();recForm();return}
   if(t.dataset.menu){const m=t.dataset.menu;
-    if(m==='nt')notifyForm();else if(m==='bk')backupForm();else if(m==='add')carForm();else if(m==='howto')howtoSheet();
+    if(m==='nt')notifyForm();else if(m==='xl')exportForm();else if(m==='bk')backupForm();else if(m==='add')carForm();else if(m==='howto')howtoSheet();
     else if(m==='install'){close();doInstall()}else if(m==='out'){close();sb.auth.signOut()}}
 });
+
+/* ---------- 엑셀 내보내기 ---------- */
+const XE=v=>String(v).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const XC=n=>{let s='';n++;while(n){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=(n-m-1)/26}return s};
+const XD=s=>{const [y,m,d]=String(s).split('-').map(Number);return (Date.UTC(y,m-1,d)-Date.UTC(1899,11,30))/864e5};
+const XCRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=XCRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zipBlob(files,type){
+  const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+  const d=new Date(),dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(),tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);
+  for(const f of files){
+    const nm=enc.encode(f.name),dat=enc.encode(f.data),crc=crc32(dat);
+    const l=new DataView(new ArrayBuffer(30));
+    l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x0800,true);l.setUint16(10,tm,true);l.setUint16(12,dt,true);l.setUint32(14,crc,true);l.setUint32(18,dat.length,true);l.setUint32(22,dat.length,true);l.setUint16(26,nm.length,true);
+    parts.push(l,nm,dat);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(12,tm,true);c.setUint16(14,dt,true);c.setUint32(16,crc,true);c.setUint32(20,dat.length,true);c.setUint32(24,dat.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    cd.push(c,nm);off+=30+nm.length+dat.length;
+  }
+  const size=cd.reduce((s,x)=>s+x.byteLength,0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,e],{type});
+}
+/* 시트: {name, cols:[[제목, 형식]], rows, sum:[합계 낼 열], filter}  형식 t 글자, n 금액(#,##0), q 일반 숫자, d 날짜 */
+function xlSheet(sh){
+  const nc=sh.cols.length,last=XC(nc-1),n=sh.rows.length;
+  const cell=(ref,v,f,tot)=>{
+    if(v==null||v==='')return tot?`<c r="${ref}" s="5"/>`:'';
+    if(typeof v==='object')return `<c r="${ref}" s="${tot?6:2}"><f>${XE(v.f)}</f><v>${+v.v||0}</v></c>`;
+    if(f==='d'&&/^\d{4}-\d{2}-\d{2}$/.test(v))return `<c r="${ref}" s="3"><v>${XD(v)}</v></c>`;
+    if((f==='n'||f==='q')&&typeof v==='number'&&isFinite(v))return `<c r="${ref}" s="${f==='n'?(tot?6:2):(tot?5:0)}"><v>${v}</v></c>`;
+    return `<c r="${ref}" t="inlineStr" s="${tot?5:0}"><is><t xml:space="preserve">${XE(v)}</t></is></c>`;
+  };
+  const w=s=>[...String(s)].reduce((a,ch)=>a+(ch.charCodeAt(0)>0x2e80?1.9:1),0);
+  const width=sh.cols.map(([t,f],i)=>{let m=w(t)+2;for(const r of sh.rows){const v=r[i];const s=v==null?'':f==='n'&&typeof v==='number'?v.toLocaleString('ko-KR'):f==='d'?'2026-12-31':v;m=Math.max(m,w(s)+1.5)}return Math.min(48,Math.max(7,Math.ceil(m)))});
+  let rows=`<row r="1">${sh.cols.map(([t],i)=>`<c r="${XC(i)}1" t="inlineStr" s="1"><is><t>${XE(t)}</t></is></c>`).join('')}</row>`;
+  sh.rows.forEach((r,j)=>{rows+=`<row r="${j+2}">${sh.cols.map(([,f],i)=>cell(XC(i)+(j+2),r[i],f)).join('')}</row>`});
+  let end=n+1;
+  if(sh.sum&&n){end=n+3;rows+=`<row r="${end}">${sh.cols.map(([,f],i)=>{const ref=XC(i)+end;if(i===0)return cell(ref,'합계','t',1);if(!sh.sum.includes(i))return cell(ref,'',f,1);
+    const tot=sh.rows.reduce((s,r)=>s+(+r[i]||0),0);return cell(ref,{f:`SUBTOTAL(9,${XC(i)}2:${XC(i)}${n+1})`,v:Math.round(tot*100)/100},f,1)}).join('')}</row>`}
+  return {range:`$A$1:$${last}$${n+1}`,xml:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><dimension ref="A1:${last}${end}"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="16.5"/><cols>${width.map((v,i)=>`<col min="${i+1}" max="${i+1}" width="${v}" customWidth="1"/>`).join('')}</cols><sheetData>${rows}</sheetData>${sh.filter&&n?`<autoFilter ref="A1:${last}${n+1}"/>`:''}</worksheet>`};
+}
+function xlsxBlob(sheets){
+  const S='http://schemas.openxmlformats.org',R=S+'/officeDocument/2006/relationships',H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  const built=sheets.map(xlSheet);
+  const files=[
+    {name:'[Content_Types].xml',data:H+`<Types xmlns="${S}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`},
+    {name:'_rels/.rels',data:H+`<Relationships xmlns="${S}/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
+    {name:'xl/workbook.xml',data:H+`<workbook xmlns="${S}/spreadsheetml/2006/main" xmlns:r="${R}"><bookViews><workbookView/></bookViews><sheets>${sheets.map((s,i)=>`<sheet name="${XE(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets>${sheets.some(s=>s.filter&&s.rows.length)?`<definedNames>${sheets.map((s,i)=>s.filter&&s.rows.length?`<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${XE(s.name.replace(/'/g,"''"))}'!${built[i].range}</definedName>`:'').join('')}</definedNames>`:''}<calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`},
+    {name:'xl/_rels/workbook.xml.rels',data:H+`<Relationships xmlns="${S}/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="${R}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`},
+    {name:'xl/styles.xml',data:H+`<styleSheet xmlns="${S}/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd"/></numFmts><fonts count="2"><font><sz val="11"/><name val="맑은 고딕"/><family val="3"/><charset val="129"/></font><font><b/><sz val="11"/><name val="맑은 고딕"/><family val="3"/><charset val="129"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE6F8F0"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FF12B886"/></bottom><diagonal/></border><border><left/><right/><top style="thin"><color indexed="64"/></top><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="7"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="2" xfId="0" applyFont="1" applyBorder="1"/><xf numFmtId="3" fontId="1" fillId="0" borderId="2" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`},
+    ...built.map((b,i)=>({name:`xl/worksheets/sheet${i+1}.xml`,data:b.xml}))
+  ];
+  return zipBlob(files,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+}
+const recTitle=r=>r.memo||r.taxType||r.inspType||r.washType||'';
+function exportSheets(carId,year){
+  const cs=cars().filter(c=>!carId||c.id===carId),ids=new Set(cs.map(c=>c.id)),ord=id=>cs.findIndex(c=>c.id===id);
+  const nm=id=>items.get(id)?.name||'',z=v=>+v||'',dt=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?s:'';
+  const recs=all('rec').filter(r=>ids.has(r.car)&&(!year||(r.date||'').startsWith(year))).sort((a,b)=>(a.date||'').localeCompare(b.date||'')||ord(a.car)-ord(b.car)||(a.created||0)-(b.created||0));
+  const SKIP=new Set(['memo','place','odo','liters','unit','items']);
+  const detail=r=>{const out=[];for(const x of RF[r.cat]||RF['기타']){if(SKIP.has(x.n))continue;const v=r[x.n];if(v==null||v===''||v===0||v==='안 함')continue;out.push(x.l.replace(/ \(.*\)$/,'')+': '+(x.t==='number'?won(v):x.t==='date'?String(v).replace(/-/g,'.'):v))}
+    if(r.labor)out.push('공임: '+won(r.labor));if(r.partsCost)out.push('부품비: '+won(r.partsCost));return out.join(' · ')};
+  const fuelish=r=>r.cat==='주유'||r.cat==='충전';
+  const sheets=[{name:'기록',filter:1,sum:[6],cols:[['날짜','d'],['차량','t'],['항목','t'],['내용','t'],['장소·업체','t'],['주행거리(km)','n'],['금액(원)','n'],['주유·충전량(L·kWh)','q'],['단가(원)','n'],['세부 정보','t'],['상세 품목','t']],
+    rows:recs.map(r=>[dt(r.date)||r.date||'',nm(r.car),r.cat||'',recTitle(r),r.place||'',z(r.odo),+r.amount||0,fuelish(r)?z(r.liters):'',fuelish(r)?z(r.unit):'',detail(r),(r.items||[]).map(i=>`${i.name} ${won(i.unit)}×${+i.qty||0}`).join(', ')])}];
+  const li=recs.flatMap(r=>(r.items||[]).map(i=>[dt(r.date)||r.date||'',nm(r.car),r.cat||'',recTitle(r),i.name||'',+i.unit||0,+i.qty||0,(+i.unit||0)*(+i.qty||0),r.place||'']));
+  if(li.length)sheets.push({name:'상세 품목',filter:1,sum:[7],cols:[['날짜','d'],['차량','t'],['항목','t'],['기록 내용','t'],['품목','t'],['단가(원)','n'],['수량','q'],['금액(원)','n'],['장소·업체','t']],rows:li});
+  if(recs.length){
+    const carCols=cs.map(c=>[c.name||'이름 없음','n']),sumIdx=cs.map((c,i)=>i+1).concat(cs.length+1);
+    const months=[...new Set(recs.map(r=>(r.date||'').slice(0,7)).filter(Boolean))].sort();
+    sheets.push({name:'월별 합계',sum:sumIdx,cols:[['연월','t'],...carCols,['합계','n']],rows:months.map(m=>{const rs=recs.filter(r=>(r.date||'').startsWith(m));const v=cs.map(c=>rs.filter(r=>r.car===c.id).reduce((s,r)=>s+(+r.amount||0),0));return [`${m.slice(0,4)}년 ${+m.slice(5,7)}월`,...v,v.reduce((a,b)=>a+b,0)]})});
+    const cats=[...CATS,...new Set(recs.map(r=>r.cat).filter(k=>!CATS.includes(k)))].filter(k=>recs.some(r=>r.cat===k));
+    sheets.push({name:'항목별 합계',sum:sumIdx.concat(cs.length+2),cols:[['항목','t'],...carCols,['합계','n'],['건수','q']],rows:cats.map(k=>{const rs=recs.filter(r=>r.cat===k);const v=cs.map(c=>rs.filter(r=>r.car===c.id).reduce((s,r)=>s+(+r.amount||0),0));return [k,...v,v.reduce((a,b)=>a+b,0),rs.length]})});
+  }
+  const ds=all('due').filter(d=>ids.has(d.car)).map(d=>({d,s:dueStatus(d)})).sort((a,b)=>ord(a.d.car)-ord(b.d.car)||a.s.score-b.s.score);
+  if(ds.length)sheets.push({name:'일정',filter:1,cols:[['차량','t'],['일정','t'],['기한 날짜','d'],['기한 주행거리(km)','n'],['반복(개월)','q'],['반복(km)','n'],['상태','t'],['메모','t']],
+    rows:ds.map(({d,s})=>[nm(d.car),d.title||'',dt(d.date),z(d.km),z(d.every),z(d.everyKm),s.label==='-'?'':s.label,d.memo||''])});
+  const ps=all('part').filter(p=>ids.has(p.car)).sort((a,b)=>ord(a.car)-ord(b.car)||PCATS.indexOf(a.pcat)-PCATS.indexOf(b.pcat)||(a.name||'').localeCompare(b.name||''));
+  if(ps.length)sheets.push({name:'부품',filter:1,cols:[['차량','t'],['부품','t'],['분류','t'],['구분','t'],['품번','t'],['브랜드','t'],['규격·용량','t'],['보통 가격(원)','n'],['교환 주기(개월)','q'],['교환 주기(km)','n'],['마지막 교환일','d'],['마지막 교환 주행거리(km)','n'],['상태','t'],['구매처','t'],['메모','t']],
+    rows:ps.map(p=>[nm(p.car),p.name||'',p.pcat||'',p.ptype||'',p.pn||'',p.brand||'',p.spec||'',z(p.price),z(p.every),z(p.everyKm),dt(p.last),z(p.lastKm),partStatus(p).label,p.shop||'',p.memo||''])});
+  const sp=cs.flatMap(c=>specRows(c).filter(r=>r.spec||r.cap||r.pn||r.memo).map(r=>[c.name||'',r.g||'',r.k||'',r.spec||'',r.cap||'',r.pn||'',r.memo||'']));
+  if(sp.length)sheets.push({name:'제원',filter:1,cols:[['차량','t'],['구분','t'],['항목','t'],['규격','t'],['용량','t'],['순정 품번','t'],['메모','t']],rows:sp});
+  return {sheets,recs};
+}
+function exportForm(){
+  if(mode==='loading')return;
+  pendingDel=null;const cs=cars();
+  const years=[...new Set(all('rec').map(r=>(r.date||'').slice(0,4)).filter(y=>/^\d{4}$/.test(y)))].sort().reverse();
+  open(`<h2>엑셀로 내려받기</h2>
+    <p style="margin:0;color:var(--mute2);font-size:15px">기록, 상세 품목, 월별·항목별 합계, 일정, 부품, 제원을 시트별로 나눠 엑셀 파일(.xlsx) 하나에 담아요.</p>
+    <div class="g">
+      <label><span>차량</span><select name="car"><option value="">모든 차량</option>${cs.map(c=>`<option value="${h(c.id)}">${h(c.name||'이름 없음')}</option>`).join('')}</select></label>
+      <label><span>기록 기간</span><select name="year"><option value="">전체 기간</option>${years.map(y=>`<option value="${y}">${y}년</option>`).join('')}</select></label>
+    </div>
+    <div class="box" id="xlSum" style="font-size:15px"></div>
+    <div class="acts"><div><button type="button" data-close="1">취소</button><button class="pri">내려받기</button></div></div>`,f=>{
+    const {sheets}=exportSheets(f.car,f.year);
+    const c=f.car&&items.get(f.car);
+    const name=`차량기록_${c?c.name:'전체'}_${f.year?f.year+'년':'전체기간'}_${today()}.xlsx`.replace(/[\\/:*?"<>|]/g,'');
+    const a=document.createElement('a');a.href=URL.createObjectURL(xlsxBlob(sheets));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},30000);
+    toast('엑셀 파일을 내려받았어요');
+  });
+  const upd=()=>{const E=modal.elements;const {sheets,recs}=exportSheets(E.car.value,E.year.value);
+    $('#xlSum').innerHTML=`기록 <b>${recs.length}건</b> · 합계 <b>${won(recs.reduce((s,r)=>s+(+r.amount||0),0))}</b><div style="color:var(--mute);font-size:13px;margin-top:4px">시트: ${h(sheets.map(s=>s.name).join(', '))}</div>`};
+  modal.querySelectorAll('select').forEach(s=>s.addEventListener('change',upd));upd();
+}
 
 /* ---------- navigation ---------- */
 function go(v){
@@ -1198,6 +1308,7 @@ document.addEventListener('click',e=>{
   else if(d.cpn){const pn=items.get(d.cpn)?.pn||'';navigator.clipboard.writeText(pn).then(()=>toast('품번을 복사했어요: '+pn),()=>toast('품번: '+pn))}
   else if(t.id==='sdNt'){if(mode!=='loading')notifyForm()}
   else if(t.id==='sdBk'){if(mode!=='loading')backupForm()}
+  else if(t.id==='sdXl'||t.id==='xlBtn')exportForm();
   else if(t.id==='sdOut'){sb.auth.signOut()}
   else if(t.id==='fab'||t.id==='fab2'){const v=ui.view;if(v==='home')pickCar();else if(v==='rec')recForm();else if(v==='due')dueForm();else if(v==='part')partForm()}
   else if(t.id==='statBtn')go('stat');
