@@ -235,7 +235,7 @@ label{display:grid;gap:6px;font-size:0.8125rem;font-weight:600;color:var(--mute2
 .sops{display:flex;gap:6px;flex-wrap:wrap}
 .src{color:var(--mute);font-size:0.8125rem;line-height:1.6;margin:8px 6px}
 .stabs{display:flex;gap:4px;background:var(--card);border-radius:16px;padding:4px;margin-bottom:12px}
-.stabs button{flex:1;min-height:42px;border-radius:12px;background:none;font-size:0.9375rem;font-weight:600;color:var(--mute2);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.stabs button{flex:1;min-height:42px;white-space:nowrap;padding:0 8px;border-radius:12px;background:none;font-size:0.9375rem;font-weight:600;color:var(--mute2);display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .stabs button.on{background:var(--ink);color:var(--bg)}
 .bdg{font-style:normal;min-width:1.25rem;height:1.25rem;padding:0 5px;border-radius:99px;background:var(--warn);color:#fff;font-size:max(11px,0.75rem);font-weight:700;display:inline-grid;place-items:center}
 .mn-top{display:grid;gap:4px;padding:18px 20px}
@@ -248,6 +248,55 @@ label{display:grid;gap:6px;font-size:0.8125rem;font-weight:600;color:var(--mute2
 .mn-more[open] summary::after,.man[open]>summary::after{transform:rotate(-135deg);margin-top:3px}
 .mn-more ul{margin:0 0 6px;padding-left:1.2em;display:grid;gap:4px;line-height:1.55}
 .mgrid{display:grid;gap:10px;margin-bottom:12px}
+.pmgrid{display:grid;gap:10px;margin-bottom:12px}
+.pmgrid>.card{margin:0}
+.pm-sec,.pm-hero{padding:18px 20px;display:grid;gap:10px}
+.pm-sec h3,.pm-hero h3{margin:0;font-size:1.0625rem;line-height:1.4}
+.pm-hero p{margin:0;font-size:0.9375rem;line-height:1.65;color:var(--ink2);text-wrap:pretty}
+.pm-sum{display:flex;gap:6px;flex-wrap:wrap}
+.pm-d{margin:0;font-size:0.875rem;line-height:1.6;color:var(--mute2);text-wrap:pretty}
+.pm-when{font-size:0.875rem;font-weight:600;color:var(--mute);margin-left:4px}
+.pm-list,.pm-with,.pm-ul{list-style:none;margin:0;padding:0;display:grid}
+.pm-list li{display:flex;align-items:center;gap:12px;padding:10px 0}
+.pm-list li+li,.pm-with li+li,.pm-ul li+li{border-top:1px solid var(--line)}
+.pm-list li>div{flex:1;min-width:0;display:grid;gap:3px}
+.pm-list b,.pm-with b{font-size:0.9375rem}
+.pm-list small,.pm-with small{font-size:0.8125rem;color:var(--mute2);line-height:1.5}
+.pm-list .pm-cond{color:var(--mute)}
+.pm-need{box-shadow:inset 0 0 0 2px var(--warnSoft)}
+.pm-with li{display:flex;justify-content:space-between;gap:10px;padding:8px 0}
+.pm-ul li{padding:8px 0;font-size:0.9375rem;line-height:1.6}
+.pm-y{display:grid;gap:2px}
+.pm-y+.pm-y{margin-top:6px}
+.pm-yh{font-weight:800;font-size:0.9375rem;padding:6px 0 2px;color:var(--ink)}
+.pm-yh small{font-size:0.75rem;color:var(--brandD);margin-left:4px}
+.pm-y ul{list-style:none;margin:0;padding:0 0 0 12px;border-left:2px solid var(--line);display:grid}
+.pm-y li{display:flex;align-items:center;gap:10px;padding:7px 0}
+.pm-y li.sv .pm-t b{color:var(--brandD)}
+.pm-m:empty{display:none}
+.pm-m{flex:0 0 2.6rem;font-size:0.8125rem;font-weight:700;color:var(--mute)}
+.pm-t{flex:1;min-width:0;display:grid;gap:2px}
+.pm-t b{font-size:0.9375rem;font-weight:600}
+.pm-t small{font-size:0.75rem;color:var(--mute)}
+.pm-items{display:grid}
+.pm-it+.pm-it{border-top:1px solid var(--line)}
+.pm-it>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:3.25rem;padding:8px 0}
+.pm-it>summary::-webkit-details-marker{display:none}
+.pm-it>summary>span:first-child{flex:1;min-width:0;display:grid;gap:2px}
+.pm-it>summary b{font-size:0.9375rem}
+.pm-it>summary small{font-size:0.8125rem;color:var(--mute)}
+.pm-it>summary::after{content:"";flex:0 0 auto;width:7px;height:7px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-3px 2px 0 4px;transition:transform .15s}
+.pm-it[open]>summary::after{transform:rotate(-135deg);margin-top:3px}
+.pm-ib{display:grid;gap:10px;padding:0 0 14px}
+.pm-ib p{margin:0;font-size:0.9375rem;line-height:1.6;text-wrap:pretty}
+.pm-ib .tag{margin-right:6px}
+.pm-why{color:var(--ink2)}
+.pm-st{background:var(--card2);border-radius:12px;padding:10px 12px;font-size:0.875rem!important}
+.pm-ck{display:grid;gap:4px}
+.pm-ck+.pm-ck{border-top:1px solid var(--line);padding-top:8px}
+.pm-ckh{font-size:0.8125rem;font-weight:700;color:var(--brandD)}
+.pm-ck ul{margin:0;padding-left:1.2em;display:grid;gap:4px;font-size:0.9375rem;line-height:1.6}
+.pmgrid>.src{margin:0}
 .card.man{padding:0;margin:0}
 .man>summary{display:flex;align-items:center;gap:10px;padding:16px 18px 16px 20px;min-height:4rem;border-radius:22px}
 .man>summary:hover{background:var(--card2)}
@@ -443,11 +492,13 @@ body.lock .toast{bottom:auto;top:calc(var(--safeT) + 16px)}
   .sgrid .sg{display:inline-block;width:100%;break-inside:avoid;margin:0 0 16px}
   .srow{grid-template-columns:8.5em minmax(0,1fr);column-gap:16px}
   .srow .sk{padding-top:3px}
-  .stabs{max-width:22rem}
+  .stabs{max-width:32rem}
   .mn-top{display:block}
   .mn-top .mn-more{display:inline-block;vertical-align:top;margin-right:28px}
   .mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-bottom:16px}
   .mgrid>.man:has(.svc-g){grid-column:1/-1}
+  .pmgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-bottom:16px}
+  .pmgrid>.pm-hero,.pmgrid>.pm-need,.pmgrid>.pm-all,.pmgrid>.src{grid-column:1/-1}
   .svc-g{grid-template-columns:1fr 1fr}
   .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
   .stats2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -856,7 +907,7 @@ const SPEC_LIB=[
 const SPEC_PCAT={'엔진오일':'엔진오일','오일필터':'오일필터','에어클리너 필터':'에어필터','에어컨 필터':'에어컨필터','연료필터':'연료필터','브레이크액':'브레이크오일','자동변속기오일':'미션오일','디퍼렌셜오일(앞)':'기어오일','디퍼렌셜오일(뒤)':'기어오일','트랜스퍼오일':'기어오일','냉각수(부동액)':'냉각수','타이어(앞)':'타이어','타이어(뒤)':'타이어','와이퍼(운전석)':'와이퍼','와이퍼(조수석)':'와이퍼','와이퍼(뒤)':'와이퍼','배터리':'배터리','점화플러그':'점화플러그'};
 function specRows(c){return (c.specs&&c.specs.rows)||[]}
 const inParts=(c,r)=>partsOf(c.id).some(p=>p.name===r.k||(p.auto&&p.ak==='spec:'+r.k)||(r.pn&&pnKey(p.pn)===pnKey(r.pn)));
-function specView(c){return specTabs(c)+(ui.stab==='man'?manualView(c):specTable(c))}
+function specView(c){return specTabs(c)+(ui.stab==='man'?manualView(c):ui.stab==='pm'?pmView(c):specTable(c))}
 function specTable(c){
   const rows=specRows(c).filter(r=>r.spec||r.cap||r.pn||r.memo);
   let out=`<div class="row2"><button type="button" class="${rows.length?'':'pri'}" id="specEdit">${rows.length?'제원 수정':'직접 입력'}</button>${SPEC_LIB.length?`<button type="button" class="${rows.length?'':'pri'}" id="specLib">제원 불러오기</button>`:''}</div>`;
@@ -918,6 +969,38 @@ const KW={
  cabin:/에어컨\s*필터|항균\s*필터|실내\s*필터|마이크로\s*필터|공조\s*필터/, fuel:/연료\s*필터/,
  svc:/서비스\s*[AB](?![a-z])|[AB]\s*서비스|정기\s*서비스/i, svcOil:/서비스\s*[AB](?![a-z])|[AB]\s*서비스|정기\s*서비스|엔진\s*오일/i, svcCab:/서비스\s*[AB](?![a-z])|[AB]\s*서비스|정기\s*서비스|에어컨\s*필터|항균\s*필터|실내\s*필터|마이크로\s*필터|공조\s*필터/i
 };
+/* ---------- 예방정비 계획 (벤츠 서비스 안내서 심층 정리) ---------- */
+const PM_GLC={
+ intro:'벤츠는 계기판 서비스 알림(ASSYST PLUS)이 주행 습관을 보고 서비스 시기를 알려 줘요. 알림이 먼저 뜨면 알림대로, 알림이 늦어도 아래 기간은 넘기지 않는 게 원칙이에요. 신차는 첫 서비스 A가 1년 안에, 그 뒤로 B와 A가 1년마다 번갈아 와요. 서비스 A·B 말고도 거리와 기간에 따라 따로 해야 하는 작업이 있는데, 놓치기 쉬운 건 이쪽이에요.',
+ items:[
+  {id:'brake',t:'브레이크액 교환',g:'교환',mi:'브레이크액',why:'브레이크액은 공기 중 수분을 빨아들여서 시간이 지나면 끓는점이 내려가요. 고속에서 세게 밟을 때 페달이 물렁해지는(베이퍼 록) 원인이 되고, 브레이크 안쪽 부품도 녹슬어요. 그래서 주행거리와 상관없이 2년마다 바꿔요.',src:'서비스 안내서 추가 작업: 2년마다 · 벤츠 미국 안내: 서비스 B에 포함'},
+  {id:'air',t:'에어클리너 필터 교체 (좌우 2개)',g:'교환',mi:'에어클리너 필터',why:'바이터보 V8은 공기를 아주 많이 먹어요. 필터가 막히면 출력과 연비가 떨어지고, 찢어지거나 틈이 생기면 먼지가 터보와 엔진으로 바로 들어가요.',sev:'먼지 많은 길을 자주 달리면 더 일찍',src:'서비스 안내서 추가 작업: M177 엔진 4만5천km마다'},
+  {id:'plug',t:'점화플러그 교체 (8개)',g:'교환',mi:'점화플러그',why:'플러그가 닳으면 불꽃이 약해져 실화(점화 실패)가 생겨요. 실화가 이어지면 타지 않은 연료가 촉매를 망가뜨리는데, 촉매는 플러그보다 훨씬 비싸요. 터보 엔진은 고부하가 많아 주기를 지키는 게 중요해요.',sev:'가다 서다가 잦거나, 공회전이 길거나, 오랜 고속 주행이 많으면 더 일찍',src:'서비스 안내서 추가 작업: M177 엔진 9만km 또는 6년'},
+  {id:'cool',t:'냉각수 교환',g:'교환',mi:'냉각수 (부동액)',why:'냉각수 속 부식 방지 성분은 시간이 지나며 줄어요. 오래 두면 워터펌프, 라디에이터, 알루미늄 엔진 안쪽이 부식돼요. 교환과 별개로 매년 겨울 전에 농도(어는점)를 확인해요.',src:'서비스 안내서 추가 작업: M177 엔진 20만km 또는 10년 · 겨울 전 농도 점검'},
+  {id:'atf',t:'변속기 오일·필터 교환 (MCT 9단)',g:'교환',mi:'자동변속기오일 (MCT 9단)',once:1,why:'AMG MCT 9단은 습식 클러치를 쓰는 변속기라 오일 상태가 변속 품질과 클러치 수명에 바로 영향을 줘요. AMG 차는 6만km에 한 번 오일과 필터(오일팬 일체형)를 바꾸라고 돼 있어요. 그 뒤로는 정해진 주기가 없어서, 변속 충격이 느껴지면 점검을 받아요.',src:'서비스 안내서 추가 작업: AMG(M157·M177) 6만km에 한 번'},
+  {id:'rdiff',t:'뒤 디퍼렌셜 오일 교환',g:'교환',mi:'디퍼렌셜오일 (뒤)',first:{k:3000},why:'GLC 63 S의 뒤 디퍼렌셜에는 전자식 디퍼렌셜 록이 들어 있어요. 길들이기 때 생긴 쇳가루를 빼려고 3,000km에 한 번 바꾸고, 그 뒤로 6만km마다 바꿔요. 전용 오일(75W-140 LS)이 아니면 록이 떨리거나 소리가 나요.',chk:'같은 안내서 표에 AMG 4MATIC 차는 서비스 A 때마다 뒤 액슬 오일을 바꾸라는 줄도 있어요. 서비스 A 견적에 들어 있는지 꼭 물어보세요.',src:'서비스 안내서 추가 작업: 디퍼렌셜 록(코드 467·471) AMG 3,000km에 한 번, 그 뒤 6만km마다'},
+  {id:'tc',t:'트랜스퍼 케이스 오일 교환',g:'교환',mi:'트랜스퍼오일',why:'앞뒤 바퀴로 힘을 나누는 4MATIC+ 트랜스퍼 케이스의 오일이에요. 서비스 A·B에 안 들어 있어서 잊기 쉬워요.',src:'서비스 안내서 추가 작업: 4MATIC과 9단 변속기 차, 12만km'},
+  {id:'fuel',t:'연료필터 교체',g:'교환',mi:'연료필터',why:'연료탱크 쪽에 들어 있는 필터예요. 막히면 고부하에서 연료가 모자라 출력이 떨어져요.',src:'서비스 안내서 추가 작업: M177 엔진 20만km'},
+  {id:'fdiff',t:'앞 디퍼렌셜 오일',g:'점검',mi:'디퍼렌셜오일 (앞)',why:'정해진 교환 주기가 없어요. 뒤 디퍼렌셜이나 트랜스퍼 오일을 바꿀 때 누유와 오일 상태를 같이 봐 달라고 하세요.',src:'서비스 안내서에 교환 주기 없음'},
+  {id:'roof',t:'파노라마 선루프 레일 청소·윤활',g:'청소·윤활',m:36,kw:/선루프|썬루프|파노라마/,due:{t:'파노라마 선루프 레일 청소·윤활',m:36,c:'정비'},cond:'파노라마 선루프(옵션 코드 413)가 있는 차만',why:'레일에 먼지와 굳은 그리스가 쌓이면 소음과 걸림이 생기고 모터에 무리가 가요. 배수 구멍이 막히면 실내로 물이 샐 수도 있어요.',src:'서비스 안내서 추가 작업: 3년마다 (코드 413)'},
+  {id:'seal',t:'타이어 실런트(TIREFIT) 교체',g:'교환',m:60,kw:/실런트|TIREFIT|타이어\s*핏|타이어\s*수리\s*키트/i,due:{t:'타이어 실런트 교체',m:60,c:'소모품'},cond:'트렁크에 타이어 수리 키트가 있는 차',why:'펑크 났을 때 쓰는 실런트는 기한이 지나면 굳어서 쓸 수 없어요. 스페어타이어가 없는 차에서는 이게 유일한 비상 수단이에요. 서비스 A 때 병의 유효기간을 확인해요.',src:'서비스 안내서 서비스 A: 유효기간 확인 · 벤츠 취급설명서: 5년마다 교체'},
+  {id:'tire',t:'타이어 교체 (나이 기준)',g:'교환',m:72,kw:/타이어\s*(교체|교환)|새\s*타이어|타이어\s*[24]\s*(본|개)/,nkw:/위치|공기압|펑크|수리|실런트|점검/,due:{t:'타이어 교체 (6년)',m:72,c:'소모품'},why:'고무는 많이 안 달려도 시간이 지나면 굳고 갈라져요. 벤츠는 마모와 상관없이 늦어도 6년이 지나면 바꾸라고 해요. 기준은 타이어 옆면 DOT 끝 4자리(생산 주·연도)예요. 앞뒤 사이즈가 달라 위치 교환을 못 해서 뒤가 먼저 닳으니, 마모 표시(1.6mm)도 같이 보세요.',src:'벤츠 취급설명서 (C클래스·GLC 205·253 계열): 늦어도 6년'},
+  {id:'wiper',t:'와이퍼 블레이드 교체',g:'교환',m:12,kw:/와이퍼/,due:{t:'와이퍼 교체',m:12,c:'소모품'},gen:1,why:'고무가 굳으면 줄무늬와 소리가 나고 비 올 때 시야가 나빠져요. 서비스 A 때 상태를 보고, 보통 1년에 한 번 바꿔요.',src:'서비스 안내서 서비스 A: 와이퍼 블레이드 점검 · 교체 시기는 일반 권장'}
+ ],
+ checks:[
+  {f:'2주마다',l:['타이어 공기압 (차가울 때 기준, 계기판 타이어 공기압 화면으로 보면 편해요)','타이어 옆면 찢김·부풀음, 트레드에 박힌 못이나 돌']},
+  {f:'주유할 때·매주',l:['계기판 경고·정비 메시지가 없는지','엔진오일 양 (보충 메시지가 뜨면 같은 규격 MB 229.5 오일로)','워셔액','전조등·브레이크등·방향지시등']},
+  {f:'매달',l:['냉각수 양 (엔진이 식었을 때 보조 탱크 눈금 사이, 뜨거울 때는 뚜껑을 열지 않기)','브레이크액 양 (줄었으면 그냥 보충하지 말고 패드 마모나 누유 점검 받기)','와이퍼 줄무늬·소음','주차한 바닥에 오일이나 냉각수 자국']},
+  {f:'장거리 가기 전',l:['위 항목 전부','짐과 인원에 맞는 타이어 공기압 (주유구 덮개 안쪽 표)']},
+  {f:'겨울 오기 전 (10~11월)',l:['냉각수 농도(어는점) 점검','기온이 7°C 아래로 내려가면 겨울용 타이어 (순정 21인치 고성능 타이어는 추위에 접지력이 크게 떨어져요)','12V 배터리 상태 (추우면 시동 성능이 떨어져요)','워셔액을 겨울용으로']},
+  {f:'오래 세워 둘 때',l:['몇 주 이상 안 탈 때는 배터리 유지 충전기 연결 (완전히 방전되면 AGM 배터리 수명이 크게 줄어요)']}
+ ],
+ severe:['먼지 많은 곳을 자주 다니거나 공조 내기 순환을 많이 쓰면 실내 필터를 더 일찍','비포장이나 먼지 많은 길을 자주 달리면 에어필터를 더 일찍','가다 서다가 잦거나, 공회전이 길거나, 오래 계속 고속으로 달리면 점화플러그를 더 일찍','서킷처럼 아주 거칠게 달린 뒤에는 브레이크 점검 (AMG 취급설명서)'],
+ drive:[['벤츠','연료는 고급휘발유 (벤츠 기준 옥탄가 95 RON 이상)'],['벤츠','계기판 서비스 알림은 서비스를 실제로 받은 뒤에만 초기화하기 (그냥 지우면 보증에서 빠질 수 있어요)'],['벤츠','새 브레이크 패드·디스크와 새 타이어는 처음 수백 km 동안 제 성능이 안 나와요'],['일반','시동 직후 엔진오일이 데워질 때까지는 급가속과 높은 회전 피하기'],['일반','세게 달린 뒤에는 바로 끄지 말고 1~2분 천천히 달리거나 공회전해서 터보 식히기'],['일반','21인치 휠과 낮은 타이어라 연석·포트홀에 휠과 타이어 옆면이 잘 상해요']],
+ ask:['서비스 A·B 견적에 뒤 액슬(디퍼렌셜) 오일 교환이 들어 있는지','신차 3,000km 뒤 디퍼렌셜 오일 교환 이력 (중고로 샀다면 특히)','실내 필터를 이번에 바꾸는지 (2017 안내서는 A·B 모두, 지금 안내는 B)','스마트키 배터리 2개 교체 (서비스 A 항목)','타이어 실런트 유효기간','M177 엔진룸 환기 플랩이 잘 움직이는지 (서비스 A 점검 항목)','저온 회로(인터쿨러) 냉각수 양 (서비스 B 점검 항목)','12V 배터리 검사 결과','차대번호로 리콜·무상 수리(서비스 캠페인) 남은 게 있는지','디지털 서비스 기록 출력본 받아 두기 (수리 내역은 서비스 기록에 안 남아서 영수증도 같이 보관)'],
+ docs:[{t:'벤츠 미국 공식 서비스 A·B 안내',u:'https://www.mbusa.com/mercedes/service_and_parts/maintenance_schedules'},{t:'벤츠 디지털 취급설명서: 타이어 (205 계열)',u:'https://moba.i.mercedes-benz.com/baix/cars/205.2_audio_2020_b/en_GB/page/ID_dfa222ec1467592f354ae3651bebf4ab-4d5d339e1467592f354ae3654ebb517f-en-GB.html'},{t:'벤츠 디지털 취급설명서: 타이어 실런트',u:'https://moba.i.mercedes-benz.com/baix/cars/238.4_audio_2016/en_GB/page/ID_ae2d5ff5de47cf61354ae3654a454f22-188640e1de47cf70354ae3650f577a8e-en-GB.html'},{t:'벤츠 캐나다 서비스 안내 (2021~2023년식 공통)',u:'https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2023/SB_MY21-23_PC%20except%20463_ENG_2135842421_ALL.pdf'}],
+ src:'벤츠 공식 서비스 안내서(C클래스·GLC 205·253 표, M177 엔진), 2021~2023년식 서비스 안내, 벤츠 미국 공식 서비스 안내, 벤츠 디지털 취급설명서, AMG GLC 취급설명서 보충판, 2026년 12월 정리'
+};
 const MANUAL_LIB={
  'glc63s-c253-2023':{
   sys:'벤츠 공식 서비스 안내서 기준이에요. 계기판 서비스 알림(ASSYST PLUS)이 주행거리와 운전 습관을 보고 시기를 알려 주는데, 첫 서비스 A는 늦어도 12개월, 첫 서비스 B는 늦어도 24개월이고 그 뒤로는 각각 24개월마다라서 A와 B가 1년씩 번갈아 와요. 거리와 기간 중 먼저 오는 쪽을 따라요.',
@@ -926,7 +1009,7 @@ const MANUAL_LIB={
   items:[
   {k:'정기 서비스 A · B',svc:{
     A:{rep:[['엔진오일 5W-40 · MB 229.5 (1L)','A 000 989 72 10 11','9개'],['오일필터 (엘리먼트 + 오링)','A 278 180 00 09','1개'],['드레인 플러그 (플라스틱)','A 000 990 95 18','1개, 매번 새것'],['실내 필터 (활성탄 콤비)','A 205 835 01 47','2017 안내서는 A·B 모두 교체, 지금 벤츠 안내는 B 때 교체'],['스마트키 배터리','','2개, 키를 열어 규격 확인 (보통 CR2025)'],['뒤 액슬 오일 (AMG 4MATIC)','','75W-140 LS · MB 235.61, 품번은 차대번호로 확인']],
-       chk:['경고등, 실내외 조명, 경적, 와이퍼·워셔 작동','앞유리, 와이퍼 블레이드, 차체 손상','브레이크액·냉각수·워셔액 양','타이어 상태, 마모, 공기압과 공기압 경고 장치','브레이크 패드와 디스크 상태','엔진룸 환기 플랩 작동 (M177 엔진)','서비스 기록 읽기와 서비스 알림 초기화']},
+       chk:['경고등, 실내외 조명, 경적, 와이퍼·워셔 작동','앞유리, 와이퍼 블레이드, 차체 손상','브레이크액·냉각수·워셔액 양','타이어 상태, 마모, 공기압과 공기압 경고 장치','타이어 실런트(TIREFIT) 유효기간','브레이크 패드와 디스크 상태','엔진룸 환기 플랩 작동 (M177 엔진)','서비스 기록 읽기와 서비스 알림 초기화']},
     B:{rep:[['서비스 A 교환 품목 전부','',''],['실내 필터 (활성탄 콤비)','A 205 835 01 47','1개'],['브레이크액 DOT 4 Plus · MB 331.0 (1L)','A 000 989 56 05','2년마다, 보통 서비스 B와 같은 때'],['타이어 앞뒤 위치 교환','','앞뒤 사이즈가 다른 이 차는 해당 없음']],
        chk:['서비스 A 점검 항목 전부','전조등 높이와 조사각','주차 브레이크 작동','구동 벨트 마모','엔진룸과 차 아래 누유·손상','저온 회로(인터쿨러) 냉각수 양','타이어 손상과 균열','조향 장치·타이로드, 앞뒤 액슬과 조인트, 쇼크업소버와 스프링','프로펠러 샤프트 커플링']},
     extra:[['에어클리너 필터','4만5천km마다'],['점화플러그','9만km 또는 6년'],['자동변속기 오일·필터','6만km에 한 번'],['뒤 디퍼렌셜 오일 (디퍼렌셜 록)','3,000km에 한 번, 그 뒤 6만km마다'],['트랜스퍼 오일','12만km마다'],['브레이크액','2년마다'],['냉각수','20만km 또는 10년'],['연료필터','20만km마다'],['파노라마 선루프 레일 청소·윤활','3년마다 (선루프 있는 차)']]},
@@ -1058,6 +1141,7 @@ const MANUAL_LIB={
   ]}
 };
 /* ---------- 차대번호 풀이 (공개된 규칙만, 외부 조회 없음) ---------- */
+MANUAL_LIB['glc63s-c253-2023'].pm=PM_GLC;
 const VIN_DB=[
  {re:/^W1N0J8KB/,t:'메르세데스-AMG GLC 63 S 4MATIC+ 쿠페',mc:'253.389',eng:'M177.980 (4.0L V8 바이터보)',lib:'glc63s-c253-2023'}
 ];
@@ -1109,7 +1193,7 @@ const MOPEN=new Set();
 function specTabs(c){
   const m=manualFor(c);const n=m?m.items.filter(it=>{const s=manStat(c,it,manLast(c,it));return s&&s.lvl==='over'}).length:0;
   const t=(k,l,b)=>`<button type="button" role="tab" aria-selected="${(ui.stab||'spec')===k}" class="${(ui.stab||'spec')===k?'on':''}" data-stab="${k}">${l}${b?`<i class="bdg" aria-label="교환 시기 지난 항목 ${b}개">${b}</i>`:''}</button>`;
-  return `<div class="stabs" role="tablist" aria-label="제원 보기">${t('spec','제원')}${t('man','정비 매뉴얼',n)}</div>`;
+  return `<div class="stabs" role="tablist" aria-label="제원 보기">${t('spec','제원')}${t('man','정비 매뉴얼',n)}${m&&m.pm?t('pm','예방정비',pmCount(c,m)):''}</div>`;
 }
 const ymdot=s=>String(s||'').replace(/-/g,'.');
 function svcBody(s,nx){
@@ -1186,6 +1270,16 @@ function autoPlan(){
       const est=!nd?addDays(today(),Math.max(0,Math.round((nk-carOdo(c.id))/kmPerDay(c)))):'';
       const id=autoId(c.id,it.due.t);
       want.set(id,{id,kind:'due',car:c.id,title:it.svc?(svcNext(c,it)?`벤츠 서비스 ${svcNext(c,it)}`:'벤츠 정기 서비스 (A/B)'):it.due.t,date:nd,km:nk,every:it.due.m||0,everyKm:it.due.k||0,estDate:est,memo:'정비 매뉴얼 자동 일정 · '+it.iv,cat:it.due.c||'정비',auto:1,mk:m.id+':'+i,last:last.date});
+    });
+    if(m.pm)m.pm.items.forEach(p=>{
+      if(p.mi||!p.due)return;
+      if(userDueFor(c,{kw:p.kw,nkw:p.nkw}))return;
+      const last=pmLast(c,m,p);if(!last)return;
+      const nd=p.due.m&&last.date?addMonths(last.date,p.due.m):'',nk=p.due.k&&last.odo?last.odo+p.due.k:0;
+      if(!nd&&!nk)return;
+      const est=!nd?addDays(today(),Math.max(0,Math.round((nk-carOdo(c.id))/kmPerDay(c)))):'';
+      const id=autoId(c.id,p.due.t),iv=[p.due.m&&(p.due.m%12?p.due.m+'개월':p.due.m/12+'년'),p.due.k&&km(p.due.k)].filter(Boolean).join(' 또는 ')+'마다';
+      want.set(id,{id,kind:'due',car:c.id,title:p.due.t,date:nd,km:nk,every:p.due.m||0,everyKm:p.due.k||0,estDate:est,memo:'예방정비 자동 일정 · '+iv,cat:p.due.c||'정비',auto:1,mk:m.id+':pm:'+p.id,last:last.date});
     });
   }
   return want;
@@ -1264,9 +1358,129 @@ async function syncAuto(){
 }
 function scheduleSync(){clearTimeout(syncT);syncT=setTimeout(syncAuto,400)}
 const nearDue=d=>{if(!d.auto)return true;const dd=d.date?daysTo(d.date):null,kl=d.km?+d.km-carOdo(d.car):null;return (dd!=null&&dd<=AUTO_NEAR.d)||(kl!=null&&kl<=AUTO_NEAR.k)};
+/* ---------- 예방정비 화면 ---------- */
+const PMOPEN=new Set();
+function pmBase(c){if(c.reg)return {d:c.reg,real:1};const y=+c.year||new Date().getFullYear();return {d:y+'-01-01',real:0}}
+const pmIt=(m,p)=>p.mi?m.items.find(x=>x.k===p.mi):null;
+function pmIv(m,p){const it=pmIt(m,p),d=it&&it.due||{};return {m:p.m||d.m||0,k:p.k||d.k||0}}
+function pmLast(c,m,p){
+  const it=pmIt(m,p);if(it)return manLast(c,it);if(!p.kw)return null;
+  const r=recsOf(c.id).find(r=>{const s=recHay(r);return p.kw.test(s)&&!(p.nkw&&p.nkw.test(s))});
+  return r?{date:r.date,odo:+r.odo||0}:null;
+}
+function pmCalc(c,m,p,base,kpd){
+  const iv=pmIv(m,p);if(!iv.m&&!iv.k)return {none:1,iv,last:pmLast(c,m,p)};
+  const last=pmLast(c,m,p),odo=carOdo(c.id);
+  if(last&&p.once)return {done:1,iv,last};
+  let nd='',nk=0;const unk=!last;
+  if(last){nd=iv.m&&last.date?addMonths(last.date,iv.m):'';nk=iv.k&&last.odo?last.odo+iv.k:0}
+  else{const f=p.first||{};const fm=f.m||(f.k?0:iv.m),fk=f.k||(f.m?0:iv.k);nd=fm?addMonths(base,fm):'';nk=fk||0}
+  const dd=nd?daysTo(nd):null,kl=nk?nk-odo:null;
+  const est=kl!=null?addDays(today(),Math.max(0,Math.round(kl/kpd))):'';
+  const past=(dd!=null&&dd<0)||(kl!=null&&kl<0);
+  const lvl=past?(unk?'chk':'over'):((dd!=null&&dd<=90)||(kl!=null&&kl<=5000))?'soon':'ok';
+  return {iv,last,unk,nd,nk,dd,kl,est,lvl,when:[nd,est].filter(Boolean).sort()[0]||''};
+}
+function pmOcc(c,p,r,kpd,until){
+  if(r.none||r.done)return [];
+  const odo=carOdo(c.id),out=[];let nd=r.nd,nk=r.nk;
+  const kmAt=w=>Math.round(odo+kpd*Math.max(0,daysTo(w)));
+  if(r.lvl==='chk'||r.lvl==='over'){out.push({when:today(),now:1,lvl:r.lvl});if(p.once)return out;nd=r.iv.m?addMonths(today(),r.iv.m):'';nk=r.iv.k?odo+r.iv.k:0}
+  for(let i=0;i<20;i++){
+    const est=nk?addDays(today(),Math.max(0,Math.round((nk-odo)/kpd))):'';
+    const when=[nd,est].filter(Boolean).sort()[0];
+    if(!when||when>until)break;
+    const byKm=!!est&&est===when&&(!nd||est<nd);
+    out.push({when,km:byKm?nk:kmAt(when),byKm});
+    if(p.once)break;
+    const kAt=byKm?nk:kmAt(when);
+    nd=r.iv.m?addMonths(when,r.iv.m):'';nk=r.iv.k?kAt+r.iv.k:0;
+  }
+  return out;
+}
+function svcPlan(c,m,base,until){
+  const it=m.items.find(x=>x.svc);if(!it)return null;
+  const last=manLast(c,it),out=[];let L,d,unk=false;
+  if(last){L=svcNext(c,it)||'';d=addMonths(last.date,(it.due&&it.due.m)||12)}
+  else{unk=true;let n=1;d=addMonths(base,12);while(d<today()&&n<40){n++;d=addMonths(base,12*n)}L=n%2?'A':'B'}
+  for(let i=0;i<12&&d<=until;i++){out.push({when:d,L});L=L==='A'?'B':L==='B'?'A':'';d=addMonths(d,12)}
+  return {it,last,unk,ev:out,next:out[0]||null};
+}
+function pmData(c,m){
+  const base=pmBase(c),kpd=kmPerDay(c),until=addMonths(today(),72);
+  const rows=m.pm.items.map(p=>{const r=pmCalc(c,m,p,base.d,kpd);return {p,r,occ:pmOcc(c,p,r,kpd,until)}});
+  return {base,kpd,until,rows,svc:svcPlan(c,m,base.d,until)};
+}
+const pmCount=(c,m)=>m&&m.pm?pmData(c,m).rows.filter(x=>x.r.lvl==='chk'||x.r.lvl==='over').length:0;
+function pmStatTxt(x,base){
+  const r=x.r,p=x.p;
+  if(r.done)return `한 번 하는 작업이라 끝났어요 (${ymdot(r.last.date)}${r.last.odo?' · '+km(r.last.odo):''})`;
+  if(r.none)return r.last?`최근 기록 ${ymdot(r.last.date)}`:'정해진 주기 없음';
+  const at=[r.nd&&ymdot(r.nd).slice(0,7),r.nk&&km(r.nk)].filter(Boolean).join(' 또는 ');
+  if(r.lvl==='chk')return `기록이 없어요. ${base.real?'등록일':'신차'} 기준이면 ${at}에 할 때였어요. 이미 했다면 날짜를 넣어 주세요.`;
+  if(r.lvl==='over')return `${at}에 할 때가 지났어요 (마지막 ${ymdot(r.last.date)}${r.last.odo?' · '+km(r.last.odo):''})`;
+  return `${r.unk?`${base.real?'등록일':'신차'} 기준 `:'다음 '}${at}${r.nk&&r.est&&!r.nd?` (예상 ${ymdot(r.est).slice(0,7)})`:''}${r.last?` · 마지막 ${ymdot(r.last.date)}`:''}`;
+}
+function pmView(c){
+  const m=manualFor(c);if(!m||!m.pm)return manualView(c);
+  const P=m.pm,D=pmData(c,m),odo=carOdo(c.id),tp=(m.rows.find(r=>r.k==='타이어 공기압')||{}).spec;
+  const pill=l=>({chk:'<span class="pill over">확인 필요</span>',over:'<span class="pill over">기한 지남</span>',soon:'<span class="pill soon">곧</span>',ok:'<span class="pill good">여유</span>'}[l]||'');
+  const need=D.rows.filter(x=>x.r.lvl==='chk'||x.r.lvl==='over');
+  const yr1=D.rows.filter(x=>x.occ.some(o=>!o.now&&daysTo(o.when)<=365)).length+(D.svc&&D.svc.next&&daysTo(D.svc.next.when)<=365?1:0);
+  const S=D.svc,nx=S&&S.next;
+  let out=`<section class="card pm-hero"><h3>${h(c.name)} 예방정비 계획</h3><p>${h(P.intro)}</p>
+    <dl class="mn-tq"><dt>기준일</dt><dd>${D.base.real?`${ymdot(D.base.d)} 최초 등록`:`${ymdot(D.base.d).slice(0,4)}년식 (등록일을 모르면 1월로 계산)`}</dd><dt>지금</dt><dd>${odo?km(odo):'주행거리 없음'} · 하루 평균 약 ${Math.round(D.kpd)}km</dd></dl>
+    <div class="pm-sum"><span class="pill ${need.length?'over':'good'}">확인 필요 ${need.length}개</span><span class="pill soon">1년 안에 ${yr1}개</span><span class="pill">전체 ${P.items.length+1}개 항목</span></div>
+    ${D.base.real?'':`<p class="mn-vin0">차량 정보 수정에서 <b>최초 등록일</b>을 넣으면 기간 계산이 정확해져요. <button type="button" class="link" id="editCar">지금 넣기</button></p>`}</section>`;
+  // 지금 확인할 것
+  const svcChk=S&&S.unk;
+  if(need.length||svcChk)out+=`<section class="card pm-sec pm-need"><h3>지금 확인할 것</h3><p class="pm-d">기록이 없거나 시기가 지난 항목이에요. 이미 했다면 <b>했어요</b>로 날짜만 넣어 주세요. 그러면 다음 일정이 자동으로 잡히고 알림에도 들어가요.</p><ul class="pm-list">
+    ${svcChk?`<li><div><b>정기 서비스 A · B</b><small>서비스 기록이 없어서 ${D.base.real?'등록일':'신차'} 기준으로 계산하고 있어요. 마지막으로 받은 서비스가 A인지 B인지와 날짜를 넣어 주세요.</small></div><button type="button" class="sm pri" data-pmlast="svc">했어요</button></li>`:''}
+    ${need.map(x=>`<li><div><b>${h(x.p.t)}</b><small>${h(pmStatTxt(x,D.base))}</small>${x.p.cond?`<small class="pm-cond">${h(x.p.cond)}</small>`:''}</div><button type="button" class="sm pri" data-pmlast="${h(x.p.id)}">했어요</button></li>`).join('')}</ul></section>`;
+  // 다음 서비스
+  if(S&&nx){const sv=S.it.svc;const L=nx.L;const rep=L==='B'?[...sv.A.rep,...sv.B.rep.filter(r=>!/^서비스 A/.test(r[0]))]:L==='A'?sv.A.rep:[...sv.A.rep];
+    const chk=L==='B'?[...sv.A.chk,...sv.B.chk.filter(x=>!/^서비스 A/.test(x))]:sv.A.chk;
+    const lim=addMonths(nx.when,3);
+    const withIt=D.rows.filter(x=>x.occ.some(o=>!o.now&&o.when<=lim)).map(x=>({x,o:x.occ.find(o=>!o.now&&o.when<=lim)}));
+    const seen=new Set();const repU=rep.filter(r=>{const k=r[0].replace(/\s*\(.*/,'');if(seen.has(k))return false;seen.add(k);return true});
+    out+=`<section class="card pm-sec pm-next"><h3>다음 서비스: ${L?'서비스 '+L:'서비스 A 또는 B'} <span class="pm-when">${ymdot(nx.when).slice(0,7)} 무렵${S.unk?' (기록 없어 추정)':''}</span></h3>
+      <p class="pm-d">계기판 알림이 먼저 뜨면 그때 받으세요.${L?'':' 마지막 서비스가 A였는지 B였는지 기록에 남기면 다음 차례를 알려 드려요.'}</p>
+      <div class="svc-sub">교환</div><div class="mn-parts">${repU.map(([n,pn,q])=>`<div class="mn-pt"><div><b>${h(n)}</b>${q?`<small>${h(q)}</small>`:''}</div>${pn?`<button type="button" class="pnc" data-cpy="${h(pn)}" aria-label="품번 ${h(pn)} 복사"><span class="pn">${h(pn)}</span>${ic('copy')}</button>`:''}</div>`).join('')}</div>
+      <details class="mn-more"><summary>점검 항목 ${chk.length}개</summary><ul>${chk.map(x=>`<li>${h(x)}</li>`).join('')}</ul></details>
+      ${withIt.length?`<div class="svc-sub">이번에 같이 하면 좋은 것</div><ul class="pm-with">${withIt.map(({x,o})=>`<li><b>${h(x.p.t)}</b><small>${o.byKm?`약 ${km(o.km)}`:ymdot(o.when).slice(0,7)}</small></li>`).join('')}</ul>`:''}
+      <details class="mn-more" open><summary>서비스센터에 물어볼 것</summary><ul>${P.ask.map(x=>`<li>${h(x)}</li>`).join('')}</ul></details></section>`;
+  }
+  // 연도별 계획
+  const ev=[];
+  if(S)S.ev.forEach(e=>ev.push({when:e.when,t:e.L?'서비스 '+e.L:'정기 서비스',g:'정기',svc:1}));
+  D.rows.forEach(x=>x.occ.filter((o,i)=>!x.p.gen||i===0).forEach(o=>ev.push({when:o.when,t:x.p.t,g:x.p.g,now:o.now,lvl:o.lvl,km:o.km,byKm:o.byKm,cond:x.p.cond,id:x.p.id})));
+  ev.sort((a,b)=>(b.now?1:0)-(a.now?1:0)||a.when.localeCompare(b.when)||(b.svc?1:0)-(a.svc?1:0));
+  const groups=[];for(const e of ev){const k=e.now?'지금':e.when.slice(0,4);let g=groups.find(x=>x.k===k);if(!g)groups.push(g={k,l:[]});g.l.push(e)}
+  out+=`<section class="card pm-sec pm-plan"><h3>앞으로 6년 정비 계획</h3><p class="pm-d">거리 기준 항목은 하루 평균 주행거리로 날짜를 추정했어요. 기록을 남길수록 정확해져요.</p>
+    ${groups.map(g=>`<div class="pm-y"><div class="pm-yh">${g.k==='지금'?'지금 확인':g.k+'년'}${g.k!=='지금'&&+g.k===new Date().getFullYear()?' <small>올해</small>':''}</div><ul>${g.l.map(e=>`<li class="${e.svc?'sv':''}"><span class="pm-m">${e.now?'':e.when.slice(5,7)+'월'}</span><span class="pm-t"><b>${h(e.t)}</b>${e.byKm&&!e.now?`<small>약 ${km(e.km)}</small>`:''}${e.cond?`<small>${h(e.cond)}</small>`:''}</span><span class="tag">${h(e.g)}</span></li>`).join('')}</ul></div>`).join('')}</section>`;
+  // 전체 항목
+  out+=`<section class="card pm-sec pm-all"><h3>전체 항목과 왜 해야 하는지</h3><div class="pm-items">${D.rows.map(x=>{const p=x.p,r=x.r,iv=r.iv;
+    const ivt=p.once?`${km(iv.k)}에 한 번`:[iv.m&&(iv.m%12?iv.m+'개월':iv.m/12+'년'),iv.k&&km(iv.k)].filter(Boolean).join(' 또는 ')+(iv.m||iv.k?'마다':'');
+    return `<details class="pm-it" data-pmk="${h(p.id)}"${PMOPEN.has(p.id)?' open':''}><summary><span><b>${h(p.t)}</b><small>${h(p.first&&p.first.k?`${km(p.first.k)}에 한 번, 그 뒤 ${ivt}`:ivt||'주기 없음')}</small></span>${r.none||r.done?'':pill(r.lvl)}</summary><div class="pm-ib">
+      <p class="pm-why">${h(p.why)}</p>
+      ${p.cond?`<p><span class="tag">해당</span>${h(p.cond)}</p>`:''}${p.sev?`<p><span class="tag t2">더 일찍</span>${h(p.sev)}</p>`:''}
+      <p class="pm-st">${h(pmStatTxt(x,D.base))}</p>
+      ${p.chk?`<p class="mn-chk"><b>확인 필요</b> ${h(p.chk)}</p>`:''}
+      <p class="mn-ref"><b>${p.gen?'근거':'출처'}</b> ${h(p.src)}</p>
+      <div class="mn-a">${p.mi?`<button type="button" class="sm" data-pmman="${h(p.mi)}">정비 매뉴얼에서 보기</button>`:''}${r.none&&!p.kw?'':`<button type="button" class="sm pri" data-pmlast="${h(p.id)}">${r.last?'다시 했어요':'했어요'}</button>`}</div>
+    </div></details>`}).join('')}</div></section>`;
+  // 직접 챙길 것 / 더 자주 / 습관
+  out+=`<section class="card pm-sec"><h3>내가 직접 챙길 것</h3>${tp?`<p class="pm-d">이 차 타이어 공기압: <b>${h(tp)}</b></p>`:''}${P.checks.map(g=>`<div class="pm-ck"><div class="pm-ckh">${h(g.f)}</div><ul>${g.l.map(x=>`<li>${h(x)}</li>`).join('')}</ul></div>`).join('')}</section>
+    <section class="card pm-sec"><h3>이럴 땐 더 자주</h3><ul class="pm-ul">${P.severe.map(x=>`<li>${h(x)}</li>`).join('')}</ul></section>
+    <section class="card pm-sec"><h3>운전·보관 습관</h3><ul class="pm-ul">${P.drive.map(([s,x])=>`<li><span class="tag ${s==='벤츠'?'':'t2'}">${h(s)}</span>${h(x)}</li>`).join('')}</ul><p class="pm-d"><b>벤츠</b>는 벤츠 공식 자료, <b>일반</b>은 터보 고성능 차에 흔히 권하는 습관이에요.</p></section>`;
+  out+=`<p class="src">기준: ${h(P.src)}<br>${[...(m.docs||[]),...P.docs].map(d=>`<a href="${h(d.u)}" target="_blank" rel="noopener">${h(d.t)}</a>`).join(' · ')}<br>2021년식부터는 종이 서비스 안내서에 표가 없고 서비스센터 시스템(차대번호)으로 관리돼서, 같은 GLC(253)·M177 기준 공식 표와 지금의 벤츠 안내를 합쳐 정리했어요. 실제 견적서와 다르면 서비스센터 안내가 우선이에요.</p>`;
+  return `<div class="pmgrid">${out}</div>`;
+}
 function openManualItem(mk){
   const d=all('due').find(x=>x.mk===mk);if(d){ui.sel=d.car;saveUI()}
-  ui.stab='man';MOPEN.add(mk);go('spec');
+  const goSpec=()=>{if(ui.view==='spec')render();else go('spec')};
+  if(mk.includes(':pm:')){const id=mk.split(':pm:')[1];ui.stab='pm';PMOPEN.add(id);goSpec();setTimeout(()=>{const el=document.querySelector(`details.pm-it[data-pmk="${CSS.escape(id)}"]`);if(el)el.scrollIntoView({block:'start',behavior:'smooth'})},80);return}
+  ui.stab='man';MOPEN.add(mk);goSpec();
   setTimeout(()=>{const el=document.querySelector(`details.man[data-mk="${CSS.escape(mk)}"]`);if(el)el.scrollIntoView({block:'start',behavior:'smooth'})},80);
 }
 function lastForm(c,it){
@@ -1360,11 +1574,12 @@ function carForm(c){
     ${sel('fuel','연료',['휘발유','경유','LPG','하이브리드','전기','수소'],c.fuel||'휘발유')}
     ${fld('odo','현재 주행거리 (km)',c.odo,'number')}
     ${fld('insurer','보험사',c.insurer)}
+    ${fld('reg','최초 등록일 (선택, 예방정비 계산 기준)',c.reg,'date')}
     ${fld('vin','차대번호 (VIN 17자리, 선택)',vinOf(c),'text','full maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="정비 매뉴얼과 부품 품번을 이 차에 맞춰요"')}
     <label class="full"><span>메모 (타이어 규격 등)</span><textarea name="memo">${h(c.memo||'')}</textarea></label>
   </div>${acts(c.id)}`,f=>{
     if(!f.name.trim()){toast('이름을 입력해 주세요');return false}
-    const o={...c,kind:'car',name:f.name.trim(),plate:f.plate.trim(),model:f.model.trim(),year:f.year,fuel:f.fuel,odo:+f.odo||0,insurer:f.insurer.trim(),vin:(f.vin||'').toUpperCase().replace(/[^A-Z0-9]/g,''),memo:f.memo.trim()};
+    const o={...c,kind:'car',name:f.name.trim(),plate:f.plate.trim(),model:f.model.trim(),year:f.year,fuel:f.fuel,odo:+f.odo||0,insurer:f.insurer.trim(),reg:f.reg||'',vin:(f.vin||'').toUpperCase().replace(/[^A-Z0-9]/g,''),memo:f.memo.trim()};
     if(o.vin&&o.vin.length!==17){toast('차대번호는 17자리예요');return false}
     if(!c.id){o.created=Date.now();o.order=cars().length}
     put(o).then(id=>{ui.sel=id;saveUI();render()});toast('저장했어요');
@@ -1930,6 +2145,11 @@ document.addEventListener('click',e=>{
   else if(d.mlast||d.mrec){const c=items.get(ui.sel),m=manualFor(c),it=m&&m.items[+(d.mlast||d.mrec)];if(!it)return;
     const dd=it.due||{};const nx=it.svc?svcNext(c,it):'';
     if(d.mlast)lastForm(c,it);else recForm(null,{cat:dd.c||'소모품',memo:it.svc?(nx?'서비스 '+nx:'정기 서비스'):(dd.t||it.k.replace(/ · .*/,'')+' 교체')})}
+  else if(d.pmlast){const c=items.get(ui.sel),m=manualFor(c);if(!m||!m.pm)return;
+    if(d.pmlast==='svc'){const it=m.items.find(x=>x.svc);if(it)lastForm(c,it);return}
+    const p=m.pm.items.find(x=>x.id===d.pmlast);if(!p)return;const it=pmIt(m,p);
+    if(it&&it.due)lastForm(c,it);else lastForm(c,{k:p.t,kw:p.kw,due:p.due||{t:p.t,m:p.m||0,k:p.k||0,c:'정비'}})}
+  else if(d.pmman){const c=items.get(ui.sel),m=manualFor(c);const i=m?m.items.findIndex(x=>x.k===d.pmman):-1;if(i>=0)openManualItem(m.id+':'+i)}
   else if(d.mauto){const u=items.get(d.mauto);if(u){del(u.id);toast('직접 만든 일정을 지우고 자동 일정으로 바꿨어요')}}
   else if(d.gman!==undefined){if(d.gman)openManualItem(d.gman)}
   else if(t.id==='specEdit')specForm(items.get(ui.sel));
@@ -1950,7 +2170,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{const c=items.get(ui.sel);if(!c)return;
   if(e.target.id==='q'){ui.q=e.target.value;const l=$('#recList');if(l)l.innerHTML=recList(c)}
   else if(e.target.id==='pq'){ui.pq=e.target.value;const l=$('#partList');if(l)l.innerHTML=partList(c)}});
-document.addEventListener('toggle',e=>{const x=e.target;if(x.matches&&x.matches('details.man')&&x.dataset.mk){if(x.open)MOPEN.add(x.dataset.mk);else MOPEN.delete(x.dataset.mk)}},true);
+document.addEventListener('toggle',e=>{const x=e.target;if(x.matches&&x.matches('details.man')&&x.dataset.mk){if(x.open)MOPEN.add(x.dataset.mk);else MOPEN.delete(x.dataset.mk)}if(x.matches&&x.matches('details.pm-it')&&x.dataset.pmk){if(x.open)PMOPEN.add(x.dataset.pmk);else PMOPEN.delete(x.dataset.pmk)}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='q'||e.target.id==='pq'))e.target.blur()});
 
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
