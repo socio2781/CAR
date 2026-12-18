@@ -106,6 +106,13 @@ label{display:grid;gap:6px;font-size:0.8125rem;font-weight:600;color:var(--mute2
 .link svg{width:16px;height:16px}
 .sec-h{display:flex;justify-content:space-between;align-items:center;margin:22px 4px 10px}
 .sec-h h2{font-size:1.1875rem;font-weight:700}
+.imp-list{max-height:36vh;overflow:auto;padding:6px 16px!important;font-size:0.875rem}
+.imp-row{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)}
+.imp-row:last-child{border-bottom:0}
+.imp-row .d{color:var(--mute);min-width:4.2em;font-variant-numeric:tabular-nums}
+.imp-row .t{flex:1}
+.imp-row .k{color:var(--mute2);white-space:nowrap}
+.imp-row.mil .t{color:var(--mute)}
 .note{background:var(--soonSoft);color:var(--ink2);border-radius:16px;padding:12px 16px;font-size:0.875rem;margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .empty{padding:28px 12px;text-align:center;color:var(--mute2);font-size:0.9375rem;line-height:1.65}
 .hint{color:var(--mute);font-size:0.8125rem;margin:2px 6px 10px;line-height:1.5}
@@ -598,7 +605,7 @@ function recView(c){
   const used=[...new Set(recsOf(c.id).map(r=>r.cat))];
   if(ui.cat!=='전체'&&!used.includes(ui.cat))ui.cat='전체';
   const chips=['전체',...CATS.filter(k=>used.includes(k))].map(k=>`<button type="button" class="chip ${ui.cat===k?'on':''}" data-cat="${h(k)}">${h(k)}</button>`).join('');
-  return `<div class="split"><div><div class="toolbar"><div class="searchbox">${ic('search')}<input id="q" type="search" placeholder="품목·내용·장소로 검색" value="${h(ui.q)}" aria-label="기록 검색" enterkeyhint="search" autocomplete="off"></div>
+  return importNote(c)+`<div class="split"><div><div class="toolbar"><div class="searchbox">${ic('search')}<input id="q" type="search" placeholder="품목·내용·장소로 검색" value="${h(ui.q)}" aria-label="기록 검색" enterkeyhint="search" autocomplete="off"></div>
    ${used.length>1?`<div class="chips">${chips}</div>`:''}</div><div id="recList">${recList(c)}</div></div><aside class="aside">${recSide(c)}</aside></div>`;
 }
 function recSide(c){
@@ -627,8 +634,8 @@ function recList(c){
       const [e,t]=CAT_IC[r.cat]||['📌',''];
       const title=r.memo||r.taxType||r.inspType||r.washType||r.cat;
       const exs=ex.split(' · ').filter(x=>x&&x!==title).join(' · ');
-      const d=r.date?`${+r.date.slice(5,7)}.${+r.date.slice(8,10)} (${wd(r.date)})`:'';
-      return `<button type="button" class="rec" data-rec="${h(r.id)}"><span class="ci ${t}" aria-hidden="true">${e}</span><span><b>${h(title)}</b><small>${h([d,title!==r.cat?r.cat:'',exs].filter(Boolean).join(' · '))}</small></span><span class="amt">${won(r.amount)}</span></button>${r.items&&r.items.length?`<div class="lit"><table><thead><tr><th>품목</th><th>단가</th><th>수량</th><th>금액</th></tr></thead><tbody>${r.items.map(i=>`<tr><td>${h(i.name)}</td><td>${won(i.unit)}</td><td>${h(+i.qty||0)}</td><td>${won((+i.unit||0)*(+i.qty||0))}</td></tr>`).join('')}</tbody><tfoot>${r.labor?`<tr><td colspan="3">품목 합계</td><td>${won(itemsSum(r.items))}</td></tr><tr><td colspan="3">공임</td><td>${won(r.labor)}</td></tr>`:''}<tr><td colspan="3">총액</td><td>${won(r.amount)}</td></tr></tfoot></table></div>`:''}`}).join('');
+      const d=r.date?(r.imp?`${+r.date.slice(5,7)}월`:`${+r.date.slice(5,7)}.${+r.date.slice(8,10)} (${wd(r.date)})`):'';
+      return `<button type="button" class="rec" data-rec="${h(r.id)}"><span class="ci ${t}" aria-hidden="true">${e}</span><span><b>${h(title)}</b><small>${h([d,title!==r.cat?r.cat:'',exs].filter(Boolean).join(' · '))}</small></span><span class="amt">${r.imp&&!+r.amount?'<span style="color:var(--mute);font-weight:500">금액 없음</span>':won(r.amount)}</span></button>${r.items&&r.items.length?`<div class="lit"><table><thead><tr><th>품목</th><th>단가</th><th>수량</th><th>금액</th></tr></thead><tbody>${r.items.map(i=>`<tr><td>${h(i.name)}</td><td>${won(i.unit)}</td><td>${h(+i.qty||0)}</td><td>${won((+i.unit||0)*(+i.qty||0))}</td></tr>`).join('')}</tbody><tfoot>${r.labor?`<tr><td colspan="3">품목 합계</td><td>${won(itemsSum(r.items))}</td></tr><tr><td colspan="3">공임</td><td>${won(r.labor)}</td></tr>`:''}<tr><td colspan="3">총액</td><td>${won(r.amount)}</td></tr></tfoot></table></div>`:''}`}).join('');
     out+='</div>';
   }
   return out;
@@ -881,7 +888,7 @@ const RF={
   '주차·통행':[{n:'memo',l:'내용',ph:'하이패스 충전, 공영주차장…'},{n:'place',l:'장소'}],
   '세차':[{n:'washType',l:'세차 방식',o:['자동세차','셀프세차','손세차','출장세차']},{n:'place',l:'장소'}],
   '사고·수리':[{n:'memo',l:'사고·수리 내용',full:1},{n:'place',l:'수리처'},ODO,{n:'insClaim',l:'보험 처리',o:['안 함','자차 처리','상대방 보험']},{n:'deductible',l:'자기부담금 (원)',t:'number'},{n:'items',t:'items'}],
-  '기타':[{n:'memo',l:'내용',full:1},{n:'place',l:'장소'}]
+  '기타':[{n:'memo',l:'내용',full:1},{n:'place',l:'장소'},ODO]
 };
 const RKEYS=[...new Set(Object.values(RF).flat().map(x=>x.n))];
 function recForm(r,pre){
@@ -1135,6 +1142,7 @@ function menuSheet(){
     ${mi('nt','bell','알림 설정','이메일 · 휴대폰 캘린더 알림')}
     ${mi('add','car','차량 추가')}
     ${mi('xl','xls','엑셀로 내려받기','기록·일정·부품·제원을 엑셀 파일로')}
+    ${IMPORTS.length?mi('imp','down','정비 이력 불러오기','받아 둔 정비 이력을 기록으로 넣기'):''}
     ${mi('bk','box','백업 · 복원','기록을 복사해 보관하거나 되살리기')}
     ${isStandalone()?'':installEvt?mi('install','down','홈 화면에 앱 설치','아이콘으로 바로 열기'):mi('howto','down','홈 화면에 추가하는 방법','주소창 없이 앱처럼 열기')}
     ${mi('out','out','로그아웃',userEmail)}
@@ -1155,9 +1163,105 @@ modal.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.pick){ui.sel=t.dataset.pick;saveUI();render();recForm();return}
   if(t.dataset.menu){const m=t.dataset.menu;
-    if(m==='nt')notifyForm();else if(m==='xl')exportForm();else if(m==='bk')backupForm();else if(m==='add')carForm();else if(m==='howto')howtoSheet();
+    if(m==='nt')notifyForm();else if(m==='xl')exportForm();else if(m==='imp')importForm(IMPORTS[0]);else if(m==='bk')backupForm();else if(m==='add')carForm();else if(m==='howto')howtoSheet();
     else if(m==='install'){close();doInstall()}else if(m==='out'){close();sb.auth.signOut()}}
 });
+
+/* ---------- 정비 이력 불러오기 (받은 증명서 자료) ---------- */
+const IMP_SUPPLY=['와이퍼','관리용품구입','연료첨가제','타이어'];
+const IMPORTS=[
+ {id:'mycle-g30-20261218',label:'BMW 5시리즈(G30) 정비 이력',src:'내 차 기록 증명서 (마이클, 2026년 12월 18일 기준)',match:/벰베|520|g30|bmw/i,
+  rows:[
+  ['2026-11',156300,['라이트교체']],
+  ['2026-10',156000,['엔진오일 및 오일필터']],
+  ['2026-08',148000,['자바라']],
+  ['2026-07',0,['일반수리']],
+  ['2026-05',148000,['조수석 인터쿨러호스 오링','연료필터']],
+  ['2026-04',148000,['엔진부동액(냉각수)','타이어','브레이크 오일']],
+  ['2026-03',145873,['라이트교체']],
+  ['2025-12',143397,['엔진오일 및 오일필터']],
+  ['2025-07',138500,['주행']],
+  ['2025-04',133816,['엔진 미션 마운트','댐퍼풀리 및 벨트 베어링 셋','에어컨필터(항균필터)','엔진오일 및 오일필터']],
+  ['2025-02',132000,['주행']],
+  ['2024-10',125440,['엔진오일 및 오일필터','에어컨필터(항균필터)']],
+  ['2024-05',119150,['엔진에어필터']],
+  ['2024-04',118662,['연료첨가제','엔진오일 및 오일필터']],
+  ['2024-03',116990,['브레이크 오일']],
+  ['2023-12',112500,['에어컨필터(항균필터)']],
+  ['2023-11',112100,['브레이크 오일','연료필터']],
+  ['2023-07',108265,['엔진오일 및 오일필터','연료첨가제']],
+  ['2023-06',107300,['엔진에어필터']],
+  ['2022-11',100000,['주행']],
+  ['2022-09',96930,['연료첨가제']],
+  ['2022-08',96508,['엔진오일 및 오일필터']],
+  ['2022-07',95812,['주행']],
+  ['2022-06',94520,['앞브레이크패드']],
+  ['2022-05',0,['주행']],
+  ['2022-02',90000,['미션 오일']],
+  ['2022-01',88570,['엔진오일 및 오일필터','엔진에어필터']],
+  ['2021-10',84000,['휠밸런스','타이어']],
+  ['2021-08',78500,['연료첨가제','엔진오일 및 오일필터']],
+  ['2021-06',76600,['뒷브레이크패드']],
+  ['2021-05',73000,['엔진에어필터']],
+  ['2021-03',69200,['브레이크 오일']],
+  ['2020-08',57000,['연료필터','엔진에어필터','에어컨필터(항균필터)','엔진오일 및 오일필터','와이퍼']],
+  ['2020-07',0,['주행']],
+  ['2020-06',52000,['보증수리']],
+  ['2020-05',49700,['주행']],
+  ['2020-04',48309,['주행']],
+  ['2020-03',46289,['휠 얼라인먼트']],
+  ['2019-10',0,['주행']],
+  ['2019-09',33333,['주행']],
+  ['2019-08',0,['주행']],
+  ['2019-07',30300,['엔진오일 및 오일필터']],
+  ['2019-06',27500,['와이퍼','관리용품구입']],
+  ['2019-04',22663,['주행']],
+  ['2019-03',22062,['주행']],
+  ['2019-02',20121,['엔진에어필터']],
+  ['2019-01',18200,['주행']],
+  ['2018-12',17186,['주행']],
+  ['2018-11',14461,['타이어']],
+  ['2018-09',9900,['에어클리너 필터','엔진오일 및 오일필터']]]}
+];
+const impText=c=>[c.name,c.model,c.memo].join(' ');
+const impDone=(p,cid)=>all('rec').some(r=>r.imp===p.id&&r.car===cid);
+const impMile=r=>r[2][0]==='주행';
+function importNote(c){
+  const p=IMPORTS.find(p=>p.match.test(impText(c))&&!impDone(p,c.id));if(!p)return '';
+  return `<div class="note" style="background:var(--brandSoft)"><span>${h(p.label)} ${p.rows.filter(r=>!impMile(r)).length}건을 이 차 기록으로 불러올 수 있어요.</span><button type="button" class="sm pri" data-imp="${h(p.id)}">불러오기</button></div>`;
+}
+async function putMany(list){
+  const rows=list.map(o=>{const id=o.id||uid(o.kind);const data={...o};delete data.id;data.updated=Date.now();items.set(id,{...data,id});return {id,data,updated_at:new Date().toISOString()}});
+  render();writeCache();
+  const {error}=await sb.from('items').upsert(rows);
+  if(error)toast('저장하지 못했어요. 인터넷 연결을 확인해 주세요');
+}
+function importForm(p){
+  const cs=cars();if(!p||!cs.length)return;pendingDel=null;
+  const cur=items.get(ui.sel);const def=(cur&&p.match.test(impText(cur))?cur:cs.find(c=>p.match.test(impText(c)))||cs[0]).id;
+  const svc=p.rows.filter(r=>!impMile(r)),mil=p.rows.filter(r=>impMile(r)&&r[1]);
+  const ymd2=ym=>ym.replace('-','.');
+  open(`<h2>정비 이력 불러오기</h2>
+    <p style="margin:0;color:var(--mute2);font-size:0.9375rem">${h(p.src)}에 있는 기록이에요. 날짜는 달까지만 나와 있어서 그달 1일로 넣고, 금액은 비워 둬요. 나중에 기록을 눌러 금액과 상세 품목을 채우면 돼요.</p>
+    <label><span>넣을 차량</span><select name="car">${cs.map(c=>`<option value="${h(c.id)}" ${c.id===def?'selected':''}>${h(c.name||'이름 없음')}</option>`).join('')}</select></label>
+    <label class="switch"><input type="checkbox" name="mil" checked> 주행거리만 적힌 기록 ${mil.length}건도 넣기</label>
+    <div class="box imp-list">${p.rows.filter(r=>!impMile(r)||r[1]).map(r=>`<div class="imp-row${impMile(r)?' mil':''}"><span class="d">${ymd2(r[0])}</span><span class="t">${h(impMile(r)?'주행거리 기록':r[2].join(', '))}</span><span class="k num">${r[1]?km(r[1]):'-'}</span></div>`).join('')}</div>
+    <p id="impWarn" style="margin:0;color:var(--soon);font-size:0.875rem" hidden></p>
+    <div class="acts"><div><button type="button" data-close="1">취소</button><button class="pri" id="impGo"></button></div></div>`,f=>{
+    const car=items.get(f.car);if(!car)return false;
+    const rows=p.rows.filter(r=>!impMile(r)||(f.mil&&r[1]));const now=Date.now();
+    putMany(rows.map((r,i)=>{const [ym,odo,tags]=r,m=impMile(r);
+      return {id:'rec_imp_'+car.id+'_'+ym.replace('-',''),kind:'rec',car:car.id,date:ym+'-01',cat:m?'기타':tags.every(x=>IMP_SUPPLY.includes(x))?'소모품':'정비',memo:m?'주행거리 기록':tags.join(', '),place:'',odo:odo||0,liters:0,amount:0,items:[],imp:p.id,created:now-i}}));
+    toast(`${rows.length}건을 불러왔어요`);
+    ui.sel=car.id;ui.cat='전체';ui.q='';saveUI();
+    if(ui.view==='rec')render();else go('rec');
+  });
+  const upd=()=>{const E=modal.elements;const n=svc.length+(E.mil.checked?mil.length:0);$('#impGo').textContent=n+'건 불러오기';
+    modal.querySelectorAll('.imp-row.mil').forEach(x=>x.style.opacity=E.mil.checked?'':'.35');
+    const yms=new Set(p.rows.map(r=>r[0]));const ex=all('rec').filter(r=>r.car===E.car.value&&r.imp!==p.id&&yms.has((r.date||'').slice(0,7)));
+    const w=$('#impWarn');w.hidden=!ex.length;w.textContent=ex.length?`이 차에 같은 달 기록이 이미 ${ex.length}건 있어요 (${[...new Set(ex.map(r=>r.date.slice(0,7).replace('-','.')))].slice(0,3).join(', ')}). 같은 정비라면 불러온 뒤 하나를 지워 주세요.`:''};
+  modal.querySelectorAll('select,input').forEach(x=>x.addEventListener('change',upd));upd();
+}
 
 /* ---------- 엑셀 내보내기 ---------- */
 const XE=v=>String(v).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1313,6 +1417,7 @@ document.addEventListener('click',e=>{
   else if(t.id==='sdNt'){if(mode!=='loading')notifyForm()}
   else if(t.id==='sdBk'){if(mode!=='loading')backupForm()}
   else if(t.id==='sdXl'||t.id==='xlBtn')exportForm();
+  else if(d.imp)importForm(IMPORTS.find(p=>p.id===d.imp));
   else if(t.id==='sdOut'){sb.auth.signOut()}
   else if(t.id==='fab'||t.id==='fab2'){const v=ui.view;if(v==='home')pickCar();else if(v==='rec')recForm();else if(v==='due')dueForm();else if(v==='part')partForm()}
   else if(t.id==='statBtn')go('stat');
