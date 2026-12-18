@@ -275,6 +275,13 @@ label{display:grid;gap:6px;font-size:0.8125rem;font-weight:600;color:var(--mute2
 .mn-chk{margin:0;font-size:0.8125rem;line-height:1.6;color:var(--mute2);background:var(--soonSoft);border-radius:12px;padding:10px 12px}
 .mn-chk b{color:var(--soon);margin-right:4px}
 .mn-a{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.mn-vin{background:var(--card2);border-radius:14px;padding:12px 14px;margin:2px 0 8px;display:grid;gap:8px}
+.mv-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mv-h b{font-size:0.8125rem;color:var(--mute)}
+.mn-vin .pnc{background:var(--card)}
+.mn-vin p{margin:0;font-size:0.8125rem;line-height:1.6;color:var(--mute2)}
+.mn-vin .mn-tq{font-size:0.875rem}
+.mn-vin0{margin:0 0 8px;font-size:0.8125rem;color:var(--mute2)}
 .mn-docs{display:grid;gap:2px;margin:2px 0 8px;font-size:0.875rem}
 .mn-docs b{font-size:0.8125rem;color:var(--mute);margin-bottom:2px}
 .mn-docs a{display:flex;align-items:center;gap:4px;min-height:2rem;color:var(--brandD);font-weight:600;text-decoration:none}
@@ -875,7 +882,7 @@ function specForm(c){
 }
 function specLibForm(c){
   pendingDel=null;
-  const txt=[c.name,c.model,c.memo].join(' ');let best=SPEC_LIB.findIndex(p=>p.match&&p.match.test(txt));if(best<0)best=0;
+  const txt=[c.name,c.model,c.memo].join(' ');const vi=vinInfo(vinOf(c));let best=vi&&vi.db?SPEC_LIB.findIndex(p=>p.id===vi.db.lib):-1;if(best<0)best=SPEC_LIB.findIndex(p=>p.match&&p.match.test(txt));if(best<0)best=0;
   open(`<h2>제원 불러오기 · ${h(c.name)}</h2>
     <p style="margin:0;color:var(--mute)">이 차에 맞는 차종을 고르세요. ${specRows(c).length?'지금 적혀 있는 제원은 고른 자료로 바뀌어요.':''}</p>
     <div style="display:grid;gap:8px">${SPEC_LIB.map((p,i)=>`<label class="opt"><input type="radio" name="lib" value="${i}" ${i===best?'checked':''}><span><b>${h(p.label)}</b><small>${h(p.src||'')}</small></span></label>`).join('')}</div>
@@ -920,7 +927,7 @@ const MANUAL_LIB={
    steps:['엔진을 데워 오일 온도가 90°C쯤 되면 끄고, 차를 수평으로 들어 올려요.','엔진 아래 가운데 언더커버를 떼요.','드레인 플러그를 풀어 오일을 빼요. 뺀 플러그는 다시 쓰지 않아요.','오일필터 캡을 조금만 풀어 필터 하우징의 오일이 먼저 빠지게 한 다음 캡을 완전히 빼요.','필터 엘리먼트와 캡 오링을 새것으로 바꾸고, 오링에 새 오일을 살짝 발라요.','필터 캡을 25Nm로 조이고 새 드레인 플러그를 끼워요.','언더커버를 달고 새 오일 9.0L를 넣어요.','시동을 걸어 오일 온도가 다시 90°C 근처가 되면 새는 곳이 없는지 보고, 계기판 메뉴에서 오일량을 확인해요. 이 차는 오일 게이지 막대가 없어요.','계기판 서비스 메뉴에서 서비스 알림을 초기화해요.'],
    tq:[['오일필터 캡','25Nm'],['드레인 플러그 (플라스틱)','최대 4Nm']],
    warn:['MB 229.5 승인이 없거나 0W-40·5W-40이 아닌 오일은 넣지 않아요.','플라스틱 드레인 플러그는 조금만 세게 조여도 부러지거나 오일팬 나사산이 상해요.'],
-   chk:'드레인 플러그 품번은 부품 카탈로그에서 GLC63(엔진 177.980)용으로 나온 값이에요. 2023년식 쿠페도 같은 부품인지 주문 전에 차대번호로 한 번 확인해 주세요.'},
+   chk:'드레인 플러그는 부품 카탈로그에 엔진 177.980을 쓰는 GLC 63 S 쿠페(2018~2021년형)용으로 나와 있고, 이 차도 같은 177.980 엔진이에요. 2023년형은 그 목록에 따로 없어서 주문할 때 차대번호로 한 번만 더 확인해 주세요.'},
   {k:'점화플러그',parts:[['점화플러그 (Bosch 0 242 140 522)','A 000 159 05 00','8개']],ref:'벤츠 서비스 안내서 (M157·M177·M178·M279: 9만km 또는 6년)',chk:'조임 토크 23Nm는 Bosch 기준값이에요. 벤츠 정비 지침의 값은 공개 자료에서 찾지 못했어요.',kw:KW.plug,sk:['점화플러그'],iv:'9만km 또는 6년 중 먼저 오는 때',due:{t:'점화플러그 교체',m:72,k:90000,c:'정비'},
    need:'점화플러그 8개, 얇은 플러그 소켓과 익스텐션, 토크렌치, 에어건, 커넥터 분리용 플라스틱 헤라',
    steps:['엔진이 완전히 식은 뒤 작업해요. 뜨거운 알루미늄 헤드는 나사산이 상하기 쉬워요.','엔진 커버를 떼고 점화코일 커넥터를 뽑은 뒤 코일을 위로 당겨 빼요.','플러그 구멍 둘레를 에어건으로 불어 모래나 먼지가 실린더 안으로 떨어지지 않게 해요.','헌 플러그를 풀어요. 한 번에 한 기통씩 하면 코일 자리가 헷갈리지 않아요.','새 플러그는 손으로 끝까지 돌려 넣은 다음 토크렌치로 23Nm에 맞춰요.','코일과 커넥터를 확실히 끼우고, 8기통을 다 마치면 시동을 걸어 떨림이나 경고등이 없는지 봐요.'],
@@ -940,7 +947,7 @@ const MANUAL_LIB={
   {k:'디퍼렌셜오일 (뒤)',ref:'벤츠 서비스 안내서 (디퍼렌셜 록 코드 467·471 AMG: 3,000km 1회와 6만km마다 / AMG 4MATIC: 서비스 A마다)',kw:KW.diff,nkw:KW.front,sk:['디퍼렌셜오일(뒤)'],iv:'3,000km에 한 번, 그 뒤 6만km마다 (디퍼렌셜 록 장착 AMG)',sev:'AMG 4MATIC 차종은 서비스 A 때마다 뒤 액슬 오일을 바꾸는 항목도 따로 있어요.',sl:'추가 항목',due:{t:'뒤 디퍼렌셜오일 교체',k:60000,c:'정비'},
    need:'75W-140 LS 기어오일 (MB 235.61) 약 1.5L, 기어오일 주입 펌프, 새 플러그 와셔',steps:MS.gear,
    warn:['일반 디퍼렌셜 오일(75W-85 등)이나 LSD 첨가제가 없는 오일은 넣지 않아요. 코너에서 떨림이나 소리가 날 수 있어요.'],
-   chk:'두 기준 중 어느 쪽이 이 차(4MATIC+)에 적용되는지와 드레인·주입 플러그, 실링, 75W-140 순정 오일 품번은 공개 자료에서 확인하지 못했어요. 서비스센터에서 차대번호로 확인해 주세요.'},
+   chk:'GLC 63 S는 전자식 뒤 디퍼렌셜 록이 기본이라 디퍼렌셜 록 장착 AMG 기준(6만km마다)에 해당해요. AMG 4MATIC의 서비스 A 항목도 따로 있으니 서비스 견적에 뒤 액슬 오일이 들어 있는지 확인해 보세요. 드레인·주입 플러그, 실링, 75W-140 순정 오일 품번은 공개 자료에서 찾지 못했어요.'},
   {k:'디퍼렌셜오일 (앞)',parts:[['디퍼렌셜 오일 75W-85 (1L)','A 000 989 73 04','1개']],ref:'벤츠 서비스 안내서 (정기 교환 항목 없음)',kw:KW.fdiff,sk:['디퍼렌셜오일(앞)'],iv:'벤츠 정기 교환 항목 아님',
    need:'75W-85 기어오일 (MB 235.7) 약 0.55L, 기어오일 주입 펌프',steps:MS.gear,
    warn:['뒤 디퍼렌셜과 오일 점도가 달라요(앞 75W-85, 뒤 75W-140). 바꿔 넣지 않아요.'],
@@ -1039,13 +1046,30 @@ const MANUAL_LIB={
    warn:['시동이 늦게 걸리거나 예열 관련 경고가 뜨면 점검받아요.']}
   ]}
 };
+/* ---------- 차대번호 풀이 (공개된 규칙만, 외부 조회 없음) ---------- */
+const VIN_DB=[
+ {re:/^W1N0J8KB/,t:'메르세데스-AMG GLC 63 S 4MATIC+ 쿠페',mc:'253.389',eng:'M177.980 (4.0L V8 바이터보)',lib:'glc63s-c253-2023'}
+];
+function vinOf(c){const v=String(c&&c.vin||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.length===17)return v;const m=String(c&&c.memo||'').toUpperCase().match(/\b[A-HJ-NPR-Z0-9]{17}\b/);return m?m[0]:''}
+function vinInfo(v){
+  if(!v||v.length!==17)return null;
+  const T={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,J:1,K:2,L:3,M:4,N:5,P:7,R:9,S:2,T:3,U:4,V:5,W:6,X:7,Y:8,Z:9},W=[8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2];
+  let s=0;for(let i=0;i<17;i++){const ch=v[i];s+=(/\d/.test(ch)?+ch:(T[ch]||0))*W[i]}
+  const r=s%11,chk=(r===10?'X':String(r))===v[8];
+  const Y='ABCDEFGHJKLMNPRSTVWXY',yc=v[9],yr=Y.includes(yc)?2010+Y.indexOf(yc):/[1-9]/.test(yc)?2000+ +yc:0;
+  const mk=/^W1K|^W1N|^W1V|^WD[BCDF]|^WME/.test(v)?'메르세데스-벤츠':/^WBA|^WBS|^WBY/.test(v)?'BMW':/^KN|^5XY/.test(v)?'기아':'';
+  const plant=mk==='메르세데스-벤츠'&&/[FGH]/.test(v[10])?'독일':'';
+  const db=VIN_DB.find(x=>x.re.test(v));
+  return {v,chk,yr,mk,plant,db};
+}
 function manualFor(c){
   if(!c)return null;
-  let id=c.specs&&c.specs.lib;
+  const vi=vinInfo(vinOf(c));
+  let id=vi&&vi.db&&MANUAL_LIB[vi.db.lib]?vi.db.lib:c.specs&&c.specs.lib;
   if(!MANUAL_LIB[id]){const t=[c.name,c.model,c.memo].join(' ');id=(SPEC_LIB.find(p=>MANUAL_LIB[p.id]&&p.match&&p.match.test(t))||{}).id}
   const m=MANUAL_LIB[id];if(!m)return null;
   const lp=SPEC_LIB.find(p=>p.id===id);
-  return {...m,id,label:lp?lp.label:'',rows:specRows(c).length?specRows(c):(lp?lp.rows:[])};
+  return {...m,id,vi,label:lp?lp.label:'',rows:specRows(c).length?specRows(c):(lp?lp.rows:[])};
 }
 function recHay(r){const p=r.part&&items.get(r.part);return [r.memo,r.cat,...(r.items||[]).map(i=>i.name),p&&p.name,p&&p.pcat].join(' ')}
 function manLast(c,it){
@@ -1089,7 +1113,12 @@ function manualView(c){
   const rowOf=k=>m.rows.find(r=>r.k===k);
   const odo=carOdo(c.id);
   const its=m.items.filter(it=>it.due);const nAuto=its.filter(it=>items.get(autoId(c.id,it.due.t))).length,nNo=its.filter(it=>!userDueFor(c,it)&&!manLast(c,it)).length;
-  let out=`<section class="card mn-top"><p class="mn-sys">${h(m.sys)}</p>${m.docs?`<div class="mn-docs"><b>공식 자료</b>${m.docs.map(d=>`<a href="${h(d.u)}" target="_blank" rel="noopener">${h(d.t)}${ic('chev',2.4)}</a>`).join('')}</div>`:''}<p class="mn-auto">${ic('cal')}<span>교환 주기에 맞춘 <b>자동 일정 ${nAuto}개</b>가 등록돼 있어요. 다가오면 일정 화면과 이메일·캘린더 알림에 나와요.${nNo?` 마지막 교환 기록이 없는 ${nNo}개 항목은 <b>마지막 교환 입력</b>을 해 주면 자동 일정이 생겨요.`:''}</span></p>${m.sevdef?`<details class="mn-more"><summary>가혹 조건이란?</summary><ul>${m.sevdef.map(x=>`<li>${h(x)}</li>`).join('')}</ul></details>`:''}<details class="mn-more"><summary>정비 전에 꼭 지킬 것</summary><ul>${M_SAFE.map(x=>`<li>${h(x)}</li>`).join('')}</ul></details></section>`;
+  const vi=m.vi;
+  const vinCard=vi?`<div class="mn-vin"><div class="mv-h"><b>차대번호 기준</b><button type="button" class="pnc" data-cpy="${h(vi.v)}" aria-label="차대번호 복사"><span class="pn">${h(vi.v)}</span>${ic('copy')}</button></div>
+    <dl class="mn-tq">${vi.db?`<dt>차종</dt><dd>${h(vi.db.t)}</dd><dt>형식</dt><dd>${h(vi.db.mc)}</dd><dt>엔진</dt><dd>${h(vi.db.eng)}</dd>`:vi.mk?`<dt>제조사</dt><dd>${h(vi.mk)}</dd>`:''}${vi.yr?`<dt>연식</dt><dd>${vi.yr}년형</dd>`:''}${vi.plant?`<dt>생산</dt><dd>${h(vi.plant)}</dd>`:''}</dl>
+    <p>${vi.db?'이 차 형식과 엔진에 맞춰 품번과 오일을 골랐어요. 부품을 주문할 때 차대번호를 같이 알려 주면 가장 정확해요.':'이 차대번호는 아직 자세히 풀지 못했어요. 차종 매뉴얼을 그대로 보여 드려요.'} 정확한 생산 월과 옵션 코드는 벤츠·BMW 데이터 카드에만 있어서 서비스센터에서 뽑아 볼 수 있어요.</p></div>`
+    :`<p class="mn-vin0">차량 정보 수정에서 <b>차대번호</b>를 넣으면 이 차 형식에 맞춰 매뉴얼을 보여 드려요.</p>`;
+  let out=`<section class="card mn-top"><p class="mn-sys">${h(m.sys)}</p>${vinCard}${m.docs?`<div class="mn-docs"><b>공식 자료</b>${m.docs.map(d=>`<a href="${h(d.u)}" target="_blank" rel="noopener">${h(d.t)}${ic('chev',2.4)}</a>`).join('')}</div>`:''}<p class="mn-auto">${ic('cal')}<span>교환 주기에 맞춘 <b>자동 일정 ${nAuto}개</b>가 등록돼 있어요. 다가오면 일정 화면과 이메일·캘린더 알림에 나와요.${nNo?` 마지막 교환 기록이 없는 ${nNo}개 항목은 <b>마지막 교환 입력</b>을 해 주면 자동 일정이 생겨요.`:''}</span></p>${m.sevdef?`<details class="mn-more"><summary>가혹 조건이란?</summary><ul>${m.sevdef.map(x=>`<li>${h(x)}</li>`).join('')}</ul></details>`:''}<details class="mn-more"><summary>정비 전에 꼭 지킬 것</summary><ul>${M_SAFE.map(x=>`<li>${h(x)}</li>`).join('')}</ul></details></section>`;
   out+='<div class="mgrid">'+m.items.map((it,i)=>{
     const src=it.via&&m.items.find(x=>x.svc)||it;
     const last=manLast(c,src),st=manStat(c,src,last);
@@ -1262,10 +1291,12 @@ function carForm(c){
     ${sel('fuel','연료',['휘발유','경유','LPG','하이브리드','전기','수소'],c.fuel||'휘발유')}
     ${fld('odo','현재 주행거리 (km)',c.odo,'number')}
     ${fld('insurer','보험사',c.insurer)}
-    <label class="full"><span>메모 (차대번호, 타이어 규격 등)</span><textarea name="memo">${h(c.memo||'')}</textarea></label>
+    ${fld('vin','차대번호 (VIN 17자리, 선택)',vinOf(c),'text','full maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="정비 매뉴얼과 부품 품번을 이 차에 맞춰요"')}
+    <label class="full"><span>메모 (타이어 규격 등)</span><textarea name="memo">${h(c.memo||'')}</textarea></label>
   </div>${acts(c.id)}`,f=>{
     if(!f.name.trim()){toast('이름을 입력해 주세요');return false}
-    const o={...c,kind:'car',name:f.name.trim(),plate:f.plate.trim(),model:f.model.trim(),year:f.year,fuel:f.fuel,odo:+f.odo||0,insurer:f.insurer.trim(),memo:f.memo.trim()};
+    const o={...c,kind:'car',name:f.name.trim(),plate:f.plate.trim(),model:f.model.trim(),year:f.year,fuel:f.fuel,odo:+f.odo||0,insurer:f.insurer.trim(),vin:(f.vin||'').toUpperCase().replace(/[^A-Z0-9]/g,''),memo:f.memo.trim()};
+    if(o.vin&&o.vin.length!==17){toast('차대번호는 17자리예요');return false}
     if(!c.id){o.created=Date.now();o.order=cars().length}
     put(o).then(id=>{ui.sel=id;saveUI();render()});toast('저장했어요');
   });
