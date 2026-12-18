@@ -377,6 +377,10 @@ label{display:grid;gap:6px;font-size:0.8125rem;font-weight:600;color:var(--mute2
 .kpi .v{font-size:clamp(1rem,13cqi,1.45rem);font-weight:800;letter-spacing:-.02em;margin-top:4px;line-height:1.2}
 .kpi .s{font-size:max(11px,0.75rem);color:var(--mute);margin-top:2px}
 .hb{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:0.875rem;margin:8px 0}
+.hb.yb{grid-template-columns:4.5em minmax(0,1fr) auto;row-gap:2px}
+.hb.yb .link{justify-self:start;font-weight:700;color:var(--ink);font-size:0.875rem;min-height:2rem;padding:0}
+.hb.yb small{grid-column:2/-1;color:var(--mute);font-size:max(11px,0.75rem)}
+.hb.ysum{border-top:1px solid var(--line);padding-top:10px;font-weight:800}
 .hb .t{height:10px;background:var(--card2);border-radius:5px;overflow:hidden}
 .hb .t i{display:block;height:100%;background:var(--ink2);border-radius:5px}
 .hb .t i.m{background:var(--brand)}
@@ -1503,30 +1507,47 @@ function lastForm(c,it){
 function statView(c){
   const rs=recsOf(c.id);
   const years=[...new Set([...rs.map(r=>+(r.date||'').slice(0,4)).filter(Boolean),new Date().getFullYear()])].sort((a,b)=>b-a);
-  const y=years.includes(ui.year)?ui.year:years[0];
-  const yr=rs.filter(r=>(r.date||'').startsWith(String(y)));
-  const tot=yr.reduce((s,r)=>s+(+r.amount||0),0);
+  const ALL=ui.year==='all';
+  const y=ALL?'all':years.includes(ui.year)?ui.year:years[0];
+  const inY=r=>ALL||(r.date||'').startsWith(String(y));
+  const yr=rs.filter(inY);
+  const sum=l=>l.reduce((s,r)=>s+(+r.amount||0),0);
+  const tot=sum(yr),allTot=sum(rs);
   const fuel=rs.filter(r=>(r.cat==='주유'||r.cat==='충전')&&+r.odo&&+r.liters).sort((a,b)=>a.odo-b.odo);
   let eff=null,unit=fuel.some(r=>r.cat==='충전')&&!fuel.some(r=>r.cat==='주유')?'km/kWh':'km/L';
   if(fuel.length>=2){const dist=fuel[fuel.length-1].odo-fuel[0].odo;const lit=fuel.slice(1).reduce((s,r)=>s+(+r.liters),0);if(dist>0&&lit>0)eff=dist/lit}
-  const odoY=rs.filter(r=>(r.date||'').startsWith(String(y))&&+r.odo).map(r=>+r.odo);
-  const drove=odoY.length>=2?Math.max(...odoY)-Math.min(...odoY):0;
+  const span=l=>{const o=l.filter(r=>+r.odo).map(r=>+r.odo);return o.length>=2?Math.max(...o)-Math.min(...o):0};
+  const drove=span(yr);
   const byCat={};for(const r of yr)byCat[r.cat]=(byCat[r.cat]||0)+(+r.amount||0);
   const cats=Object.entries(byCat).sort((a,b)=>b[1]-a[1]);const cmax=Math.max(1,...cats.map(x=>x[1]));
+  const chips=`<div class="chips"><button type="button" class="chip ${ALL?'on':''}" data-year="all">전체 기간</button>${years.map(v=>`<button type="button" class="chip ${v===y?'on':''}" data-year="${v}">${v}년</button>`).join('')}</div>`;
+  const catCard=`<section class="card"><div class="c-h"><span>항목별 지출${ALL?' (전체 기간)':''}</span></div>${cats.length?cats.map(([k,v])=>`<div class="hb"><span>${h(k)}</span><span class="t"><i class="${k==='주유'||k==='충전'?'m':''}" style="width:${(v/cmax*100).toFixed(1)}%"></i></span><span class="num">${won(v)}</span></div>`).join(''):`<p class="ex" style="margin:0">${ALL?'아직 기록이 없어요.':'이 해의 기록이 없어요.'}</p>`}</section>`;
+  if(ALL){
+    const by=years.map(v=>{const l=rs.filter(r=>(r.date||'').startsWith(String(v)));return {v,t:sum(l),n:l.length,d:span(l)}}).filter(x=>x.n||x.v===new Date().getFullYear());
+    const yN=by.filter(x=>x.n).length,ymax=Math.max(1,...by.map(x=>x.t));
+    const first=rs.map(r=>r.date).filter(Boolean).sort()[0];
+    return `${chips}<div class="kpis">
+    <div class="kpi"><div class="l">전체 총 지출</div><div class="v">${won(tot)}</div><div class="s">기록 ${yr.length}건${first?' · '+ymdot(first).slice(0,7)+'부터':''}</div></div>
+    <div class="kpi"><div class="l">연평균</div><div class="v">${won(yN?tot/yN:0)}</div><div class="s">기록 있는 ${yN}년 기준</div></div>
+    <div class="kpi"><div class="l">평균 연비</div><div class="v">${eff?eff.toFixed(1)+' '+unit:'-'}</div><div class="s">${eff?'주유 기록 기준':'주유량·주행거리 2건 이상 필요'}</div></div>
+    <div class="kpi"><div class="l">전체 주행</div><div class="v">${drove?km(drove):'-'}</div><div class="s">${drove?'km당 '+won(tot/drove):'주행거리 기록 2건 이상 필요'}</div></div>
+  </div>
+  <div class="stats2">${catCard}
+  <section class="card"><div class="c-h"><span>연도별 지출</span></div>${by.map(x=>`<div class="hb yb"><button type="button" class="link" data-year="${x.v}">${x.v}년</button><span class="t"><i style="width:${(x.t/ymax*100).toFixed(1)}%"></i></span><span class="num">${won(x.t)}</span><small>${x.n}건${x.d?' · '+km(x.d):''}</small></div>`).join('')}<div class="hb ysum"><span>합계</span><span></span><span class="num">${won(tot)}</span></div></section></div>`;
+  }
   const mon=Array(12).fill(0);for(const r of yr)mon[+(r.date||'').slice(5,7)-1]+=(+r.amount||0);
   const mmax=Math.max(1,...mon);const nowM=new Date().getFullYear()===y?new Date().getMonth():-1;
   const months=mon.filter(v=>v>0).length;
-  return `<div class="chips">${years.map(v=>`<button type="button" class="chip ${v===y?'on':''}" data-year="${v}">${v}년</button>`).join('')}</div>
+  return `${chips}
   <div class="kpis">
-    <div class="kpi"><div class="l">${y}년 총 지출</div><div class="v">${won(tot)}</div><div class="s">기록 ${yr.length}건</div></div>
+    <div class="kpi"><div class="l">${y}년 총 지출</div><div class="v">${won(tot)}</div><div class="s">기록 ${yr.length}건 · 전체 기간 ${won(allTot)}</div></div>
     <div class="kpi"><div class="l">월평균</div><div class="v">${won(months?tot/months:0)}</div><div class="s">기록 있는 달 기준</div></div>
     <div class="kpi"><div class="l">평균 연비</div><div class="v">${eff?eff.toFixed(1)+' '+unit:'-'}</div><div class="s">${eff?'주유 기록 기준':'주유량·주행거리 2건 이상 필요'}</div></div>
     <div class="kpi"><div class="l">${y}년 주행</div><div class="v">${drove?km(drove):'-'}</div><div class="s">${drove?'km당 '+won(tot/drove):'주행거리 기록 2건 이상 필요'}</div></div>
   </div>
-  <div class="stats2"><section class="card"><div class="c-h"><span>항목별 지출</span></div>${cats.length?cats.map(([k,v])=>`<div class="hb"><span>${h(k)}</span><span class="t"><i class="${k==='주유'||k==='충전'?'m':''}" style="width:${(v/cmax*100).toFixed(1)}%"></i></span><span class="num">${won(v)}</span></div>`).join(''):'<p class="ex" style="margin:0">이 해의 기록이 없어요.</p>'}</section>
+  <div class="stats2">${catCard}
   <section class="card"><div class="c-h"><span>월별 지출</span></div><div class="vb">${mon.map((v,i)=>`<div title="${i+1}월 ${won(v)}"><i class="${i===nowM?'now':''}" style="height:${(v/mmax*100).toFixed(1)}%"></i><span>${i+1}</span></div>`).join('')}</div></section></div>`;
 }
-
 /* ---------- modal ---------- */
 const ov=$('#ov'),modal=$('#modal');let onSubmit=null;
 function open(html,submit){
@@ -2122,7 +2143,7 @@ document.addEventListener('click',e=>{
   else if(d.gdue){ui.sel=d.gdue;saveUI();go('due')}
   else if(d.add){if(mode==='loading')return;carForm()}
   else if(d.cat){ui.cat=d.cat;document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('on',b.dataset.cat===ui.cat));const l=$('#recList');if(l)l.innerHTML=recList(items.get(ui.sel))}
-  else if(d.year){ui.year=+d.year;render()}
+  else if(d.year){ui.year=d.year==='all'?'all':+d.year;render()}
   else if(d.rec)recForm(items.get(d.rec));
   else if(d.edue)dueForm(items.get(d.edue));
   else if(d.done)doneForm(items.get(d.done));
