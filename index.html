@@ -203,6 +203,10 @@ label{display:grid;gap:6px;font-size:0.8125rem;font-weight:600;color:var(--mute2
 .pt-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .pt-n{font-size:1.0625rem;font-weight:700}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag.auto{background:var(--brandSoft);color:var(--brandD)}
+.pfoot{grid-column:1/-1}
+.fnote{margin:0;color:var(--mute);font-size:0.875rem;line-height:1.5}
+.card.flash{outline:2px solid var(--brand);outline-offset:2px;transition:outline-color .6s}
 .pnbox{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:14px;padding:4px 4px 4px 14px}
 .pnbox small{color:var(--mute);font-size:max(11px,0.75rem);font-weight:600}
 .pnbox .pn{flex:1;font-size:1rem}
@@ -491,7 +495,7 @@ const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y
 const daysTo=s=>Math.round((parse(s)-parse(today()))/864e5);
 const addMonths=(s,n)=>{const d=parse(s);const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return ymd(d)};
 const uid=p=>p+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const PCATS=['엔진오일','오일필터','에어필터','에어컨필터','연료필터','브레이크패드','브레이크디스크','브레이크오일','타이어','와이퍼','배터리','점화플러그','미션오일','냉각수','벨트','전구','기타'];
+const PCATS=['엔진오일','오일필터','에어필터','에어컨필터','연료필터','브레이크패드','브레이크디스크','브레이크오일','타이어','와이퍼','배터리','점화플러그','미션오일','기어오일','냉각수','벨트','전구','기타'];
 const PTYPES=['순정','애프터마켓','호환품'];
 const LCATS=['정비소·서비스센터','부품 구매','정부·공공','보험','정보·커뮤니티','기타'];
 const LPRESETS=[
@@ -762,21 +766,27 @@ function partList(c){
   const allMode=ui.pall;
   let ps=allMode?all('part').filter(p=>items.get(p.car)):partsOf(c.id);
   if(ui.pq){const q=ui.pq.toLowerCase();ps=ps.filter(p=>[p.name,p.pcat,p.brand,p.pn,p.spec,p.shop,p.memo,p.ptype].join(' ').toLowerCase().includes(q))}
-  ps.sort((a,b)=>PCATS.indexOf(a.pcat)-PCATS.indexOf(b.pcat)||(a.name||'').localeCompare(b.name||''));
-  if(!ps.length)return `<div class="card"><div class="empty">${(allMode?all('part'):partsOf(c.id)).length?'검색 결과가 없어요.':'엔진오일, 필터, 와이퍼, 타이어처럼 자주 바꾸는 부품의 품번과 규격을 적어 두면, 교환할 때 바로 찾아볼 수 있어요. 제원 탭에서 한 번에 옮겨 올 수도 있어요.'}</div></div>`;
+  ps.sort((a,b)=>PCATS.indexOf(a.pcat)-PCATS.indexOf(b.pcat)||(a.src==='man')-(b.src==='man')||(a.name||'').localeCompare(b.name||''));
+  if(!ps.length)return `<div class="card"><div class="empty">${(allMode?all('part'):partsOf(c.id)).length?'검색 결과가 없어요.':'엔진오일, 필터, 와이퍼, 타이어처럼 자주 바꾸는 부품의 품번과 규격을 적어 두면, 교환할 때 바로 찾아볼 수 있어요. 제원 탭에 제원을 넣으면 거기 있는 소모품과 정비 매뉴얼의 순정 품번이 여기로 자동으로 들어와요.'}</div></div>`+(ui.pq?'':partFoot(c,allMode));
   return ps.map(p=>{
     const st=partStatus(p);
     const hist=all('rec').filter(r=>r.part===p.id||(r.items||[]).some(i=>i.part===p.id)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
     const ex=[p.spec,p.brand,p.price&&('약 '+won(p.price)),(p.every||p.everyKm)&&('교환 주기 '+[p.every&&p.every+'개월',p.everyKm&&km(p.everyKm)].filter(Boolean).join(' 또는 '))].filter(Boolean).join(' · ');
     const last=p.last?`마지막 교환 ${p.last.replace(/-/g,'.')}${p.lastKm?' · '+km(p.lastKm):''}`:'교환 기록 없음';
     const shop=p.shop?(/^https:\/\//.test(p.shop)?`<a href="${h(p.shop)}" target="_blank" rel="noopener">구매처 열기</a>`:`구매처 ${h(p.shop)}`):'';
-    return `<div class="card part"><div><div class="pt-n">${h(p.name)}</div><div class="tags">${allMode?`<span class="tag m">${h(items.get(p.car)?.name||'')}</span>`:''}<span class="tag">${h(p.pcat||'기타')}</span><span class="tag ${p.ptype==='순정'?'oem':''}">${h(p.ptype||'순정')}</span>${st.label?`<span class="pill ${st.lvl}" style="font-size:max(11px,0.75rem);padding:2px 8px">${h(st.label)}</span>`:''}</div></div>
+    return `<div class="card part"><div><div class="pt-n">${h(p.name)}</div><div class="tags">${allMode?`<span class="tag m">${h(items.get(p.car)?.name||'')}</span>`:''}<span class="tag">${h(p.pcat||'기타')}</span><span class="tag ${p.ptype==='순정'?'oem':''}">${h(p.ptype||'순정')}</span>${p.auto?`<span class="tag auto" title="${p.src==='man'?'정비 매뉴얼':'제원 탭'}에서 자동으로 들어온 부품">${p.src==='man'?'매뉴얼':'제원'}</span>`:''}${st.label?`<span class="pill ${st.lvl}" style="font-size:max(11px,0.75rem);padding:2px 8px">${h(st.label)}</span>`:''}</div></div>
       ${p.pn?`<div class="pnbox"><small>품번</small><span class="pn">${h(p.pn)}</span><button type="button" class="ib sm" data-cpn="${h(p.id)}" aria-label="품번 복사">${ic('copy')}</button></div>`:''}
       ${ex?`<div class="ex">${h(ex)}</div>`:''}
       <div class="ex">${h(last)}${shop?' · '+shop:''}</div>
       ${p.memo?`<div class="ex">${h(p.memo)}</div>`:''}
       ${hist.length?`<details><summary>교환 이력 ${hist.length}건</summary><ul>${hist.map(r=>`<li>${h(r.date)} · ${r.odo?km(r.odo)+' · ':''}${won(r.amount)}${r.place?' · '+h(r.place):''}${r.memo&&r.memo!==p.name?' · '+h(r.memo):''}</li>`).join('')}</ul></details>`:''}
-      <div class="pt-a"><button type="button" class="sm" data-epart="${h(p.id)}">수정</button><button type="button" class="sm pri" data-swap="${h(p.id)}">교환했어요</button></div></div>`}).join('');
+      <div class="pt-a"><button type="button" class="sm" data-epart="${h(p.id)}">수정</button><button type="button" class="sm pri" data-swap="${h(p.id)}">교환했어요</button></div></div>`}).join('')+partFoot(c,allMode);
+}
+function partFoot(c,allMode){
+  if(allMode||!c)return '';
+  const hid=(c.phide||[]).length,au=partsOf(c.id).some(p=>p.auto);
+  if(!hid&&!au)return '';
+  return `<p class="src pfoot">${au?'<b>제원</b>·<b>매뉴얼</b> 표시는 제원 탭과 정비 매뉴얼에서 자동으로 들어온 부품이에요. 제원을 고치거나 교환 기록을 남기면 같이 바뀌어요.':''}${hid?` <button type="button" class="link" id="punhide">지운 자동 부품 ${hid}개 다시 넣기</button>`:''}</p>`;
 }
 
 const SPEC_TPL=[
@@ -843,8 +853,9 @@ const SPEC_LIB=[
   R(F,'에어컨 필터','활성탄 필터 세트 (2개)','','64 11 5 A1B DB6','구 품번 64 11 9 366 401 / 402'),
   R(F,'연료필터','디젤 연료필터 카트리지','','13 32 8 591 019','구 품번 13 32 8 582 008')]}
 ];
-const SPEC_PCAT={'엔진오일':'엔진오일','오일필터':'오일필터','에어클리너 필터':'에어필터','에어컨 필터':'에어컨필터','연료필터':'연료필터','브레이크액':'브레이크오일','자동변속기오일':'미션오일','냉각수(부동액)':'냉각수','타이어(앞)':'타이어','타이어(뒤)':'타이어','와이퍼(운전석)':'와이퍼','와이퍼(조수석)':'와이퍼','와이퍼(뒤)':'와이퍼','배터리':'배터리','점화플러그':'점화플러그'};
+const SPEC_PCAT={'엔진오일':'엔진오일','오일필터':'오일필터','에어클리너 필터':'에어필터','에어컨 필터':'에어컨필터','연료필터':'연료필터','브레이크액':'브레이크오일','자동변속기오일':'미션오일','디퍼렌셜오일(앞)':'기어오일','디퍼렌셜오일(뒤)':'기어오일','트랜스퍼오일':'기어오일','냉각수(부동액)':'냉각수','타이어(앞)':'타이어','타이어(뒤)':'타이어','와이퍼(운전석)':'와이퍼','와이퍼(조수석)':'와이퍼','와이퍼(뒤)':'와이퍼','배터리':'배터리','점화플러그':'점화플러그'};
 function specRows(c){return (c.specs&&c.specs.rows)||[]}
+const inParts=(c,r)=>partsOf(c.id).some(p=>p.name===r.k||(p.auto&&p.ak==='spec:'+r.k)||(r.pn&&pnKey(p.pn)===pnKey(r.pn)));
 function specView(c){return specTabs(c)+(ui.stab==='man'?manualView(c):specTable(c))}
 function specTable(c){
   const rows=specRows(c).filter(r=>r.spec||r.cap||r.pn||r.memo);
@@ -855,7 +866,7 @@ function specTable(c){
   const groups=[...new Set([...SPEC_TPL.map(g=>g[0]),...rows.map(r=>r.g||'기타 소모품')])];
   out+='<div class="sgrid">'+groups.map(g=>{const rs=rows.filter(r=>(r.g||'기타 소모품')===g);if(!rs.length)return '';
     return `<section class="card sg"><h3 class="sg-h">${h(g)}</h3>${rs.map(r=>{const i=specRows(c).indexOf(r);const add=SPEC_PCAT[r.k]||r.pn;
-      return `<div class="srow"><div class="sk">${h(r.k)}</div><div class="sb">${r.spec?`<div class="sv">${h(r.spec)}</div>`:''}${r.cap||r.pn||add?`<div class="smeta">${r.cap?`<span class="cap">용량 ${h(r.cap)}</span>`:''}${r.pn?`<button type="button" class="pnc" data-spn="${i}" aria-label="품번 ${h(r.pn)} 복사"><span class="pn">${h(r.pn)}</span>${ic('copy')}</button>`:''}${add?`<button type="button" class="link" style="margin-left:auto;font-size:0.8125rem" data-s2p="${i}">${ic('plus',2.4)}부품에 추가</button>`:''}</div>`:''}${r.memo?`<div class="mm">${h(r.memo)}</div>`:''}</div></div>`}).join('')}</section>`}).join('')+'</div>';
+      return `<div class="srow"><div class="sk">${h(r.k)}</div><div class="sb">${r.spec?`<div class="sv">${h(r.spec)}</div>`:''}${r.cap||r.pn||add?`<div class="smeta">${r.cap?`<span class="cap">용량 ${h(r.cap)}</span>`:''}${r.pn?`<button type="button" class="pnc" data-spn="${i}" aria-label="품번 ${h(r.pn)} 복사"><span class="pn">${h(r.pn)}</span>${ic('copy')}</button>`:''}${add?`<button type="button" class="link" style="margin-left:auto;font-size:0.8125rem" data-s2p="${i}">${inParts(c,r)?'부품에서 보기':ic('plus',2.4)+'부품에 추가'}</button>`:''}</div>`:''}${r.memo?`<div class="mm">${h(r.memo)}</div>`:''}</div></div>`}).join('')}</section>`}).join('')+'</div>';
   const sp=c.specs||{};
   out+=`<p class="src">${sp.src?h('기준: '+sp.src)+'<br>':''}같은 차종이라도 연식, 엔진, 옵션에 따라 다를 수 있어요. 주문 전에 부품몰에서 차대번호로 한 번 더 확인해 주세요.</p>`;
   return out;
@@ -960,7 +971,7 @@ const MANUAL_LIB={
    need:'에어필터 2개 (좌우 같은 품번)',
    steps:['엔진 커버를 떼고 좌우 흡기 박스의 나사나 클립을 풀어요.','헌 필터를 빼고 박스 안 먼지와 낙엽을 닦아 내요.','새 필터를 방향에 맞게 넣고 가장자리 고무가 홈에 딱 맞는지 본 뒤 닫아요.','반대쪽도 똑같이 바꿔요.'],
    warn:['흡기 박스가 덜 닫히면 걸러지지 않은 공기가 터보로 들어가요.']},
-  {k:'에어컨 필터',parts:[['실내 활성탄 필터','A 205 835 01 47','1개']],ref:'벤츠 서비스 안내서 (실내 필터 교체 항목)',kw:KW.svcCab,via:'svc',sk:['에어컨 필터'],iv:'서비스 B 때 교체 (2017 안내서는 A·B 모두)',sev:'지금 벤츠 공식 안내는 서비스 B에 실내(콤비) 필터 교체가 들어 있어요.',sl:'참고',
+  {k:'에어컨 필터',parts:[['실내 활성탄 필터','A 205 835 01 47','1개']],ref:'벤츠 서비스 안내서 (실내 필터 교체 항목)',kw:KW.svcCab,via:'svc',pdue:{m:24},sk:['에어컨 필터'],iv:'서비스 B 때 교체 (2017 안내서는 A·B 모두)',sev:'지금 벤츠 공식 안내는 서비스 B에 실내(콤비) 필터 교체가 들어 있어요.',sl:'참고',
    need:'실내 활성탄 필터',
    steps:['조수석 발밑, 글러브박스 아래쪽 커버를 떼요.','필터 커버를 열고 헌 필터를 빼요.','새 필터의 공기 방향 화살표를 헌 필터와 똑같이 맞춰 밀어 넣고 커버를 닫아요.'],
    chk:'필터 위치와 여는 방법은 연식에 따라 조금 달라요. 보닛 안 외기 흡입구 쪽 필터가 따로 있는지도 함께 확인해요.'},
@@ -1179,6 +1190,57 @@ function autoPlan(){
   }
   return want;
 }
+/* 제원·정비 매뉴얼 → 부품 탭 자동 목록 */
+const PART_SKIP=/공기압/;
+const PART_ALIAS={'엔진오일':/^엔진\s*오일/,'오일필터':/^오일\s*필터/,'자동변속기오일':/^ATF/,'브레이크액':/^브레이크액/,'냉각수(부동액)':/부동액/,'디퍼렌셜오일(앞)':/^디퍼렌셜\s*오일/,'디퍼렌셜오일(뒤)':/^디퍼렌셜\s*오일/,'트랜스퍼오일':/^트랜스퍼/,'에어클리너 필터':/^에어\s*필터/,'에어컨 필터':/필터/,'연료필터':/연료\s*필터/,'점화플러그':/^점화\s*플러그/};
+const PART_KW={'배터리':[/배터리|밧데리/],'와이퍼(운전석)':[/와이퍼/,/뒤|리어/],'와이퍼(조수석)':[/와이퍼/,/뒤|리어/],'와이퍼(뒤)':[/(뒤|리어)\s*와이퍼|와이퍼\s*\(?\s*(뒤|리어)/]};
+const PART_F=['car','name','pcat','ptype','pn','spec','memo','every','everyKm','last','lastKm','ak','src'];
+const pnKey=s=>String(s||'').replace(/[^0-9a-z]/gi,'').toUpperCase();
+const partAutoId=(car,k)=>'part_auto_'+car+'_'+[...k].reduce((x,ch)=>(x*31+ch.charCodeAt(0))>>>0,7).toString(36);
+function partRows(c){return specRows(c).filter(r=>r.k&&(r.spec||r.pn)&&!PART_SKIP.test(r.k)&&!(!r.pn&&/없음/.test(r.spec||'')))}
+function partPlan(){
+  const want=new Map();
+  for(const c of cars()){
+    const rows=partRows(c),m=manualFor(c),mits=m?m.items:[],svcIt=mits.find(x=>x.svc);
+    const hide=new Set(c.phide||[]),mine=partsOf(c.id).filter(p=>!p.auto);
+    const mineName=new Set(mine.map(p=>(p.name||'').trim())),minePn=new Set(mine.map(p=>pnKey(p.pn)).filter(Boolean)),minePc=new Set(mine.map(p=>p.pcat));
+    const pcN={};rows.forEach(r=>{const pc=SPEC_PCAT[r.k];if(pc)pcN[pc]=(pcN[pc]||0)+1});
+    const recs=recsOf(c.id),used=new Set(rows.map(r=>pnKey(r.pn)).filter(Boolean));
+    const add=(ak,o,it,kx)=>{
+      if(hide.has(ak))return;
+      const id=partAutoId(c.id,ak),e=items.get(id);if(e&&!e.auto)return;
+      if(mineName.has(o.name)||(o.pn&&minePn.has(pnKey(o.pn))))return;
+      let every=0,everyKm=0;
+      if(it){if(it.via==='svc'&&svcIt)every=(it.pdue&&it.pdue.m)||(svcIt.due&&svcIt.due.m)||0;else if(it.due){every=it.due.m||0;everyKm=it.due.k||0}}
+      const cs=[],pr=recs.find(r=>r.part===id||(r.items||[]).some(i=>i.part===id));
+      if(pr)cs.push({date:pr.date,odo:+pr.odo||0});
+      if(it){const l=manLast(c,it);if(l)cs.push(l)}
+      else if(kx){const r=recs.find(r=>{const s=recHay(r);return kx[0].test(s)&&!(kx[1]&&kx[1].test(s))});if(r)cs.push({date:r.date,odo:+r.odo||0})}
+      const last=cs.sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
+      want.set(id,{id,kind:'part',car:c.id,auto:1,ak,ptype:'순정',...o,every,everyKm,last:last?last.date||'':'',lastKm:last?last.odo||0:0});
+    };
+    for(const r of rows){
+      const pc=SPEC_PCAT[r.k]||'기타';
+      if(pc!=='기타'&&pcN[pc]===1&&minePc.has(pc))continue;
+      const its=mits.filter(it=>(it.sk||[]).includes(r.k));
+      let pn=r.pn||'',from='';const alt=[];
+      for(const it of its)for(const [nm,ppn,qty] of (it.parts||[])){
+        if(!ppn||!PART_ALIAS[r.k]||!PART_ALIAS[r.k].test(nm))continue;
+        used.add(pnKey(ppn));
+        if(!pn){pn=ppn;from=nm+(qty?', '+qty:'')}else if(pnKey(ppn)!==pnKey(pn))alt.push(ppn);
+      }
+      const memo=[r.memo,from&&'품번 기준: '+from,alt.length&&'다른 순정 품번 '+alt.join(', ')].filter(Boolean).join(' · ');
+      add('spec:'+r.k,{name:r.k,pcat:pc,pn,spec:[r.spec,r.cap&&'용량 '+r.cap].filter(Boolean).join(' · '),memo,src:'spec'},its[0],PART_KW[r.k]);
+    }
+    for(const it of mits)for(const [nm,ppn,qty] of (it.parts||[])){
+      const k=pnKey(ppn);if(!k||used.has(k))continue;used.add(k);
+      const role=(it.sk||[]).find(x=>PART_ALIAS[x]&&PART_ALIAS[x].test(nm)),pc=SPEC_PCAT[role||(it.sk||[])[0]]||'기타';
+      if(role&&pc!=='기타'&&minePc.has(pc))continue;
+      add('man:'+k,{name:nm,pcat:pc,pn:ppn,spec:qty||'',memo:role?'정비 매뉴얼 순정품':it.k.replace(/\s*\(.*\)$/,'')+' 교환 때 같이 쓰는 순정 부품 (정비 매뉴얼)',src:'man'},it);
+    }
+  }
+  return want;
+}
 async function syncAuto(){
   if(syncing||mode!=='ready'||!fresh||!userId||navigator.onLine===false)return;
   syncing=true;
@@ -1190,9 +1252,14 @@ async function syncAuto(){
       if(!same)ups.push({...w,estDate:e&&!far(e.estDate,w.estDate)?e.estDate:w.estDate,created:e?.created||Date.now()});
     }
     for(const d of all('due'))if(d.auto&&!want.has(d.id))dels.push(d.id);
+    const wantP=partPlan();
+    for(const [id,w] of wantP){const e=items.get(id);
+      if(!e||PART_F.some(k=>String(e[k]??'')!==String(w[k]??'')))ups.push({...(e||{price:0,brand:'',shop:''}),...w,created:e?.created||Date.now()});
+    }
+    for(const p of all('part'))if(p.auto&&!wantP.has(p.id))dels.push(p.id);
     if(ups.length)await putMany(ups);
     if(dels.length){for(const id of dels)items.delete(id);render();writeCache();
-      const {error}=await sb.from('items').delete().in('id',dels);if(error)toast('일정을 정리하지 못했어요')}
+      const {error}=await sb.from('items').delete().in('id',dels);if(error)toast('자동 항목을 정리하지 못했어요')}
   }finally{syncing=false}
 }
 function scheduleSync(){clearTimeout(syncT);syncT=setTimeout(syncAuto,400)}
@@ -1272,7 +1339,9 @@ modal.addEventListener('click',e=>{
     if(pendingDel!==t.dataset.del){pendingDel=t.dataset.del;t.textContent='한 번 더 누르면 삭제';return}
     const id=t.dataset.del;const o=items.get(id);
     if(o?.kind==='car'){for(const x of [...items.values()])if(x.car===id){if(x.kind==='link')put({...x,car:''});else del(x.id)}ui.sel=null}
-    del(id);pendingDel=null;close();toast('삭제했어요');
+    const hc=o?.kind==='part'&&o.auto&&o.ak&&items.get(o.car);
+    if(hc)put({...hc,phide:[...new Set([...(hc.phide||[]),o.ak])]});
+    del(id);pendingDel=null;close();toast(hc?'삭제했어요. 부품 화면 맨 아래에서 다시 넣을 수 있어요':'삭제했어요');
   }
   if(t.dataset.lpreset){const p=LPRESETS[+t.dataset.lpreset];modal.elements.title.value=p.t;modal.elements.url.value=p.u;modal.elements.lcat.value=p.c}
   if(t.dataset.preset){const p=PRESETS[+t.dataset.preset];modal.elements.title.value=p.t;modal.elements.every.value=p.m||'';modal.elements.everyKm.value=p.k||'';if(p.k&&!modal.elements.km.value){modal.elements.km.value=carOdo(modal.dataset.car)+p.k}}
@@ -1452,7 +1521,7 @@ function doneForm(d){
 function partForm(p){
   const c=items.get(p?.car||ui.sel);if(!c)return;
   p=p||{};pendingDel=null;
-  open(`<h2>${p.id?'부품 수정':'부품 추가'} · ${h(c.name)}</h2><div class="g">
+  open(`<h2>${p.id?'부품 수정':'부품 추가'} · ${h(c.name)}</h2>${p.auto?`<p class="fnote">${p.src==='man'?'정비 매뉴얼':'제원 탭'}에서 자동으로 들어온 부품이에요. 브랜드, 가격, 구매처만 바꾸면 계속 자동으로 맞춰지고, 이름·품번·규격·교환 주기·마지막 교환을 바꾸면 직접 관리하는 부품으로 바뀌어요.</p>`:''}<div class="g">
     ${fld('name','부품 이름',p.name,'text','required full placeholder="엔진오일, 앞 와이퍼(운전석)…"')}
     ${sel('pcat','분류',PCATS,p.pcat||'엔진오일')}
     ${sel('ptype','구분',PTYPES,p.ptype||'순정')}
@@ -1468,8 +1537,11 @@ function partForm(p){
     <label class="full"><span>메모</span><textarea name="memo">${h(p.memo||'')}</textarea></label>
   </div>${acts(p.id)}`,f=>{
     if(!f.name.trim()){toast('부품 이름을 입력해 주세요');return false}
-    put({...p,kind:'part',car:c.id,name:f.name.trim(),pcat:f.pcat,ptype:f.ptype,pn:f.pn.trim(),brand:f.brand.trim(),spec:f.spec.trim(),price:+f.price||0,every:+f.every||0,everyKm:+f.everyKm||0,last:f.last,lastKm:+f.lastKm||0,shop:f.shop.trim(),memo:f.memo.trim(),created:p.created||Date.now()});
-    toast('부품을 저장했어요');
+    const np={...p,kind:'part',car:c.id,name:f.name.trim(),pcat:f.pcat,ptype:f.ptype,pn:f.pn.trim(),brand:f.brand.trim(),spec:f.spec.trim(),price:+f.price||0,every:+f.every||0,everyKm:+f.everyKm||0,last:f.last,lastKm:+f.lastKm||0,shop:f.shop.trim(),memo:f.memo.trim(),created:p.created||Date.now()};
+    const own=p.auto&&PART_F.some(k=>String(np[k]??'')!==String(p[k]??''));
+    if(own){np.auto=0;np.src='user'}
+    put(np);
+    toast(own?'직접 관리하는 부품으로 저장했어요':'부품을 저장했어요');
   });
 }
 function swapForm(p){
@@ -1769,7 +1841,7 @@ function exportSheets(carId,year){
   const ds=all('due').filter(d=>ids.has(d.car)).map(d=>({d,s:dueStatus(d)})).sort((a,b)=>ord(a.d.car)-ord(b.d.car)||a.s.score-b.s.score);
   if(ds.length)sheets.push({name:'일정',filter:1,cols:[['차량','t'],['일정','t'],['기한 날짜','d'],['기한 주행거리(km)','n'],['반복(개월)','q'],['반복(km)','n'],['상태','t'],['메모','t']],
     rows:ds.map(({d,s})=>[nm(d.car),d.title||'',dt(d.date),z(d.km),z(d.every),z(d.everyKm),s.label==='-'?'':s.label,d.memo||''])});
-  const ps=all('part').filter(p=>ids.has(p.car)).sort((a,b)=>ord(a.car)-ord(b.car)||PCATS.indexOf(a.pcat)-PCATS.indexOf(b.pcat)||(a.name||'').localeCompare(b.name||''));
+  const ps=all('part').filter(p=>ids.has(p.car)).sort((a,b)=>ord(a.car)-ord(b.car)||PCATS.indexOf(a.pcat)-PCATS.indexOf(b.pcat)||(a.src==='man')-(b.src==='man')||(a.name||'').localeCompare(b.name||''));
   if(ps.length)sheets.push({name:'부품',filter:1,cols:[['차량','t'],['부품','t'],['분류','t'],['구분','t'],['품번','t'],['브랜드','t'],['규격·용량','t'],['보통 가격(원)','n'],['교환 주기(개월)','q'],['교환 주기(km)','n'],['마지막 교환일','d'],['마지막 교환 주행거리(km)','n'],['상태','t'],['구매처','t'],['메모','t']],
     rows:ps.map(p=>[nm(p.car),p.name||'',p.pcat||'',p.ptype||'',p.pn||'',p.brand||'',p.spec||'',z(p.price),z(p.every),z(p.everyKm),dt(p.last),z(p.lastKm),partStatus(p).label,p.shop||'',p.memo||''])});
   const sp=cs.flatMap(c=>specRows(c).filter(r=>r.spec||r.cap||r.pn||r.memo).map(r=>[c.name||'',r.g||'',r.k||'',r.spec||'',r.cap||'',r.pn||'',r.memo||'']));
@@ -1863,11 +1935,13 @@ document.addEventListener('click',e=>{
   else if(t.id==='specEdit')specForm(items.get(ui.sel));
   else if(t.id==='specLib'||t.id==='specLib2')specLibForm(items.get(ui.sel));
   else if(d.spn){const r=specRows(items.get(ui.sel))[+d.spn];navigator.clipboard.writeText(r.pn).then(()=>toast('품번을 복사했어요: '+r.pn),()=>toast('품번: '+r.pn))}
+  else if(d.s2p&&inParts(items.get(ui.sel),specRows(items.get(ui.sel))[+d.s2p])){const c=items.get(ui.sel),r=specRows(c)[+d.s2p];ui.pq='';ui.pall=false;go('part');setTimeout(()=>{const ps=partsOf(c.id),p=ps.find(p=>p.name===r.k)||ps.find(p=>p.ak==='spec:'+r.k)||ps.find(p=>r.pn&&pnKey(p.pn)===pnKey(r.pn));const el=p&&document.querySelector(`[data-epart="${CSS.escape(p.id)}"]`);if(el){const cd=el.closest('.card');cd.scrollIntoView({block:'center',behavior:'smooth'});cd.classList.add('flash');setTimeout(()=>cd.classList.remove('flash'),1600)}},80)}
   else if(d.s2p){const c=items.get(ui.sel);const r=specRows(c)[+d.s2p];const ex=partsOf(c.id).find(p=>p.name===r.k);
-    if(ex&&ex.pn===r.pn){toast('이미 부품 탭에 있어요')}else{put({...(ex||{kind:'part',car:c.id,created:Date.now(),price:0,every:0,everyKm:0,last:'',lastKm:0,shop:'',brand:''}),name:r.k,pcat:SPEC_PCAT[r.k]||'기타',ptype:'순정',pn:r.pn,spec:[r.spec,r.cap].filter(Boolean).join(' '),memo:r.memo||ex?.memo||''});toast('부품 탭에 추가했어요')}}
+    if(ex&&ex.pn===r.pn){toast('이미 부품 탭에 있어요')}else{if((c.phide||[]).includes('spec:'+r.k))put({...c,phide:c.phide.filter(k=>k!=='spec:'+r.k)});put({...(ex||{kind:'part',car:c.id,created:Date.now(),price:0,every:0,everyKm:0,last:'',lastKm:0,shop:'',brand:''}),name:r.k,pcat:SPEC_PCAT[r.k]||'기타',ptype:'순정',pn:r.pn,spec:[r.spec,r.cap].filter(Boolean).join(' '),memo:r.memo||ex?.memo||''});toast('부품 탭에 추가했어요')}}
   else if(t.id==='addLink')linkForm();
   else if(d.elink)linkForm(items.get(d.elink));
   else if(t.id==='pall'){ui.pall=!ui.pall;render()}
+  else if(t.id==='punhide'){const c=items.get(ui.sel);if(c){put({...c,phide:[]});toast('자동 부품을 다시 넣는 중이에요')}}
   else if(t.id==='ntBtn'){if(mode!=='loading')notifyForm()}
   else if(t.id==='editCar')carForm(items.get(ui.sel));
   else if(t.id==='odoBtn')odoForm();
