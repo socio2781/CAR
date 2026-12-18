@@ -230,6 +230,53 @@ label{display:grid;gap:6px;font-size:0.8125rem;font-weight:600;color:var(--mute2
 .mm{color:var(--mute2);font-size:0.8125rem;line-height:1.5}
 .sops{display:flex;gap:6px;flex-wrap:wrap}
 .src{color:var(--mute);font-size:0.8125rem;line-height:1.6;margin:8px 6px}
+.stabs{display:flex;gap:4px;background:var(--card);border-radius:16px;padding:4px;margin-bottom:12px}
+.stabs button{flex:1;min-height:42px;border-radius:12px;background:none;font-size:0.9375rem;font-weight:600;color:var(--mute2);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.stabs button.on{background:var(--ink);color:var(--bg)}
+.bdg{font-style:normal;min-width:1.25rem;height:1.25rem;padding:0 5px;border-radius:99px;background:var(--warn);color:#fff;font-size:max(11px,0.75rem);font-weight:700;display:inline-grid;place-items:center}
+.mn-top{display:grid;gap:4px;padding:18px 20px}
+.mn-sys{margin:0 0 6px;font-size:0.9375rem;line-height:1.6;color:var(--ink2);text-wrap:pretty}
+.mn-more{font-size:0.875rem;color:var(--mute2)}
+.mn-more summary,.man>summary{cursor:pointer;list-style:none}
+.mn-more summary::-webkit-details-marker,.man>summary::-webkit-details-marker{display:none}
+.mn-more summary{min-height:2.25rem;display:flex;align-items:center;font-weight:600}
+.mn-more summary::after,.man>summary::after{content:"";flex:0 0 auto;width:7px;height:7px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-3px 2px 0 8px;transition:transform .15s}
+.mn-more[open] summary::after,.man[open]>summary::after{transform:rotate(-135deg);margin-top:3px}
+.mn-more ul{margin:0 0 6px;padding-left:1.2em;display:grid;gap:4px;line-height:1.55}
+.mgrid{display:grid;gap:10px;margin-bottom:12px}
+.card.man{padding:0;margin:0}
+.man>summary{display:flex;align-items:center;gap:10px;padding:16px 18px 16px 20px;min-height:4rem;border-radius:22px}
+.man>summary:hover{background:var(--card2)}
+.man[open]>summary{border-radius:22px 22px 0 0}
+.pill.good{background:var(--brandSoft);color:var(--brandD)}
+.mn-t{flex:1;min-width:0;display:grid;gap:3px}
+.mn-t b{font-size:1rem;line-height:1.35}
+.mn-t small{font-size:0.8125rem;color:var(--mute);line-height:1.45}
+.mn-b{display:grid;gap:16px;padding:16px 20px 20px;border-top:1px solid var(--line)}
+.mn-s h4{margin:0 0 6px;font-size:0.8125rem;font-weight:700;color:var(--mute)}
+.mn-s p{margin:0;font-size:0.9375rem;line-height:1.6;text-wrap:pretty}
+.mn-s p+p{margin-top:6px}
+.mn-s ol,.mn-s ul{margin:0;padding-left:1.35em;display:grid;gap:7px;font-size:0.9375rem;line-height:1.6}
+.mn-s ol li::marker{font-weight:700;color:var(--brandD)}
+.mn-w ul li::marker{color:var(--warn)}
+.tag{display:inline-block;font-size:max(11px,0.75rem);font-weight:700;border-radius:6px;padding:1px 6px;margin-right:6px;background:var(--brandSoft);color:var(--brandD);vertical-align:1px}
+.tag.t2{background:var(--card2);color:var(--mute2)}
+.mn-sev{color:var(--mute2)}
+.mn-note{color:var(--soon)!important;font-weight:600}
+.mn-pro{color:var(--mute2);font-size:0.875rem!important}
+.mn-last{background:var(--card2);border-radius:14px;padding:12px 14px;font-size:0.875rem;line-height:1.6;color:var(--ink2)}
+.mn-last .mute{color:var(--mute)}
+.mn-spec{display:grid;gap:5px;padding:8px 0}
+.mn-spec+.mn-spec{border-top:1px solid var(--line)}
+.mn-spec .sv{font-size:0.9375rem}
+.mn-tq{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:0.9375rem}
+.mn-tq dt{color:var(--mute2)}
+.mn-tq dd{margin:0;font-weight:700}
+.mn-chk{margin:0;font-size:0.8125rem;line-height:1.6;color:var(--mute2);background:var(--soonSoft);border-radius:12px;padding:10px 12px}
+.mn-chk b{color:var(--soon);margin-right:4px}
+.mn-a{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.mn-a button{display:inline-flex;align-items:center;gap:4px}
+.mn-a svg{width:1rem;height:1rem}
 .bignum{font-size:clamp(1.5rem,9cqi,2.1rem);font-weight:800;letter-spacing:-.03em;line-height:1.2}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .kpi{background:var(--card);border-radius:20px;padding:16px;container-type:inline-size}
@@ -352,6 +399,10 @@ body.lock .toast{bottom:auto;top:calc(var(--safeT) + 16px)}
   .sgrid .sg{display:inline-block;width:100%;break-inside:avoid;margin:0 0 16px}
   .srow{grid-template-columns:8.5em minmax(0,1fr);column-gap:16px}
   .srow .sk{padding-top:3px}
+  .stabs{max-width:22rem}
+  .mn-top{display:block}
+  .mn-top .mn-more{display:inline-block;vertical-align:top;margin-right:28px}
+  .mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-bottom:16px}
   .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
   .stats2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
   .stats2>.card{margin:0}
@@ -748,7 +799,8 @@ const SPEC_LIB=[
 ];
 const SPEC_PCAT={'엔진오일':'엔진오일','오일필터':'오일필터','에어클리너 필터':'에어필터','에어컨 필터':'에어컨필터','연료필터':'연료필터','브레이크액':'브레이크오일','자동변속기오일':'미션오일','냉각수(부동액)':'냉각수','타이어(앞)':'타이어','타이어(뒤)':'타이어','와이퍼(운전석)':'와이퍼','와이퍼(조수석)':'와이퍼','와이퍼(뒤)':'와이퍼','배터리':'배터리','점화플러그':'점화플러그'};
 function specRows(c){return (c.specs&&c.specs.rows)||[]}
-function specView(c){
+function specView(c){return specTabs(c)+(ui.stab==='man'?manualView(c):specTable(c))}
+function specTable(c){
   const rows=specRows(c).filter(r=>r.spec||r.cap||r.pn||r.memo);
   let out=`<div class="row2"><button type="button" class="${rows.length?'':'pri'}" id="specEdit">${rows.length?'제원 수정':'직접 입력'}</button>${SPEC_LIB.length?`<button type="button" class="${rows.length?'':'pri'}" id="specLib">제원 불러오기</button>`:''}</div>`;
   if(!rows.length)return out+`<div class="card"><div class="empty">엔진오일, 미션오일, 브레이크액, 냉각수 규격과 용량, 순정 타이어 사이즈, 필터류 순정 품번을 한곳에 모아 두는 곳이에요.${SPEC_LIB.length?' <b>제원 불러오기</b>로 조사해 둔 자료를 넣거나':''} 직접 입력할 수 있어요.</div></div>`;
@@ -793,6 +845,214 @@ function specLibForm(c){
     put({...c,specs:{rows:p.rows.map(r=>({...r})),src:p.src||p.label,lib:p.id,libv:p.v||1,updated:Date.now()}});
     toast('제원을 불러왔어요');
   });
+}
+
+/* ---------- 정비 매뉴얼 (제조사 교환 주기 + 교환 방법) ---------- */
+const MS={
+ gear:['차를 앞뒤·좌우 모두 수평으로 들어 올려요. 기울어 있으면 오일 양이 틀어져요.','주입구 플러그를 먼저 풀어요. 주입구가 안 풀리는데 오일부터 빼면 다시 채울 수가 없어요.','드레인 플러그를 풀어 오일을 빼요. 플러그 자석에 붙은 쇳가루를 닦으면서 양을 봐요.','드레인 플러그를 새 와셔(또는 새 플러그)로 잠가요.','주입구로 오일을 넣다가 주입구 아래쪽으로 흘러넘치기 시작하면 멈추고 주입구 플러그를 잠가요.'],
+ brake:['리저버 탱크의 헌 액을 스포이트로 최대한 빼고 새 액으로 채워요.','마스터 실린더에서 먼 바퀴부터 블리더 나사에 투명 호스를 끼우고 열어, 맑은 새 액이 기포 없이 나올 때까지 빼요. 바퀴 순서는 정비지침서가 우선이에요.','작업하는 동안 리저버가 MIN 아래로 내려가지 않게 계속 보충해요. 공기가 들어가면 처음부터 다시 해야 해요.','네 바퀴를 다 하면 MAX 선에 맞추고, 출발 전에 페달이 단단한지 확인해요.'],
+ cool:['엔진이 완전히 식은 뒤에만 리저버 캡을 열어요.','라디에이터 아래 드레인 마개나 아래쪽 호스로 냉각수를 빼요.','같은 규격 부동액을 물(가능하면 증류수)과 50:50으로 섞어 넣어요.','공기빼기를 해요. 시동을 걸고 히터를 최고 온도로 틀어 둔 채, 수위가 내려가면 보충해요.','엔진이 식은 뒤 수위를 다시 보고 MIN과 MAX 사이로 맞춰요.']
+};
+const M_SAFE=['차를 들 때는 잭만 믿지 말고 꼭 받침대(잭 스탠드)나 리프트를 써요.','드레인 플러그 와셔와 필터 오링은 매번 새것으로 바꿔요.','토크렌치로 규정 토크를 지켜요. 알루미늄·플라스틱 부품은 조금만 세게 조여도 망가져요.','폐유와 헌 부동액은 하수구에 버리지 말고 정비소나 폐유 수거함에 맡겨요.','교환하고 나서 기록을 남기면 이 화면에 다음 교환 시기가 자동으로 떠요.'];
+const KW={
+ oil:/엔진\s*오일/, atf:/미션\s*오일|변속기\s*오일|ATF|오토\s*미션/i, brake:/브레이크\s*(오일|액)/, cool:/냉각수|부동액/,
+ diff:/디퍼|데후|차동/, fdiff:/(앞|전륜|프론트)\s*(디퍼|데후|차동)/, front:/앞|전륜|프론트/, tc:/트랜스퍼/,
+ plug:/점화\s*플러그|스파크\s*플러그/, glow:/예열\s*플러그|글로우/, air:/에어\s*(필터|클리너)|공기\s*필터/,
+ cabin:/에어컨\s*필터|항균\s*필터|실내\s*필터|마이크로\s*필터|공조\s*필터/, fuel:/연료\s*필터/
+};
+const MANUAL_LIB={
+ 'glc63s-c253-2023':{
+  sys:'계기판의 서비스 알림(ASSYST PLUS)이 주행거리와 운전 습관을 보고 서비스 A와 B 시기를 번갈아 알려 줘요. 알림이 늦게 뜨더라도 1년에 한 번은 서비스를 받는 게 벤츠 기준이에요.',
+  src:'벤츠 서비스 안내서(M177 엔진 차종), 벤츠 정비 자료(같은 M177 엔진의 E63 엔진오일 교환 절차), AMG 오너 정비 사례 교차 확인, 2026년 12월 정리',
+  items:[
+  {k:'엔진오일 · 오일필터',kw:KW.oil,sk:['엔진오일','오일필터'],iv:'서비스 A·B 때마다 (계기판 알림, 늦어도 1년)',due:{t:'엔진오일 교체',m:12,c:'소모품'},
+   need:'엔진오일 9.0L, 오일필터 세트(엘리먼트 + 캡 오링), 새 드레인 플러그, 필터 캡 소켓, 토크렌치, 폐유 받이',
+   steps:['엔진을 데워 오일 온도가 90°C쯤 되면 끄고, 차를 수평으로 들어 올려요.','엔진 아래 가운데 언더커버를 떼요.','드레인 플러그를 풀어 오일을 빼요. 뺀 플러그는 다시 쓰지 않아요.','오일필터 캡을 조금만 풀어 필터 하우징의 오일이 먼저 빠지게 한 다음 캡을 완전히 빼요.','필터 엘리먼트와 캡 오링을 새것으로 바꾸고, 오링에 새 오일을 살짝 발라요.','필터 캡을 25Nm로 조이고 새 드레인 플러그를 끼워요.','언더커버를 달고 새 오일 9.0L를 넣어요.','시동을 걸어 오일 온도가 다시 90°C 근처가 되면 새는 곳이 없는지 보고, 계기판 메뉴에서 오일량을 확인해요. 이 차는 오일 게이지 막대가 없어요.','계기판 서비스 메뉴에서 서비스 알림을 초기화해요.'],
+   tq:[['오일필터 캡','25Nm'],['드레인 플러그 (플라스틱)','최대 4Nm']],
+   warn:['MB 229.5 승인이 없거나 0W-40·5W-40이 아닌 오일은 넣지 않아요.','플라스틱 드레인 플러그는 조금만 세게 조여도 부러지거나 오일팬 나사산이 상해요.'],
+   chk:'드레인 플러그 토크는 같은 M177 엔진을 쓰는 E63의 정비 자료 값이에요. 차에 따라 금속 플러그가 달린 곳도 있어서, 금속이면 새 실링 와셔를 쓰고 정비지침서 토크를 따라요.'},
+  {k:'점화플러그',kw:KW.plug,sk:['점화플러그'],iv:'9만km 또는 6년 중 먼저 오는 때',due:{t:'점화플러그 교체',m:72,k:90000,c:'정비'},
+   need:'점화플러그 8개, 얇은 플러그 소켓과 익스텐션, 토크렌치, 에어건, 커넥터 분리용 플라스틱 헤라',
+   steps:['엔진이 완전히 식은 뒤 작업해요. 뜨거운 알루미늄 헤드는 나사산이 상하기 쉬워요.','엔진 커버를 떼고 점화코일 커넥터를 뽑은 뒤 코일을 위로 당겨 빼요.','플러그 구멍 둘레를 에어건으로 불어 모래나 먼지가 실린더 안으로 떨어지지 않게 해요.','헌 플러그를 풀어요. 한 번에 한 기통씩 하면 코일 자리가 헷갈리지 않아요.','새 플러그는 손으로 끝까지 돌려 넣은 다음 토크렌치로 23Nm에 맞춰요.','코일과 커넥터를 확실히 끼우고, 8기통을 다 마치면 시동을 걸어 떨림이나 경고등이 없는지 봐요.'],
+   tq:[['점화플러그','23Nm']],
+   warn:['간극은 공장에서 맞춰져 나와요(약 0.7mm). 벌리거나 좁히지 않아요.','나사산에 구리스나 고착 방지제를 바르지 않아요. 같은 토크로 조여도 너무 세게 조여져요.']},
+  {k:'자동변속기오일 (MCT 9단)',kw:KW.atf,sk:['자동변속기오일'],iv:'6만km에 오일과 필터 교환',due:{t:'미션오일 교체',k:60000,c:'정비'},pro:1,
+   need:'MB 236.17 ATF 약 8~10L, 오일필터(또는 필터 일체형 오일팬), 새 가스켓과 플러그, 진단기',
+   steps:['이 변속기는 오일 온도를 보면서 양을 맞춰야 해서 진단기가 꼭 필요해요. 벤츠 서비스센터나 수입차 변속기 전문점에 맡기는 걸 권해요.','차를 수평으로 들고 오일팬 드레인 플러그를 풀어 오일을 빼요.','오일팬을 떼어 필터를 바꾸고 새 가스켓으로 다시 달아요.','주입구로 오일을 넣고 시동을 건 채, 진단기로 본 오일 온도가 정해진 범위일 때 넘치는 양까지 맞춰요.','시험 주행 뒤 새는 곳과 변속 느낌을 확인해요.'],
+   warn:['MB 236.17이 아닌 ATF를 넣으면 변속 충격이나 고장이 날 수 있어요.'],
+   chk:'6만km는 벤츠 서비스 안내서(M157·M177 AMG)에 나온 주기예요. 그다음 주기와 정확한 주입량·토크는 서비스센터에서 이 차 기준으로 확인해요.'},
+  {k:'브레이크액',kw:KW.brake,sk:['브레이크액'],iv:'2년마다 (주행거리와 상관없이)',due:{t:'브레이크액 교체',m:24,c:'정비'},
+   need:'DOT 4 Plus (MB 331.0) 약 1L, 블리더 렌치, 투명 호스와 빈 병, 스포이트',steps:MS.brake,
+   warn:['브레이크액은 공기 중 습기를 먹어 끓는점이 떨어져요. 적게 타도 2년마다 바꿔요.','도장면에 묻으면 페인트가 상하니 바로 물로 닦아요.','ESP 유닛 안쪽 액까지 바꾸려면 진단기로 펌프를 돌리는 절차가 따로 있어요.']},
+  {k:'냉각수 (부동액)',kw:KW.cool,sk:['냉각수(부동액)'],iv:'20만km 또는 10년 중 먼저 오는 때',due:{t:'냉각수 교체',m:120,k:200000,c:'정비'},pro:1,
+   need:'MB 325.6 부동액 원액과 증류수(50:50), 진공 주입기 또는 진단기',steps:MS.cool,
+   warn:['이 엔진은 엔진 냉각 회로 말고도 인터쿨러를 식히는 저온 회로가 따로 있어요. 회로마다 리저버와 공기빼기가 따로라 서비스센터에 맡기는 게 안전해요.','파란색 부동액(MB 325.0)과 섞지 않아요.','뜨거울 때 캡을 열면 냉각수가 뿜어져 나와 화상을 입을 수 있어요.']},
+  {k:'디퍼렌셜오일 (뒤)',kw:KW.diff,nkw:KW.front,sk:['디퍼렌셜오일(뒤)'],iv:'서비스 A 때마다 교환 (AMG 4MATIC 기준)',sev:'디퍼렌셜 록이 달린 AMG는 신차 길들이기가 끝난 뒤(약 3,000km) 한 번 더 바꿔요.',sl:'신차',due:{t:'뒤 디퍼렌셜오일 교체',m:24,c:'정비'},
+   need:'75W-140 LS 기어오일 (MB 235.61) 약 1.5L, 기어오일 주입 펌프, 새 플러그 와셔',steps:MS.gear,
+   warn:['일반 디퍼렌셜 오일(75W-85 등)이나 LSD 첨가제가 없는 오일은 넣지 않아요. 코너에서 떨림이나 소리가 날 수 있어요.'],
+   chk:'벤츠 서비스 안내서에 AMG 4MATIC은 서비스 A 때 뒤 디퍼렌셜 오일을 바꾸게 되어 있어요. 연식과 판매 국가에 따라 빠진 경우가 있어서 서비스센터에서 이 차 기준을 한 번 확인해요.'},
+  {k:'디퍼렌셜오일 (앞)',kw:KW.fdiff,sk:['디퍼렌셜오일(앞)'],iv:'벤츠 정기 교환 항목 아님',
+   need:'75W-85 기어오일 (MB 235.7) 약 0.55L, 기어오일 주입 펌프',steps:MS.gear,
+   warn:['뒤 디퍼렌셜과 오일 점도가 달라요(앞 75W-85, 뒤 75W-140). 바꿔 넣지 않아요.'],
+   chk:'정기 교환 주기가 따로 나와 있지 않아요. 뒤 디퍼렌셜을 바꿀 때 상태를 같이 보는 걸 권해요.'},
+  {k:'트랜스퍼오일',kw:KW.tc,sk:['트랜스퍼오일'],iv:'12만km',due:{t:'트랜스퍼오일 교체',k:120000,c:'정비'},
+   need:'MB 236.15 저점도 ATF 약 0.7L, 주입 펌프',steps:MS.gear,
+   warn:['기어오일이 아니라 ATF 계열이에요. 디퍼렌셜 오일을 넣으면 안 돼요.'],
+   chk:'벤츠 안내서의 4MATIC 9단 차종 항목 기준이에요. AMG 4MATIC+에도 같은 주기가 적용되는지는 서비스센터 확인이 필요해요.'},
+  {k:'에어클리너 필터',kw:KW.air,sk:['에어클리너 필터'],iv:'4만5천km마다',due:{t:'에어필터 교체',k:45000,c:'소모품'},
+   need:'에어필터 2개 (좌우 같은 품번)',
+   steps:['엔진 커버를 떼고 좌우 흡기 박스의 나사나 클립을 풀어요.','헌 필터를 빼고 박스 안 먼지와 낙엽을 닦아 내요.','새 필터를 방향에 맞게 넣고 가장자리 고무가 홈에 딱 맞는지 본 뒤 닫아요.','반대쪽도 똑같이 바꿔요.'],
+   warn:['흡기 박스가 덜 닫히면 걸러지지 않은 공기가 터보로 들어가요.']},
+  {k:'에어컨 필터',kw:KW.cabin,sk:['에어컨 필터'],iv:'서비스 A·B 때마다 (매년)',sev:'활성탄 필터는 서비스 B 때 바꿔요.',sl:'참고',due:{t:'에어컨 필터 교체',m:12,c:'소모품'},
+   need:'실내 활성탄 필터',
+   steps:['조수석 발밑, 글러브박스 아래쪽 커버를 떼요.','필터 커버를 열고 헌 필터를 빼요.','새 필터의 공기 방향 화살표를 헌 필터와 똑같이 맞춰 밀어 넣고 커버를 닫아요.'],
+   chk:'필터 위치와 여는 방법은 연식에 따라 조금 달라요. 보닛 안 외기 흡입구 쪽 필터가 따로 있는지도 함께 확인해요.'}
+  ]},
+ 'sorento-um-20d-2wd-2015':{
+  sys:'기아 취급설명서 정기점검표 기준이에요. 아래처럼 차를 쓰는 일이 잦으면 일반 주기 대신 가혹 조건 주기를 따라요.',
+  sevdef:['짧은 거리를 자주 반복','공회전이나 막히는 길 저속 주행이 많음','먼지 많은 길·비포장길','언덕길·산길 주행이 많음','무거운 짐을 싣거나 트레일러를 끔','바닷가나 제설제 뿌린 길을 자주 다님','하루 주행이 많은 업무용'],
+  src:'기아 올 뉴 쏘렌토(UM) 디젤 정기점검표 정리 자료, 현대모비스 순정 품번 기준, 2026년 12월 정리. 기아 취급설명서 웹 원문은 열리지 않아 정리 자료로 확인했어요.',
+  items:[
+  {k:'엔진오일 · 오일필터',kw:KW.oil,sk:['엔진오일','오일필터'],iv:'2만km 또는 12개월',sev:'1만km 또는 6개월',due:{t:'엔진오일 교체',m:12,k:20000,c:'소모품'},
+   need:'5W-30 ACEA C2/C3 디젤 엔진오일 6.3L, 오일필터(오링 포함), 드레인 플러그 와셔, 토크렌치, 폐유 받이',
+   steps:['엔진을 잠깐 데운 뒤 끄고 차를 수평으로 들어 올려요.','엔진 위쪽 오일필터 하우징 캡을 조금 풀어 둬요. 하우징 안 오일이 오일팬으로 내려가서 흘리는 양이 줄어요.','차 아래 드레인 플러그를 풀어 오일을 빼요.','필터 엘리먼트와 캡 오링을 새것으로 바꾸고 캡을 잠가요.','드레인 플러그를 새 와셔와 함께 잠가요.','오일을 넣고 시동을 걸어 몇 분 둔 뒤 끄고, 5분쯤 기다렸다가 게이지 막대로 F와 L 사이(F에 가깝게)인지 봐요.','새는 곳이 없는지 확인해요.'],
+   warn:['저회분(C2·C3) 인증이 없는 일반 디젤유는 매연저감장치(DPF)를 막을 수 있어요.','F선을 넘게 넣지 않아요.'],
+   chk:'필터 하우징 위치와 드레인 플러그·필터 캡 토크는 정비지침서로 확인해 주세요.'},
+  {k:'연료필터',kw:KW.fuel,sk:['연료필터'],iv:'3만km마다 점검, 6만km마다 교환',due:{t:'연료필터 교체',k:60000,c:'소모품'},
+   need:'디젤 연료필터 카트리지, 걸레, 연료 받을 통',
+   steps:['계기판에 연료필터 수분 경고등이 켜지면 교환 시기가 아니어도 필터 아래 물빼기 마개로 물을 먼저 빼요.','필터에 꽂힌 수분 센서 커넥터와 연료 호스를 떼요. 흐르는 연료는 걸레로 받아요.','고정 브래킷을 풀어 헌 필터를 빼고, 새 필터를 같은 방향으로 달아요.','호스와 커넥터를 다시 꽂아요.','공기빼기를 해요. 시동 버튼(또는 키)으로 전원을 몇 번 켰다 껐다 해서 필터에 연료를 채운 뒤 시동을 걸어요.','시동이 바로 안 걸리면 오래 돌리지 말고 공기빼기를 다시 해요.'],
+   warn:['연료가 고무 호스나 벨트에 묻으면 바로 닦아요.','디젤 연료필터를 오래 안 바꾸면 인젝터와 고압펌프가 상할 수 있어요.'],
+   chk:'손으로 누르는 프라이밍 펌프가 있는지와 공기빼기 방법은 정비지침서로 확인해 주세요.'},
+  {k:'자동변속기오일 (6단)',kw:KW.atf,sk:['자동변속기오일'],iv:'일반 조건은 점검·교환 없음',sev:'10만km마다 교환',due:{t:'미션오일 교체',k:100000,c:'정비'},pro:1,
+   need:'ATF SP-IV (교환 방식에 따라 5~7L), 진단기(오일 온도 확인용)',
+   steps:['게이지 막대가 없는 변속기라 오일 온도를 보면서 양을 맞춰야 해요. 진단기가 있는 정비소에 맡기는 걸 권해요.','변속기 드레인 플러그를 풀어 오일을 빼고 빠진 양을 재요.','주입구로 빠진 만큼 새 오일을 넣어요.','시동을 걸고 변속 레버를 P부터 D까지 천천히 옮겨 오일을 돌린 뒤, 정해진 오일 온도에서 오버플로 플러그로 넘치는 양을 맞춰요.'],
+   warn:['SP-IV 말고 다른 ATF를 섞지 않아요.','한 번 빼서는 절반 정도만 바뀌어서 2~3번 나눠 바꾸는 정비소도 있어요.'],
+   chk:'레벨 맞추는 오일 온도와 플러그 토크는 정비지침서로 확인해 주세요.'},
+  {k:'냉각수 (부동액)',kw:KW.cool,sk:['냉각수(부동액)'],iv:'처음 20만km 또는 10년, 그 뒤 4만km 또는 2년마다',due:{t:'냉각수 교체',m:24,k:40000,c:'정비'},
+   need:'현대·기아 순정 장수명 부동액과 증류수(50:50)',steps:MS.cool,
+   note:'등록하고 10년이 지났는데 교환 기록이 없다면 지금 바꿀 때예요.',
+   warn:['다른 계열 부동액과 섞지 않아요.','뜨거울 때 캡을 열면 냉각수가 뿜어져 나와 화상을 입을 수 있어요.']},
+  {k:'브레이크액',kw:KW.brake,sk:['브레이크액'],iv:'4만km마다 교환 (양은 수시로 점검)',sev:'적게 타는 차라도 2년마다 바꾸는 걸 권해요.',sl:'참고',due:{t:'브레이크액 교체',m:24,k:40000,c:'정비'},
+   need:'DOT-3 또는 DOT-4 브레이크액 약 1L, 블리더 렌치, 투명 호스와 빈 병, 스포이트',steps:MS.brake,
+   warn:['도장면에 묻으면 페인트가 상하니 바로 물로 닦아요.']},
+  {k:'에어클리너 필터',kw:KW.air,sk:['에어클리너 필터'],iv:'1만km마다 점검, 4만km마다 교환',sev:'먼지 많은 길을 자주 다니면 더 일찍 바꿔요.',due:{t:'에어필터 교체',k:40000,c:'소모품'},
+   need:'디젤용 에어필터',
+   steps:['엔진룸 에어클리너 박스의 클립을 풀어 위 뚜껑을 들어요.','헌 필터를 빼고 박스 안 먼지를 닦아요.','새 필터를 넣고 뚜껑을 덮은 뒤 클립을 모두 채워요.'],
+   warn:['가솔린용 필터(28113-A9100)와 헷갈리지 않아요.']},
+  {k:'에어컨 필터',kw:KW.cabin,sk:['에어컨 필터'],iv:'1만5천km마다 교환',sev:'먼지나 매연이 많은 곳을 자주 다니면 더 일찍 바꿔요.',due:{t:'에어컨 필터 교체',m:12,k:15000,c:'소모품'},
+   need:'에어컨 필터',
+   steps:['조수석 글러브박스를 비우고 열어요.','글러브박스 양옆 스토퍼를 빼서 아래로 완전히 내려요.','안쪽 필터 커버의 걸쇠를 눌러 열고 헌 필터를 빼요.','새 필터의 공기 방향 화살표를 헌 필터와 똑같이 맞춰 넣고 커버를 닫아요.']},
+  {k:'예열플러그',kw:KW.glow,sk:[],iv:'정기 교환 부품 아님',
+   warn:['겨울 아침에 시동이 늦게 걸리거나 예열 표시등이 깜박이면 점검받아요.']}
+  ]},
+ '520d-g30-2018':{
+  sys:'BMW는 정해진 거리 대신 CBS가 오일 상태와 운전 습관을 보고 계기판과 iDrive의 서비스 필요 메뉴에 남은 거리와 날짜를 알려 줘요. 아래에는 BMW 기준과 정비업계 권장을 나눠 적었어요.',
+  src:'BMW 서비스 안내(CBS, 브레이크액 기준), ZF 8단 변속기 오일 권장, 국내 정비업계 권장 주기, 2026년 12월 정리',
+  items:[
+  {k:'엔진오일 · 오일필터',kw:KW.oil,sk:['엔진오일','오일필터'],iv:'CBS 알림대로 (늦어도 2년)',sev:'국내 정비업계는 1만~1만5천km마다 바꾸는 걸 많이 권해요.',sl:'권장',due:{t:'엔진오일 교체',m:12,k:15000,c:'소모품'},
+   need:'LL-04 엔진오일 약 5.2L, 오일필터(오링 포함), 새 드레인 플러그, 필터 캡 소켓, 토크렌치',
+   steps:['엔진 위쪽 오일필터 하우징 캡을 먼저 풀어 하우징 안 오일이 오일팬으로 빠지게 해요.','차를 수평으로 들고 엔진 언더커버의 작은 정비 뚜껑을 열어요.','드레인 플러그를 풀어 오일을 빼요. 플러그는 새것으로 바꿔요.','필터와 캡 오링을 새것으로 바꾸고 캡을 잠가요.','새 드레인 플러그를 잠그고 정비 뚜껑을 닫아요.','오일을 넣고 시동을 걸어 몇 분 둔 뒤, iDrive 차량 상태 메뉴에서 엔진오일 양을 측정해요. 이 차는 오일 게이지 막대가 없어요.','iDrive나 계기판 서비스 메뉴에서 엔진오일 항목을 초기화해요.'],
+   warn:['LL-04 승인이 없는 오일은 매연저감장치(DPF)에 나빠요.'],
+   chk:'드레인 플러그와 필터 캡 토크는 자료마다 값이 달라서(20~40Nm) 정비지침서로 확인이 필요해요.'},
+  {k:'자동변속기오일 (ZF 8단)',kw:KW.atf,sk:['자동변속기오일'],iv:'BMW는 평생 오일(교환 없음)로 안내',sev:'변속기 제조사 ZF는 8년 또는 8만~12만km마다 교환을 권해요.',sl:'ZF 권장',due:{t:'미션오일 교체',m:96,k:100000,c:'정비'},pro:1,
+   need:'ZF LifeguardFluid 8 (BMW ATF 3+) 약 7L, 필터 일체형 오일팬(가스켓·볼트 포함), 진단기',
+   steps:['오일 온도를 보면서 양을 맞춰야 해서 진단기가 있는 정비소에 맡기는 걸 권해요.','주입구 플러그가 풀리는지 먼저 확인해요.','드레인 플러그를 풀어 오일을 빼고, 필터가 붙은 오일팬을 통째로 바꿔요.','주입구로 오일을 넣고, 시동을 건 채 변속 레버를 한 바퀴 돌린 뒤 진단기로 본 오일 온도가 정해진 범위일 때 넘치는 양까지 맞춰요.'],
+   warn:['오일팬이 플라스틱이라 볼트를 세게 조이면 깨져요. 오일팬 볼트는 새것을 써요.'],
+   chk:'ZF 권장은 쓰는 조건에 따라 범위로 나와요. 정확한 주입량과 토크는 정비지침서로 확인해 주세요.'},
+  {k:'브레이크액',kw:KW.brake,sk:['브레이크액'],iv:'처음 3년, 그 뒤 2년마다 (CBS에 날짜로 떠요)',due:{t:'브레이크액 교체',m:24,c:'정비'},
+   need:'DOT 4 LV 브레이크액 약 1L, 블리더 렌치, 투명 호스와 빈 병, 스포이트',steps:MS.brake,
+   warn:['도장면에 묻으면 페인트가 상하니 바로 물로 닦아요.','DSC 유닛 안쪽까지 공기를 빼는 진단기 절차가 따로 있어요.','교환 뒤 CBS 브레이크액 항목을 초기화해요.']},
+  {k:'연료필터',kw:KW.fuel,sk:['연료필터'],iv:'CBS 알림대로',sev:'국내 정비업계는 3만~4만km마다 바꾸는 걸 권해요.',sl:'권장',due:{t:'연료필터 교체',k:40000,c:'소모품'},
+   need:'디젤 연료필터, 걸레, 연료 받을 통',
+   steps:['시동을 끄고 잠시 기다려 연료 라인 압력이 빠지게 해요.','필터 양쪽 연료 호스의 퀵 커넥터를 눌러 빼고, 흐르는 연료는 걸레로 받아요.','고정 클램프를 풀어 헌 필터를 빼고 새 필터를 같은 방향으로 달아요.','호스는 딸깍 소리가 날 때까지 꽂아요.','브레이크를 밟지 않고 시동 버튼을 눌러 전원만 켰다 껐다 몇 번 해서 연료펌프로 공기를 뺀 뒤 시동을 걸어요.'],
+   warn:['연료가 고무 부품에 묻으면 바로 닦아요.'],
+   chk:'필터 위치와 공기빼기 방법은 정비지침서로 확인해 주세요.'},
+  {k:'냉각수 (부동액)',kw:KW.cool,sk:['냉각수(부동액)'],iv:'BMW는 정해진 교환 주기 없음 (수위와 농도만 점검)',sev:'정비업계는 4~5년마다 바꾸는 걸 권하기도 해요.',sl:'권장',due:{t:'냉각수 교체',m:48,c:'정비'},pro:1,
+   need:'BMW 순정 부동액(파란색)과 증류수(50:50)',steps:MS.cool,
+   warn:['공기빼기 절차가 따로 있어서 정비지침서나 정비소 절차를 따르는 게 안전해요.','다른 계열 부동액과 섞지 않아요.']},
+  {k:'디퍼렌셜오일 (뒤)',kw:KW.diff,sk:['디퍼렌셜오일(뒤)'],iv:'BMW는 평생 오일로 안내',sev:'정비업계는 10만km 안팎에서 한 번 바꾸는 걸 권해요.',sl:'권장',due:{t:'디퍼렌셜오일 교체',k:100000,c:'정비'},
+   need:'70W-80 하이포이드 오일 약 1.0L, 기어오일 주입 펌프, 새 플러그',steps:MS.gear},
+  {k:'에어클리너 필터',kw:KW.air,sk:['에어클리너 필터'],iv:'CBS 알림대로',sev:'정비업계는 3만~4만km마다, 먼지 많은 곳이면 더 일찍 권해요.',sl:'권장',due:{t:'에어필터 교체',k:40000,c:'소모품'},
+   need:'에어필터',
+   steps:['엔진룸 에어클리너 박스의 나사나 클립을 풀어 뚜껑을 들어요.','헌 필터를 빼고 박스 안 먼지를 닦아요.','새 필터를 방향에 맞게 넣고 뚜껑을 닫아요.']},
+  {k:'에어컨 필터 (마이크로필터)',kw:KW.cabin,sk:['에어컨 필터'],iv:'CBS 알림대로 (보통 1~2년)',sev:'정비업계는 1년 또는 1만5천km마다 권해요.',sl:'권장',due:{t:'에어컨 필터 교체',m:12,k:15000,c:'소모품'},
+   need:'활성탄 필터 2개 세트',
+   steps:['필터 커버를 열고 헌 필터 2개를 빼요.','새 필터는 공기 방향 화살표를 헌 필터와 똑같이 맞춰 넣어요.','2개 모두 바꾸고 커버를 닫은 뒤 CBS 항목이 있으면 초기화해요.'],
+   chk:'필터 위치와 여는 방법은 정비지침서나 영상으로 한 번 확인해 주세요.'},
+  {k:'예열플러그',kw:KW.glow,sk:[],iv:'정기 교환 부품 아님',
+   warn:['시동이 늦게 걸리거나 예열 관련 경고가 뜨면 점검받아요.']}
+  ]}
+};
+function manualFor(c){
+  if(!c)return null;
+  let id=c.specs&&c.specs.lib;
+  if(!MANUAL_LIB[id]){const t=[c.name,c.model,c.memo].join(' ');id=(SPEC_LIB.find(p=>MANUAL_LIB[p.id]&&p.match&&p.match.test(t))||{}).id}
+  const m=MANUAL_LIB[id];if(!m)return null;
+  const lp=SPEC_LIB.find(p=>p.id===id);
+  return {...m,id,label:lp?lp.label:'',rows:specRows(c).length?specRows(c):(lp?lp.rows:[])};
+}
+function recHay(r){const p=r.part&&items.get(r.part);return [r.memo,r.cat,...(r.items||[]).map(i=>i.name),p&&p.name,p&&p.pcat].join(' ')}
+function manLast(c,it){
+  const r=recsOf(c.id).find(r=>{const s=recHay(r);return it.kw.test(s)&&!(it.nkw&&it.nkw.test(s))});
+  return r?{date:r.date,odo:+r.odo||0}:null;
+}
+function manStat(c,it,last){
+  const d=it.due;if(!d||!last)return null;
+  const odo=carOdo(c.id);
+  const nd=d.m&&last.date?addMonths(last.date,d.m):'',nk=d.k&&last.odo?last.odo+d.k:0;
+  const dd=nd?daysTo(nd):null,kl=nk?nk-odo:null;
+  if(dd==null&&kl==null)return null;
+  let lvl='ok';
+  if((dd!=null&&dd<0)||(kl!=null&&kl<0))lvl='over';
+  else if((dd!=null&&dd<=60)||(kl!=null&&kl<=2000))lvl='soon';
+  const ds=dd==null?'':dd<0?'기한 지남':dd<=60?`D-${dd}`:`${Math.round(dd/30.4)}개월 남음`;
+  const ks=kl==null?'':kl<0?`${km(-kl)} 초과`:`${km(kl)} 남음`;
+  let label;
+  if(lvl==='over')label=(kl!=null&&kl<0)?ks:ds;
+  else if(dd!=null&&kl!=null)label=(dd/30.4)*1250<kl?ds:ks;
+  else label=ds||ks;
+  return {lvl,label,nd,nk};
+}
+const MOPEN=new Set();
+function specTabs(c){
+  const m=manualFor(c);const n=m?m.items.filter(it=>{const s=manStat(c,it,manLast(c,it));return s&&s.lvl==='over'}).length:0;
+  const t=(k,l,b)=>`<button type="button" role="tab" aria-selected="${(ui.stab||'spec')===k}" class="${(ui.stab||'spec')===k?'on':''}" data-stab="${k}">${l}${b?`<i class="bdg" aria-label="교환 시기 지난 항목 ${b}개">${b}</i>`:''}</button>`;
+  return `<div class="stabs" role="tablist" aria-label="제원 보기">${t('spec','제원')}${t('man','정비 매뉴얼',n)}</div>`;
+}
+const ymdot=s=>String(s||'').replace(/-/g,'.');
+function manualView(c){
+  const m=manualFor(c);
+  if(!m)return `<div class="card"><div class="empty">이 차종의 정비 매뉴얼은 아직 없어요. <b>제원</b>에서 <b>제원 불러오기</b>로 맞는 차종을 고르면 매뉴얼도 함께 보여요.</div></div>`;
+  const rowOf=k=>m.rows.find(r=>r.k===k);
+  const dues=duesOf(c.id);
+  const odo=carOdo(c.id);
+  let out=`<section class="card mn-top"><p class="mn-sys">${h(m.sys)}</p>${m.sevdef?`<details class="mn-more"><summary>가혹 조건이란?</summary><ul>${m.sevdef.map(x=>`<li>${h(x)}</li>`).join('')}</ul></details>`:''}<details class="mn-more"><summary>정비 전에 꼭 지킬 것</summary><ul>${M_SAFE.map(x=>`<li>${h(x)}</li>`).join('')}</ul></details></section>`;
+  out+='<div class="mgrid">'+m.items.map((it,i)=>{
+    const last=manLast(c,it),st=manStat(c,it,last);
+    const ex=it.due&&dues.find(d=>it.kw.test(d.title)&&!(it.nkw&&it.nkw.test(d.title)));
+    const pill=st?`<span class="pill ${st.lvl==='ok'?'good':st.lvl}">${h(st.label)}</span>`:it.due?`<span class="pill">${last?'기록 있음':'기록 없음'}</span>`:'';
+    const specs=(it.sk||[]).map(rowOf).filter(r=>r&&(r.spec||r.cap||r.pn));
+    const lastTxt=last?`최근 교환 <b>${ymdot(last.date)}</b>${last.odo?` · ${km(last.odo)}`:''}${st?`<br>다음 교환 ${[st.nd&&ymdot(st.nd),st.nk&&km(st.nk)].filter(Boolean).join(' 또는 ')}${odo?` <span class="mute">(지금 ${km(odo)})</span>`:''}`:''}`:it.due?'이 차 기록에서 교환한 내역을 찾지 못했어요. 교환하고 기록을 남기면 다음 교환 시기를 계산해 드려요.':'';
+    const ok=m.id+':'+i;
+    return `<details class="card man" data-mk="${h(ok)}"${MOPEN.has(ok)?' open':''}><summary><span class="mn-t"><b>${h(it.k)}</b><small>${h(it.iv)}</small></span>${pill}</summary><div class="mn-b">
+      <div class="mn-s"><h4>교환 주기</h4><p><span class="tag">제조사</span>${h(it.iv)}</p>${it.sev?`<p class="mn-sev"><span class="tag t2">${h(it.sl||'가혹 조건')}</span>${h(it.sev)}</p>`:''}${it.note?`<p class="mn-note">${h(it.note)}</p>`:''}${it.pro?'<p class="mn-pro">진단기와 정해진 절차가 필요해서 정비소에 맡기는 걸 권해요.</p>':''}</div>
+      ${lastTxt?`<div class="mn-last">${lastTxt}</div>`:''}
+      ${specs.length?`<div class="mn-s"><h4>쓰는 오일 · 부품</h4>${specs.map(r=>`<div class="mn-spec"><div class="sk">${h(r.k)}</div>${r.spec?`<div class="sv">${h(r.spec)}</div>`:''}${r.cap||r.pn?`<div class="smeta">${r.cap?`<span class="cap">용량 ${h(r.cap)}</span>`:''}${r.pn?`<button type="button" class="pnc" data-cpy="${h(r.pn)}" aria-label="품번 ${h(r.pn)} 복사"><span class="pn">${h(r.pn)}</span>${ic('copy')}</button>`:''}</div>`:''}</div>`).join('')}</div>`:''}
+      ${it.need?`<div class="mn-s"><h4>준비물</h4><p>${h(it.need)}</p></div>`:''}
+      ${it.steps?`<div class="mn-s"><h4>교환 순서</h4><ol>${it.steps.map(s=>`<li>${h(s)}</li>`).join('')}</ol></div>`:''}
+      ${it.tq?`<div class="mn-s"><h4>조임 토크</h4><dl class="mn-tq">${it.tq.map(([a,b])=>`<dt>${h(a)}</dt><dd class="num">${h(b)}</dd>`).join('')}</dl></div>`:''}
+      ${it.warn?`<div class="mn-s mn-w"><h4>주의</h4><ul>${it.warn.map(s=>`<li>${h(s)}</li>`).join('')}</ul></div>`:''}
+      ${it.chk?`<p class="mn-chk"><b>확인 필요</b> ${h(it.chk)}</p>`:''}
+      ${it.due?`<div class="mn-a"><button type="button" class="sm" data-mrec="${i}">${ic('plus',2.4)}교환 기록</button>${ex?`<button type="button" class="sm" data-gdue="${h(c.id)}">일정 보기</button>`:`<button type="button" class="sm pri" data-mdue="${i}">일정 만들기</button>`}</div>`:''}
+    </div></details>`}).join('')+'</div>';
+  out+=`<p class="src">기준: ${h(m.src)}<br>제조사 정비 자료를 제 말로 요약했어요. 같은 차종도 연식과 옵션에 따라 다를 수 있으니, 토크와 용량은 차대번호 기준 정비지침서나 서비스센터 안내가 우선이에요.</p>`;
+  return out;
+}
+function manDue(c,it){
+  const last=manLast(c,it),st=manStat(c,it,last),d=it.due,odo=carOdo(c.id);
+  const date=st&&st.nd?st.nd:d.m?addMonths(today(),d.m):'';
+  const kmv=st&&st.nk?st.nk:d.k&&odo?odo+d.k:0;
+  dueForm({title:d.t,date,km:kmv||'',every:d.m||'',everyKm:d.k||'',memo:'정비 매뉴얼: '+it.iv});
 }
 
 function statView(c){
@@ -1425,6 +1685,10 @@ document.addEventListener('click',e=>{
   else if(t.id==='moreBtn')menuSheet();
   else if(t.id==='instBtn')doInstall();
   else if(t.id==='instX'){try{localStorage.setItem(INSTK,'1')}catch(x){}render()}
+  else if(d.stab){ui.stab=d.stab;render()}
+  else if(d.cpy){const v=d.cpy;navigator.clipboard.writeText(v).then(()=>toast('품번을 복사했어요: '+v),()=>toast('품번: '+v))}
+  else if(d.mdue||d.mrec){const c=items.get(ui.sel),m=manualFor(c),it=m&&m.items[+(d.mdue||d.mrec)];if(!it)return;
+    if(d.mdue)manDue(c,it);else recForm(null,{cat:it.due.c||'정비',memo:it.due.t})}
   else if(t.id==='specEdit')specForm(items.get(ui.sel));
   else if(t.id==='specLib'||t.id==='specLib2')specLibForm(items.get(ui.sel));
   else if(d.spn){const r=specRows(items.get(ui.sel))[+d.spn];navigator.clipboard.writeText(r.pn).then(()=>toast('품번을 복사했어요: '+r.pn),()=>toast('품번: '+r.pn))}
@@ -1441,6 +1705,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{const c=items.get(ui.sel);if(!c)return;
   if(e.target.id==='q'){ui.q=e.target.value;const l=$('#recList');if(l)l.innerHTML=recList(c)}
   else if(e.target.id==='pq'){ui.pq=e.target.value;const l=$('#partList');if(l)l.innerHTML=partList(c)}});
+document.addEventListener('toggle',e=>{const x=e.target;if(x.matches&&x.matches('details.man')&&x.dataset.mk){if(x.open)MOPEN.add(x.dataset.mk);else MOPEN.delete(x.dataset.mk)}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='q'||e.target.id==='pq'))e.target.blur()});
 
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
