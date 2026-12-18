@@ -291,6 +291,18 @@ label{display:grid;gap:6px;font-size:0.8125rem;font-weight:600;color:var(--mute2
 .mn-ref b{color:var(--ink2);margin-right:4px}
 .mn-auto2{font-size:0.875rem;line-height:1.55;color:var(--mute2);border-top:1px solid var(--line);padding-top:14px}
 .mn-auto2.on b{color:var(--brandD)}
+.svc-g{display:grid;gap:12px}
+.svc-c{background:var(--card2);border-radius:16px;padding:14px 16px}
+.svc-c.nx{box-shadow:inset 0 0 0 2px var(--brand)}
+.svc-c h4{margin:0 0 4px;font-size:1rem;font-weight:800;display:flex;align-items:center;gap:8px}
+.svc-c h4 .tag{margin:0}
+.svc-sub{font-size:0.8125rem;font-weight:700;color:var(--mute);margin:10px 0 2px}
+.svc-c .mn-pt+.mn-pt{border-top-color:var(--bar)}
+.svc-c .pnc{background:var(--card)}
+.svc-c .mn-pt{flex-wrap:wrap;row-gap:6px}
+.svc-c .mn-pt>div{flex:1 1 9rem}
+.svc-c ul{margin:4px 0 0;padding-left:1.2em;display:grid;gap:4px;font-size:0.875rem;line-height:1.55;color:var(--ink2)}
+.mn-t small .nx{color:var(--brandD);font-weight:700}
 .later>summary{list-style:none;cursor:pointer;padding:14px 20px;font-size:0.9375rem;font-weight:600;color:var(--mute2);display:flex;align-items:center;justify-content:space-between}
 .later>summary::-webkit-details-marker{display:none}
 .later>summary::after{content:"";width:7px;height:7px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-3px 4px 0 8px}
@@ -424,6 +436,8 @@ body.lock .toast{bottom:auto;top:calc(var(--safeT) + 16px)}
   .mn-top{display:block}
   .mn-top .mn-more{display:inline-block;vertical-align:top;margin-right:28px}
   .mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-bottom:16px}
+  .mgrid>.man:has(.svc-g){grid-column:1/-1}
+  .svc-g{grid-template-columns:1fr 1fr}
   .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
   .stats2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
   .stats2>.card{margin:0}
@@ -768,7 +782,7 @@ const SPEC_TPL=[
 const R=(g,k,spec,cap,pn,memo)=>({g,k,spec:spec||'',cap:cap||'',pn:pn||'',memo:memo||''});
 const O='오일·액류',T='타이어',F='필터',E='기타 소모품';
 const SPEC_LIB=[
- {id:'glc63s-c253-2023',v:3,label:'메르세데스-AMG GLC 63 S 4MATIC+ 쿠페 (C253, 2023, M177 4.0 V8)',match:/glc|붕붕|amg|벤츠/i,
+ {id:'glc63s-c253-2023',v:4,label:'메르세데스-AMG GLC 63 S 4MATIC+ 쿠페 (C253, 2023, M177 4.0 V8)',match:/glc|붕붕|amg|벤츠/i,
   src:'벤츠 공식 취급설명서(엔진오일·냉각수 용량), 벤츠 운용유체 규정, 순정 부품 카탈로그·정비 자료 교차 확인, 2026년 12월 재조사',
   rows:[
   R(O,'엔진오일','SAE 0W-40 또는 5W-40 · MB 229.5 승인 · 전합성 (ACEA A3/B4급)','9.0L (필터 포함)','','다른 점도(예: 5W-30) 사용 금지. 벤츠 공식 취급설명서 수치'),
@@ -785,7 +799,7 @@ const SPEC_LIB=[
   R(F,'오일필터','MANN HU 6008 z 동급','','A 278 180 00 09','같은 필터의 다른 순정 품번 A 177 180 01 10. 드레인 플러그 와셔 함께 교환'),
   R(F,'에어클리너 필터','좌우 같은 품번','2개','A 177 094 00 04',''),
   R(F,'에어컨 필터','실내 활성탄 필터 (MANN CUK 26 023 동급)','','A 205 835 01 47','외기 흡입구 미세먼지 필터 A 166 830 02 18 별도'),
-  R(F,'연료필터','연료탱크 내장형','','','정기 교환 부품 아님'),
+  R(F,'연료필터','연료탱크 쪽 내장형','','','20만km마다 교환 (벤츠 서비스 안내서, M177)'),
   R(E,'점화플러그','Bosch 0 242 140 522 (7434), 간극 약 0.7mm, 조임 23Nm','8개','A 000 159 05 00',''),
   R(E,'배터리','AGM 80Ah 800A (옵션에 따라 70Ah 760A)','','','기존 배터리 라벨 확인')]},
  {id:'sorento-um-20d-2wd-2015',v:2,label:'기아 올 뉴 쏘렌토 (UM, 2015) R2.0 디젤 2WD 자동',match:/쏘렌|쏘렝|sorento|um/i,
@@ -883,7 +897,8 @@ const KW={
  oil:/엔진\s*오일/, atf:/미션\s*오일|변속기\s*오일|ATF|오토\s*미션/i, brake:/브레이크\s*(오일|액)/, cool:/냉각수|부동액/,
  diff:/디퍼|데후|차동/, fdiff:/(앞|전륜|프론트)\s*(디퍼|데후|차동)/, front:/앞|전륜|프론트/, tc:/트랜스퍼/,
  plug:/점화\s*플러그|스파크\s*플러그/, glow:/예열\s*플러그|글로우/, air:/에어\s*(필터|클리너)|공기\s*필터/,
- cabin:/에어컨\s*필터|항균\s*필터|실내\s*필터|마이크로\s*필터|공조\s*필터/, fuel:/연료\s*필터/
+ cabin:/에어컨\s*필터|항균\s*필터|실내\s*필터|마이크로\s*필터|공조\s*필터/, fuel:/연료\s*필터/,
+ svc:/서비스\s*[AB](?![a-z])|[AB]\s*서비스|정기\s*서비스/i, svcOil:/서비스\s*[AB](?![a-z])|[AB]\s*서비스|정기\s*서비스|엔진\s*오일/i, svcCab:/서비스\s*[AB](?![a-z])|[AB]\s*서비스|정기\s*서비스|에어컨\s*필터|항균\s*필터|실내\s*필터|마이크로\s*필터|공조\s*필터/i
 };
 const MANUAL_LIB={
  'glc63s-c253-2023':{
@@ -891,7 +906,16 @@ const MANUAL_LIB={
   docs:[{t:'벤츠 공식 서비스 안내서 (M177 엔진 포함 차종)',u:'https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2017/service-booklets/MY17_SB_many_models__000_0055_13__Ed_B__ENG.pdf'},{t:'AMG GLC 공식 취급설명서 보충판 (용량·규격)',u:'https://mbusa.com/content/dam/mb-nafta/us/owners/manuals/2022/OperatorManuals/AMG%20GLC%20Owners%20Manual.pdf'}],
   src:'벤츠 서비스 안내서(M177 엔진 차종), 벤츠 정비 자료(같은 M177 엔진의 E63 엔진오일 교환 절차), AMG 오너 정비 사례 교차 확인, 2026년 12월 정리',
   items:[
-  {k:'엔진오일 · 오일필터',parts:[['오일필터 (엘리먼트 + 오링)','A 278 180 00 09','1개'],['드레인 플러그 (플라스틱, 6mm 육각)','A 000 990 95 18','1개, 매번 새것'],['엔진오일 5W-40 · MB 229.5 (1L)','A 000 989 72 10 11','9개']],ref:'벤츠 서비스 안내서, AMG GLC 취급설명서 (9.0L, 0W-40·5W-40, MB 229.5), 벤츠 정비 지침 M177 엔진오일 교환 (필터 캡 25Nm, 플라스틱 드레인 플러그 최대 4Nm)',kw:KW.oil,sk:['엔진오일','오일필터'],iv:'서비스 A·B 때마다 (계기판 알림, 늦어도 1년)',due:{t:'엔진오일 교체',m:12,c:'소모품'},
+  {k:'정기 서비스 A · B',svc:{
+    A:{rep:[['엔진오일 5W-40 · MB 229.5 (1L)','A 000 989 72 10 11','9개'],['오일필터 (엘리먼트 + 오링)','A 278 180 00 09','1개'],['드레인 플러그 (플라스틱)','A 000 990 95 18','1개, 매번 새것'],['실내 필터 (활성탄 콤비)','A 205 835 01 47','2017 안내서는 A·B 모두 교체, 지금 벤츠 안내는 B 때 교체'],['스마트키 배터리','','2개, 키를 열어 규격 확인 (보통 CR2025)'],['뒤 액슬 오일 (AMG 4MATIC)','','75W-140 LS · MB 235.61, 품번은 차대번호로 확인']],
+       chk:['경고등, 실내외 조명, 경적, 와이퍼·워셔 작동','앞유리, 와이퍼 블레이드, 차체 손상','브레이크액·냉각수·워셔액 양','타이어 상태, 마모, 공기압과 공기압 경고 장치','브레이크 패드와 디스크 상태','엔진룸 환기 플랩 작동 (M177 엔진)','서비스 기록 읽기와 서비스 알림 초기화']},
+    B:{rep:[['서비스 A 교환 품목 전부','',''],['실내 필터 (활성탄 콤비)','A 205 835 01 47','1개'],['브레이크액 DOT 4 Plus · MB 331.0 (1L)','A 000 989 56 05','2년마다, 보통 서비스 B와 같은 때'],['타이어 앞뒤 위치 교환','','앞뒤 사이즈가 다른 이 차는 해당 없음']],
+       chk:['서비스 A 점검 항목 전부','전조등 높이와 조사각','주차 브레이크 작동','구동 벨트 마모','엔진룸과 차 아래 누유·손상','저온 회로(인터쿨러) 냉각수 양','타이어 손상과 균열','조향 장치·타이로드, 앞뒤 액슬과 조인트, 쇼크업소버와 스프링','프로펠러 샤프트 커플링']},
+    extra:[['에어클리너 필터','4만5천km마다'],['점화플러그','9만km 또는 6년'],['자동변속기 오일·필터','6만km에 한 번'],['뒤 디퍼렌셜 오일 (디퍼렌셜 록)','3,000km에 한 번, 그 뒤 6만km마다'],['트랜스퍼 오일','12만km마다'],['브레이크액','2년마다'],['냉각수','20만km 또는 10년'],['연료필터','20만km마다'],['파노라마 선루프 레일 청소·윤활','3년마다 (선루프 있는 차)']]},
+   kw:KW.svc,dkw:KW.svcOil,iv:'계기판 알림대로, 늦어도 1년마다 (A와 B가 번갈아)',due:{t:'벤츠 정기 서비스',m:12,c:'정비'},
+   ref:'벤츠 공식 서비스 안내서 C클래스·GLC(205·253) 서비스 A·B 표, 벤츠 미국 공식 서비스 안내 (서비스 A·B 구성)',
+   chk:'2021년식부터는 종이 안내서에 서비스 표가 없고 서비스센터 시스템(차대번호)으로 관리돼요. 그래서 같은 GLC(253)·M177 기준 공식 안내서와 지금의 벤츠 공식 안내를 함께 정리했어요. 실제 견적서 항목과 비교해 보세요.'},
+  {k:'엔진오일 · 오일필터',parts:[['오일필터 (엘리먼트 + 오링)','A 278 180 00 09','1개'],['드레인 플러그 (플라스틱, 6mm 육각)','A 000 990 95 18','1개, 매번 새것'],['엔진오일 5W-40 · MB 229.5 (1L)','A 000 989 72 10 11','9개']],ref:'벤츠 서비스 안내서, AMG GLC 취급설명서 (9.0L, 0W-40·5W-40, MB 229.5), 벤츠 정비 지침 M177 엔진오일 교환 (필터 캡 25Nm, 플라스틱 드레인 플러그 최대 4Nm)',kw:KW.svcOil,via:'svc',sk:['엔진오일','오일필터'],iv:'서비스 A·B 때마다 (계기판 알림, 늦어도 1년)',
    need:'엔진오일 9.0L, 오일필터 세트(엘리먼트 + 캡 오링), 새 드레인 플러그, 필터 캡 소켓, 토크렌치, 폐유 받이',
    steps:['엔진을 데워 오일 온도가 90°C쯤 되면 끄고, 차를 수평으로 들어 올려요.','엔진 아래 가운데 언더커버를 떼요.','드레인 플러그를 풀어 오일을 빼요. 뺀 플러그는 다시 쓰지 않아요.','오일필터 캡을 조금만 풀어 필터 하우징의 오일이 먼저 빠지게 한 다음 캡을 완전히 빼요.','필터 엘리먼트와 캡 오링을 새것으로 바꾸고, 오링에 새 오일을 살짝 발라요.','필터 캡을 25Nm로 조이고 새 드레인 플러그를 끼워요.','언더커버를 달고 새 오일 9.0L를 넣어요.','시동을 걸어 오일 온도가 다시 90°C 근처가 되면 새는 곳이 없는지 보고, 계기판 메뉴에서 오일량을 확인해요. 이 차는 오일 게이지 막대가 없어요.','계기판 서비스 메뉴에서 서비스 알림을 초기화해요.'],
    tq:[['오일필터 캡','25Nm'],['드레인 플러그 (플라스틱)','최대 4Nm']],
@@ -929,10 +953,15 @@ const MANUAL_LIB={
    need:'에어필터 2개 (좌우 같은 품번)',
    steps:['엔진 커버를 떼고 좌우 흡기 박스의 나사나 클립을 풀어요.','헌 필터를 빼고 박스 안 먼지와 낙엽을 닦아 내요.','새 필터를 방향에 맞게 넣고 가장자리 고무가 홈에 딱 맞는지 본 뒤 닫아요.','반대쪽도 똑같이 바꿔요.'],
    warn:['흡기 박스가 덜 닫히면 걸러지지 않은 공기가 터보로 들어가요.']},
-  {k:'에어컨 필터',parts:[['실내 활성탄 필터','A 205 835 01 47','1개']],ref:'벤츠 서비스 안내서 (실내 필터 교체 항목)',kw:KW.cabin,sk:['에어컨 필터'],iv:'서비스 A·B 때마다 (매년)',sev:'활성탄 필터는 서비스 B 때 바꿔요.',sl:'참고',due:{t:'에어컨 필터 교체',m:12,c:'소모품'},
+  {k:'에어컨 필터',parts:[['실내 활성탄 필터','A 205 835 01 47','1개']],ref:'벤츠 서비스 안내서 (실내 필터 교체 항목)',kw:KW.svcCab,via:'svc',sk:['에어컨 필터'],iv:'서비스 B 때 교체 (2017 안내서는 A·B 모두)',sev:'지금 벤츠 공식 안내는 서비스 B에 실내(콤비) 필터 교체가 들어 있어요.',sl:'참고',
    need:'실내 활성탄 필터',
    steps:['조수석 발밑, 글러브박스 아래쪽 커버를 떼요.','필터 커버를 열고 헌 필터를 빼요.','새 필터의 공기 방향 화살표를 헌 필터와 똑같이 맞춰 밀어 넣고 커버를 닫아요.'],
-   chk:'필터 위치와 여는 방법은 연식에 따라 조금 달라요. 보닛 안 외기 흡입구 쪽 필터가 따로 있는지도 함께 확인해요.'}
+   chk:'필터 위치와 여는 방법은 연식에 따라 조금 달라요. 보닛 안 외기 흡입구 쪽 필터가 따로 있는지도 함께 확인해요.'},
+  {k:'연료필터',kw:KW.fuel,sk:['연료필터'],iv:'20만km마다 (M177)',due:{t:'연료필터 교체',k:200000,c:'정비'},pro:1,ref:'벤츠 서비스 안내서 추가 작업 항목 (M177: 연료필터 20만km)',
+   need:'연료필터 (품번은 차대번호로 확인)',
+   steps:['연료탱크 쪽에 들어 있는 필터라 연료 계통을 여는 작업이에요. 서비스센터에 맡기는 걸 권해요.'],
+   warn:['연료 계통 작업은 불이 날 위험이 있어 환기와 화기 차단이 꼭 필요해요.'],
+   chk:'연료필터 품번은 공개 자료에서 찾지 못했어요.'}
   ]},
  'sorento-um-20d-2wd-2015':{
   sys:'기아 취급설명서 정기점검표 기준이에요. 아래처럼 차를 쓰는 일이 잦으면 일반 주기 대신 가혹 조건 주기를 따라요.',
@@ -1020,7 +1049,8 @@ function manualFor(c){
 }
 function recHay(r){const p=r.part&&items.get(r.part);return [r.memo,r.cat,...(r.items||[]).map(i=>i.name),p&&p.name,p&&p.pcat].join(' ')}
 function manLast(c,it){
-  const r=recsOf(c.id).find(r=>{const s=recHay(r);return it.kw.test(s)&&!(it.nkw&&it.nkw.test(s))});
+  const k=it.svc&&it.dkw?it.dkw:it.kw;
+  const r=recsOf(c.id).find(r=>{const s=recHay(r);return k.test(s)&&!(it.nkw&&it.nkw.test(s))});
   return r?{date:r.date,odo:+r.odo||0}:null;
 }
 function manStat(c,it,last){
@@ -1047,6 +1077,12 @@ function specTabs(c){
   return `<div class="stabs" role="tablist" aria-label="제원 보기">${t('spec','제원')}${t('man','정비 매뉴얼',n)}</div>`;
 }
 const ymdot=s=>String(s||'').replace(/-/g,'.');
+function svcBody(s,nx){
+  const pr=([n,pn,q])=>`<div class="mn-pt"><div><b>${h(n)}</b>${q?`<small>${h(q)}</small>`:''}</div>${pn?`<button type="button" class="pnc" data-cpy="${h(pn)}" aria-label="품번 ${h(pn)} 복사"><span class="pn">${h(pn)}</span>${ic('copy')}</button>`:''}</div>`;
+  const blk=L=>`<section class="svc-c${nx===L?' nx':''}"><h4>서비스 ${L}${nx===L?'<span class="tag">다음</span>':''}</h4><div class="svc-sub">교환</div><div class="mn-parts">${s[L].rep.map(pr).join('')}</div><div class="svc-sub">점검</div><ul>${s[L].chk.map(x=>`<li>${h(x)}</li>`).join('')}</ul></section>`;
+  return `<div class="svc-g">${blk('A')}${blk('B')}</div>
+    <div class="mn-s"><h4>거리·기간에 따라 따로 추가되는 작업</h4><dl class="mn-tq">${s.extra.map(([a,b])=>`<dt>${h(a)}</dt><dd>${h(b)}</dd>`).join('')}</dl></div>`;
+}
 function manualView(c){
   const m=manualFor(c);
   if(!m)return `<div class="card"><div class="empty">이 차종의 정비 매뉴얼은 아직 없어요. <b>제원</b>에서 <b>제원 불러오기</b>로 맞는 차종을 고르면 매뉴얼도 함께 보여요.</div></div>`;
@@ -1055,15 +1091,18 @@ function manualView(c){
   const its=m.items.filter(it=>it.due);const nAuto=its.filter(it=>items.get(autoId(c.id,it.due.t))).length,nNo=its.filter(it=>!userDueFor(c,it)&&!manLast(c,it)).length;
   let out=`<section class="card mn-top"><p class="mn-sys">${h(m.sys)}</p>${m.docs?`<div class="mn-docs"><b>공식 자료</b>${m.docs.map(d=>`<a href="${h(d.u)}" target="_blank" rel="noopener">${h(d.t)}${ic('chev',2.4)}</a>`).join('')}</div>`:''}<p class="mn-auto">${ic('cal')}<span>교환 주기에 맞춘 <b>자동 일정 ${nAuto}개</b>가 등록돼 있어요. 다가오면 일정 화면과 이메일·캘린더 알림에 나와요.${nNo?` 마지막 교환 기록이 없는 ${nNo}개 항목은 <b>마지막 교환 입력</b>을 해 주면 자동 일정이 생겨요.`:''}</span></p>${m.sevdef?`<details class="mn-more"><summary>가혹 조건이란?</summary><ul>${m.sevdef.map(x=>`<li>${h(x)}</li>`).join('')}</ul></details>`:''}<details class="mn-more"><summary>정비 전에 꼭 지킬 것</summary><ul>${M_SAFE.map(x=>`<li>${h(x)}</li>`).join('')}</ul></details></section>`;
   out+='<div class="mgrid">'+m.items.map((it,i)=>{
-    const last=manLast(c,it),st=manStat(c,it,last);
+    const src=it.via&&m.items.find(x=>x.svc)||it;
+    const last=manLast(c,src),st=manStat(c,src,last);
     const ad=it.due&&items.get(autoId(c.id,it.due.t)),ud=it.due&&userDueFor(c,it);
+    const nx=it.svc?svcNext(c,it):'';
     const pill=st?`<span class="pill ${st.lvl==='ok'?'good':st.lvl}">${h(st.label)}</span>`:it.due?`<span class="pill">${last?'기록 있음':'기록 없음'}</span>`:'';
     const specs=(it.sk||[]).map(rowOf).filter(r=>r&&(r.spec||r.cap||r.pn));
-    const lastTxt=last?`최근 교환 <b>${ymdot(last.date)}</b>${last.odo?` · ${km(last.odo)}`:''}${st?`<br>다음 교환 ${[st.nd&&ymdot(st.nd),st.nk&&km(st.nk)].filter(Boolean).join(' 또는 ')}${odo?` <span class="mute">(지금 ${km(odo)})</span>`:''}`:''}`:it.due?'이 차 기록에서 교환한 내역을 찾지 못했어요. 교환하고 기록을 남기면 다음 교환 시기를 계산해 드려요.':'';
+    const lastTxt=last?`${src.svc?'최근 서비스':'최근 교환'} <b>${ymdot(last.date)}</b>${last.odo?` · ${km(last.odo)}`:''}${st?`<br>${src.svc?'다음 서비스':'다음 교환'} ${[st.nd&&ymdot(st.nd),st.nk&&km(st.nk)].filter(Boolean).join(' 또는 ')}${odo?` <span class="mute">(지금 ${km(odo)})</span>`:''}`:''}`:it.due?'이 차 기록에서 교환한 내역을 찾지 못했어요. 교환하고 기록을 남기면 다음 교환 시기를 계산해 드려요.':'';
     const ok=m.id+':'+i;
-    return `<details class="card man" data-mk="${h(ok)}"${MOPEN.has(ok)?' open':''}><summary><span class="mn-t"><b>${h(it.k)}</b><small>${h(it.iv)}</small></span>${pill}</summary><div class="mn-b">
+    return `<details class="card man" data-mk="${h(ok)}"${MOPEN.has(ok)?' open':''}><summary><span class="mn-t"><b>${h(it.k)}</b><small>${it.svc&&nx?`다음은 <b class="nx">서비스 ${nx}</b> · `:''}${h(it.iv)}</small></span>${pill}</summary><div class="mn-b">
       <div class="mn-s"><h4>교환 주기</h4><p><span class="tag">제조사</span>${h(it.iv)}</p>${it.sev?`<p class="mn-sev"><span class="tag t2">${h(it.sl||'가혹 조건')}</span>${h(it.sev)}</p>`:''}${it.note?`<p class="mn-note">${h(it.note)}</p>`:''}${it.pro?'<p class="mn-pro">진단기와 정해진 절차가 필요해서 정비소에 맡기는 걸 권해요.</p>':''}</div>
       ${lastTxt?`<div class="mn-last">${lastTxt}</div>`:''}
+      ${it.svc?svcBody(it.svc,nx):''}
       ${specs.length?`<div class="mn-s"><h4>${it.parts?'규격 · 용량':'쓰는 오일 · 부품'}</h4>${specs.map(r=>`<div class="mn-spec"><div class="sk">${h(r.k)}</div>${r.spec?`<div class="sv">${h(r.spec)}</div>`:''}${r.cap||(r.pn&&!it.parts)?`<div class="smeta">${r.cap?`<span class="cap">용량 ${h(r.cap)}</span>`:''}${r.pn&&!it.parts?`<button type="button" class="pnc" data-cpy="${h(r.pn)}" aria-label="품번 ${h(r.pn)} 복사"><span class="pn">${h(r.pn)}</span>${ic('copy')}</button>`:''}</div>`:''}</div>`).join('')}</div>`:''}
       ${it.parts?`<div class="mn-s"><h4>필요한 부품 · 순정 품번</h4><div class="mn-parts">${it.parts.map(([n,pn,q])=>`<div class="mn-pt"><div><b>${h(n)}</b>${q?`<small>${h(q)}</small>`:''}</div><button type="button" class="pnc" data-cpy="${h(pn)}" aria-label="품번 ${h(pn)} 복사"><span class="pn">${h(pn)}</span>${ic('copy')}</button></div>`).join('')}</div></div>`:''}
       ${it.need?`<div class="mn-s"><h4>준비물</h4><p>${h(it.need)}</p></div>`:''}
@@ -1072,8 +1111,9 @@ function manualView(c){
       ${it.warn?`<div class="mn-s mn-w"><h4>주의</h4><ul>${it.warn.map(s=>`<li>${h(s)}</li>`).join('')}</ul></div>`:''}
       ${it.chk?`<p class="mn-chk"><b>확인 필요</b> ${h(it.chk)}</p>`:''}
       ${it.ref?`<p class="mn-ref"><b>출처</b> ${h(it.ref)}</p>`:''}
-      ${it.due?`<div class="mn-auto2 ${ad?'on':''}">${ud?`직접 만든 <b>‘${h(ud.title)}’</b> 일정이 있어서 자동 일정은 만들지 않았어요. 자동으로 바꾸면 교환 주기에 맞춰 알아서 계산돼요.`:ad?`<b>자동 일정 등록됨</b> · 다음 ${h([ad.date&&ymdot(ad.date),ad.km&&km(ad.km)].filter(Boolean).join(' 또는 '))}. 다가오면 일정 화면과 알림에 나와요.`:last?'기록에 주행거리가 없어 다음 교환 거리를 계산하지 못했어요. 교환 기록에 주행거리를 넣어 주세요.':'마지막 교환 기록이 없어서 자동 일정을 아직 만들지 못했어요.'}</div>
-      <div class="mn-a"><button type="button" class="sm" data-mrec="${i}">${ic('plus',2.4)}교환 기록</button>${ud?`<button type="button" class="sm pri" data-mauto="${h(ud.id)}">자동 일정으로 바꾸기</button>`:!last?`<button type="button" class="sm pri" data-mlast="${i}">마지막 교환 입력</button>`:''}</div>`:''}
+      ${it.via?`<div class="mn-auto2 on">서비스 A·B 때 같이 바꿔요. 일정은 <b>정기 서비스 A · B</b> 하나로 자동으로 알려 드려요.</div><div class="mn-a"><button type="button" class="sm" data-mrec="${i}">${ic('plus',2.4)}교환 기록</button></div>`:''}
+      ${it.due?`<div class="mn-auto2 ${ad?'on':''}">${ud?`직접 만든 <b>‘${h(ud.title)}’</b> 일정이 있어서 자동 일정은 만들지 않았어요. 자동으로 바꾸면 교환 주기에 맞춰 알아서 계산돼요.`:ad?`<b>자동 일정 등록됨</b> · 다음 ${h([ad.date&&ymdot(ad.date),ad.km&&km(ad.km)].filter(Boolean).join(' 또는 '))}. 다가오면 일정 화면과 알림에 나와요.`:last?'기록에 주행거리가 없어 다음 교환 거리를 계산하지 못했어요. 교환 기록에 주행거리를 넣어 주세요.':(it.svc?'마지막 서비스 기록이 없어서 자동 일정을 아직 만들지 못했어요. 마지막으로 받은 서비스가 A인지 B인지와 날짜를 넣어 주세요.':'마지막 교환 기록이 없어서 자동 일정을 아직 만들지 못했어요.')}</div>
+      <div class="mn-a"><button type="button" class="sm" data-mrec="${i}">${ic('plus',2.4)}교환 기록</button>${ud?`<button type="button" class="sm pri" data-mauto="${h(ud.id)}">자동 일정으로 바꾸기</button>`:!last?`<button type="button" class="sm pri" data-mlast="${i}">${it.svc?'마지막 서비스 입력':'마지막 교환 입력'}</button>`:''}</div>`:''}
     </div></details>`}).join('')+'</div>';
   out+=`<p class="src">기준: ${h(m.src)}<br>제조사 정비 자료를 제 말로 요약했어요. 같은 차종도 연식과 옵션에 따라 다를 수 있으니, 토크와 용량은 차대번호 기준 정비지침서나 서비스센터 안내가 우선이에요.</p>`;
   return out;
@@ -1089,7 +1129,12 @@ function kmPerDay(c){
   const d=(parse(rs[rs.length-1].date)-parse(rs[0].date))/864e5,k=+rs[rs.length-1].odo-+rs[0].odo;
   return d>=60&&k>0?Math.max(5,k/d):40;
 }
-function userDueFor(c,it){return duesOf(c.id).find(d=>!d.auto&&it.kw.test(d.title||'')&&!(it.nkw&&it.nkw.test(d.title||'')))}
+function userDueFor(c,it){const k=it.dkw||it.kw;return duesOf(c.id).find(d=>!d.auto&&k.test(d.title||'')&&!(it.nkw&&it.nkw.test(d.title||'')))}
+function svcNext(c,it){
+  const rs=recsOf(c.id).filter(r=>it.kw.test(recHay(r))||(it.dkw&&it.dkw.test(recHay(r))));
+  for(let i=0;i<rs.length;i++){const m=recHay(rs[i]).match(/서비스\s*([AB])(?![a-z])|([AB])\s*서비스/i);if(m){const L=(m[1]||m[2]).toUpperCase();return i%2===0?(L==='A'?'B':'A'):L}}
+  return '';
+}
 function autoPlan(){
   const want=new Map();
   for(const c of cars()){const m=manualFor(c);if(!m)continue;
@@ -1100,7 +1145,7 @@ function autoPlan(){
       if(!nd&&!nk)return;
       const est=!nd?addDays(today(),Math.max(0,Math.round((nk-carOdo(c.id))/kmPerDay(c)))):'';
       const id=autoId(c.id,it.due.t);
-      want.set(id,{id,kind:'due',car:c.id,title:it.due.t,date:nd,km:nk,every:it.due.m||0,everyKm:it.due.k||0,estDate:est,memo:'정비 매뉴얼 자동 일정 · '+it.iv,cat:it.due.c||'정비',auto:1,mk:m.id+':'+i,last:last.date});
+      want.set(id,{id,kind:'due',car:c.id,title:it.svc?(svcNext(c,it)?`벤츠 서비스 ${svcNext(c,it)}`:'벤츠 정기 서비스 (A/B)'):it.due.t,date:nd,km:nk,every:it.due.m||0,everyKm:it.due.k||0,estDate:est,memo:'정비 매뉴얼 자동 일정 · '+it.iv,cat:it.due.c||'정비',auto:1,mk:m.id+':'+i,last:last.date});
     });
   }
   return want;
@@ -1130,16 +1175,17 @@ function openManualItem(mk){
 }
 function lastForm(c,it){
   pendingDel=null;const needKm=it.due.k&&!it.due.m;
-  open(`<h2>마지막 교환 입력 · ${h(it.k)}</h2>
+  open(`<h2>${it.svc?'마지막 서비스 입력':'마지막 교환 입력 · '+h(it.k)}</h2>
     <p style="margin:0;color:var(--mute2);font-size:0.9375rem">마지막으로 바꾼 날과 그때 주행거리를 넣으면 다음 교환 일정이 자동으로 만들어지고 알림에도 들어가요. 기록에도 남아요. 정확한 날을 모르면 그달 1일로 넣어도 돼요.</p>
     <div class="g">
-    ${fld('date','마지막으로 바꾼 날',today(),'date','required')}
+    ${it.svc?sel('letter','마지막으로 받은 서비스',['서비스 A','서비스 B','모름'],'서비스 A'):''}
+    ${fld('date',it.svc?'서비스 받은 날':'마지막으로 바꾼 날',today(),'date','required')}
     ${fld('odo','그때 주행거리 (km)',carOdo(c.id)||'','number',needKm?'required':'')}
     ${fld('place','정비소 (선택)','','text','full')}
   </div>${acts()}`,f=>{
     if(!f.date){toast('날짜를 넣어 주세요');return false}
     if(needKm&&!+f.odo){toast('주행거리를 넣어 주세요');return false}
-    put({kind:'rec',car:c.id,date:f.date,cat:it.due.c||'정비',memo:it.due.t,odo:+f.odo||0,amount:0,liters:0,place:(f.place||'').trim(),items:[],lastIn:1,created:Date.now()});
+    put({kind:'rec',car:c.id,date:f.date,cat:it.due.c||'정비',memo:it.svc?(f.letter==='모름'?'정기 서비스':f.letter):it.due.t,odo:+f.odo||0,amount:0,liters:0,place:(f.place||'').trim(),items:[],lastIn:1,created:Date.now()});
     toast('입력했어요. 다음 교환 일정을 자동으로 만들어요');
   });
 }
@@ -1779,7 +1825,8 @@ document.addEventListener('click',e=>{
   else if(d.stab){ui.stab=d.stab;render()}
   else if(d.cpy){const v=d.cpy;navigator.clipboard.writeText(v).then(()=>toast('품번을 복사했어요: '+v),()=>toast('품번: '+v))}
   else if(d.mlast||d.mrec){const c=items.get(ui.sel),m=manualFor(c),it=m&&m.items[+(d.mlast||d.mrec)];if(!it)return;
-    if(d.mlast)lastForm(c,it);else recForm(null,{cat:it.due.c||'정비',memo:it.due.t})}
+    const dd=it.due||{};const nx=it.svc?svcNext(c,it):'';
+    if(d.mlast)lastForm(c,it);else recForm(null,{cat:dd.c||'소모품',memo:it.svc?(nx?'서비스 '+nx:'정기 서비스'):(dd.t||it.k.replace(/ · .*/,'')+' 교체')})}
   else if(d.mauto){const u=items.get(d.mauto);if(u){del(u.id);toast('직접 만든 일정을 지우고 자동 일정으로 바꿨어요')}}
   else if(d.gman!==undefined){if(d.gman)openManualItem(d.gman)}
   else if(t.id==='specEdit')specForm(items.get(ui.sel));
